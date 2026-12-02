@@ -39,25 +39,30 @@ async function initDatabase(): Promise<IDatabaseAdapter> {
 }
 
 async function main(): Promise<void> {
-const db = await initDatabase();
-const auth = new LocalAuthAdapter();
-if (process.env.SEED_ON_BOOT === 'false') {
-  console.log('[BULGARIUM] Seed check skipped (SEED_ON_BOOT=false).');
-} else {
-  const seeded = await seedDatabase(db, auth);
-  console.log(
-    `[BULGARIUM] Seed check complete (+${seeded.usersSeeded} users, +${seeded.questionsSeeded} questions).`
-  );
-}
+  const db = await initDatabase();
+  const auth = new LocalAuthAdapter();
 
-const { app } = await createServer({
-  db,
-  auth,
-  clientOrigin: process.env.CLIENT_ORIGIN,
-});
+  // Seed only when explicitly enabled; development defaults to on, production to off.
+  const seedSetting = process.env.SEED_ON_BOOT;
+  const shouldSeed = seedSetting ? seedSetting === 'true' : process.env.NODE_ENV !== 'production';
 
-await app.listen({ port: PORT, host: '0.0.0.0' });
-console.log(`[BULGARIUM] Server listening on http://localhost:${PORT}`);
+  if (shouldSeed) {
+    const seeded = await seedDatabase(db, auth);
+    console.log(
+      `[BULGARIUM] Seed check complete (+${seeded.usersSeeded} users, +${seeded.questionsSeeded} questions).`
+    );
+  } else {
+    console.log('[BULGARIUM] Seed check skipped.');
+  }
+
+  const { app } = await createServer({
+    db,
+    auth,
+    clientOrigin: process.env.CLIENT_ORIGIN,
+  });
+
+  await app.listen({ port: PORT, host: '0.0.0.0' });
+  console.log(`[BULGARIUM] Server listening on http://localhost:${PORT}`);
 }
 
 void main();

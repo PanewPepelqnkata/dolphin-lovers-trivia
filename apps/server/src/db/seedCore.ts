@@ -37,8 +37,14 @@ export async function seedDatabase(
   auth: IAuthAdapter,
   options?: { adminEmail?: string; adminPassword?: string }
 ): Promise<{ questionsSeeded: number; usersSeeded: number }> {
-  const adminEmail = options?.adminEmail ?? process.env.ADMIN_EMAIL ?? 'admin@bulgarium.bg';
-  const adminPass = options?.adminPassword ?? process.env.ADMIN_PASSWORD ?? 'BulgariumAdmin2026!';
+  const adminEmail = options?.adminEmail ?? process.env.ADMIN_EMAIL;
+  const adminPass = options?.adminPassword ?? process.env.ADMIN_PASSWORD;
+
+  if (!adminEmail || !adminPass) {
+    throw new Error(
+      'Задай ADMIN_EMAIL и ADMIN_PASSWORD, преди да се създава администратор. Вградени пароли няма.'
+    );
+  }
 
   let usersSeeded = 0;
 
@@ -53,7 +59,11 @@ export async function seedDatabase(
     usersSeeded++;
   }
 
-  if (!(await db.findUserByEmailOrUsername('player@bulgarium.bg'))) {
+  // Demo account exists only in development; production starts empty.
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    !(await db.findUserByEmailOrUsername('player@bulgarium.bg'))
+  ) {
     const u = await db.createUser({
       username: 'ВоеводаИван',
       email: 'player@bulgarium.bg',

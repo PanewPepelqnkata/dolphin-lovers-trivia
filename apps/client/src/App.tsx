@@ -102,12 +102,15 @@ export const App: React.FC = () => {
   const [toast, setToast] = useState<string | null>(null);
 
   // Auth form state
-  const [identifier, setIdentifier] = useState('player@bulgarium.bg');
-  const [password, setPassword] = useState('Bulgarium123!');
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
   const [regUsername, setRegUsername] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [regChar, setRegChar] = useState('tsar_kaloyan');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegPassword, setShowRegPassword] = useState(false);
 
   // Match & Room state
   const [matchState, setMatchState] = useState<PublicMatchState | null>(null);
@@ -223,13 +226,24 @@ export const App: React.FC = () => {
     });
   }, []);
 
-  const handleLogin = async (e: React.FormEvent, customId?: string, customPass?: string) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (authBusy) return;
     setErrorMsg(null);
+    const id = identifier.trim();
+    if (!id) {
+      setErrorMsg('Въведи потребителското си име или имейл.');
+      return;
+    }
+    if (!password) {
+      setErrorMsg('Въведи тайната си дума.');
+      return;
+    }
+    setAuthBusy(true);
     try {
       const res = await apiRequest<{ token: string; user: UserProfile }>('/api/auth/login', {
         method: 'POST',
-        body: { identifier: customId ?? identifier, password: customPass ?? password },
+        body: { identifier: id, password },
         token: null,
       });
       setStoredToken(res.token);
@@ -239,18 +253,40 @@ export const App: React.FC = () => {
       setScreen('menu');
     } catch (err) {
       setErrorMsg((err as Error).message);
+    } finally {
+      setAuthBusy(false);
     }
   };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (authBusy) return;
     setErrorMsg(null);
+    const name = regUsername.trim();
+    const email = regEmail.trim();
+    if (name.length < 3) {
+      setErrorMsg('Името на владетеля трябва да е поне 3 знака.');
+      return;
+    }
+    if (name.length > 24) {
+      setErrorMsg('Името на владетеля може да е най-много 24 знака.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setErrorMsg('Въведи валиден имейл адрес, например иван@пример.bg.');
+      return;
+    }
+    if (regPassword.length < 8) {
+      setErrorMsg('Тайната дума трябва да е поне 8 знака.');
+      return;
+    }
+    setAuthBusy(true);
     try {
       const res = await apiRequest<{ token: string; user: UserProfile }>('/api/auth/register', {
         method: 'POST',
         body: {
-          username: regUsername,
-          email: regEmail,
+          username: name,
+          email,
           password: regPassword,
           characterId: regChar,
         },
@@ -263,6 +299,8 @@ export const App: React.FC = () => {
       setScreen('menu');
     } catch (err) {
       setErrorMsg((err as Error).message);
+    } finally {
+      setAuthBusy(false);
     }
   };
 
@@ -458,56 +496,77 @@ export const App: React.FC = () => {
             <h1>BULGARIUM</h1>
             <p>Завладей България със знание и стратегия</p>
           </div>
-          <form className="auth-parchment" onSubmit={handleLogin}>
-            <h2>Вход в царството</h2>
+          <form
+            className="auth-parchment auth-login"
+            onSubmit={handleLogin}
+            noValidate
+            aria-busy={authBusy}
+          >
+            <header className="auth-parchment-head">
+              <img className="auth-mobile-crest" src="/assets/art/ui/royal-crest.webp" alt="" />
+              <span className="auth-eyebrow">Портите на царството</span>
+              <h2>Вход в царството</h2>
+              <p className="auth-lede">Върни се на престола си и продължи своето завоевание.</p>
+            </header>
             {errorMsg && (
               <div className="auth-error" role="alert">
                 {errorMsg}
               </div>
             )}
-            <label>
-              Потребителско име или имейл
+            <div className="auth-field">
+              <label htmlFor="login-identifier">Потребителско име или имейл</label>
               <input
+                id="login-identifier"
                 name="identifier"
                 autoComplete="username"
-                placeholder="име или имейл"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="например: БоляринГеорги"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                required
+                disabled={authBusy}
+                autoFocus
               />
-            </label>
-            <label>
-              Тайна дума
-              <input
-                type="password"
-                name="password"
-                autoComplete="current-password"
-                placeholder="Въведи тайната дума"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </label>
-            <button type="submit" className="royal-action royal-action-dominant" data-testid="login-submit">
-              <span className="royal-action-label">Влез в играта</span>
+            </div>
+            <div className="auth-field">
+              <label htmlFor="login-password">Тайна дума</label>
+              <div className="auth-input-wrap">
+                <input
+                  id="login-password"
+                  type={showLoginPassword ? 'text' : 'password'}
+                  name="password"
+                  autoComplete="current-password"
+                  placeholder="Въведи тайната си дума"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={authBusy}
+                />
+                <button
+                  type="button"
+                  className="auth-reveal"
+                  aria-pressed={showLoginPassword}
+                  aria-label={showLoginPassword ? 'Скрий тайната дума' : 'Покажи тайната дума'}
+                  onClick={() => setShowLoginPassword((v) => !v)}
+                  disabled={authBusy}
+                >
+                  {showLoginPassword ? 'Скрий' : 'Покажи'}
+                </button>
+              </div>
+            </div>
+            <button
+              type="submit"
+              className="royal-action royal-action-dominant"
+              data-testid="login-submit"
+              disabled={authBusy}
+            >
+              <span className="royal-action-label">{authBusy ? 'Влизане…' : 'Влез в играта'}</span>
             </button>
-            <div className="auth-shortcuts">
-              <button
-                type="button"
-                onClick={(e) => void handleLogin(e, 'player@bulgarium.bg', 'Bulgarium123!')}
-              >
-                Бърз тест: Играч
-              </button>
-              <button
-                type="button"
-                onClick={(e) => void handleLogin(e, 'admin@bulgarium.bg', 'BulgariumAdmin2026!')}
-              >
-                Вход: Админ
-              </button>
+            <div className="auth-divider" aria-hidden="true">
+              <span>нов владетел?</span>
             </div>
             <button
               type="button"
-              className="auth-link"
+              className="auth-link auth-link-wide"
               onClick={() => {
                 setErrorMsg(null);
                 setScreen('register');
@@ -527,71 +586,120 @@ export const App: React.FC = () => {
             <h1>BULGARIUM</h1>
             <p>Избери владетел и запечатай своята клетва.</p>
           </div>
-          <form className="auth-parchment auth-register" onSubmit={handleRegister}>
-            <h2>Нов владетел</h2>
+          <form
+            className="auth-parchment auth-register"
+            onSubmit={handleRegister}
+            noValidate
+            aria-busy={authBusy}
+          >
+            <header className="auth-parchment-head">
+              <img className="auth-mobile-crest" src="/assets/art/ui/royal-crest.webp" alt="" />
+              <span className="auth-eyebrow">Клетва пред короната</span>
+              <h2>Нов владетел</h2>
+              <p className="auth-lede">Създай своя герб и влез в царството на знанието.</p>
+            </header>
             {errorMsg && (
               <div className="auth-error" role="alert">
                 {errorMsg}
               </div>
             )}
             <div className="register-fields">
-              <label>
-                Име
+              <div className="auth-field">
+                <label htmlFor="reg-name">Име</label>
                 <input
+                  id="reg-name"
                   name="username"
                   autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   placeholder="БоляринГеорги"
                   minLength={3}
                   maxLength={24}
                   value={regUsername}
                   onChange={(e) => setRegUsername(e.target.value)}
-                  required
+                  disabled={authBusy}
+                  autoFocus
                 />
-              </label>
-              <label>
-                Имейл
+                <p className="auth-help">От 3 до 24 знака — така ще те виждат съперниците.</p>
+              </div>
+              <div className="auth-field">
+                <label htmlFor="reg-email">Имейл</label>
                 <input
+                  id="reg-email"
                   type="email"
                   name="email"
+                  inputMode="email"
                   autoComplete="email"
-                  placeholder="владетел@царство.bg"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="иван@пример.bg"
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
-                  required
+                  disabled={authBusy}
                 />
-              </label>
-              <label>
-                Тайна дума
-                <input
-                  type="password"
-                  name="password"
-                  autoComplete="new-password"
-                  placeholder="Поне 8 знака"
-                  minLength={8}
-                  value={regPassword}
-                  onChange={(e) => setRegPassword(e.target.value)}
-                  required
-                />
-              </label>
+                <p className="auth-help">Използва се за вход и за възстановяване на профила.</p>
+              </div>
+              <div className="auth-field">
+                <label htmlFor="reg-password">Тайна дума</label>
+                <div className="auth-input-wrap">
+                  <input
+                    id="reg-password"
+                    type={showRegPassword ? 'text' : 'password'}
+                    name="password"
+                    autoComplete="new-password"
+                    placeholder="Поне 8 знака"
+                    minLength={8}
+                    value={regPassword}
+                    onChange={(e) => setRegPassword(e.target.value)}
+                    disabled={authBusy}
+                  />
+                  <button
+                    type="button"
+                    className="auth-reveal"
+                    aria-pressed={showRegPassword}
+                    aria-label={showRegPassword ? 'Скрий тайната дума' : 'Покажи тайната дума'}
+                    onClick={() => setShowRegPassword((v) => !v)}
+                    disabled={authBusy}
+                  >
+                    {showRegPassword ? 'Скрий' : 'Покажи'}
+                  </button>
+                </div>
+                <p className="auth-help">Поне 8 знака. Избягвай лесни за отгатване думи.</p>
+              </div>
             </div>
-            <div className="register-rulers">
-              {CHARACTERS.filter((c) => c.unlockLevel === 1).map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={regChar === c.id ? 'selected' : ''}
-                  aria-pressed={regChar === c.id}
-                  onClick={() => setRegChar(c.id)}
-                >
-                  <img src={`/assets/art/portraits/${c.id}.webp`} alt="" />
-                  <span>{c.nameBg}</span>
-                </button>
-              ))}
-            </div>
-            <button type="submit" className="royal-action royal-action-dominant">
-              <span className="royal-action-label">Създай династия</span>
+            <fieldset className="register-ruler-field">
+              <legend>Избери своя владетел</legend>
+              <div className="register-rulers">
+                {CHARACTERS.filter((c) => c.unlockLevel === 1).map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={regChar === c.id ? 'selected' : ''}
+                    aria-pressed={regChar === c.id}
+                    onClick={() => setRegChar(c.id)}
+                    disabled={authBusy}
+                  >
+                    <img src={`/assets/art/portraits/${c.id}.webp`} alt="" />
+                    <span>{c.nameBg}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <button
+              type="submit"
+              className="royal-action royal-action-dominant"
+              disabled={authBusy}
+            >
+              <span className="royal-action-label">{authBusy ? 'Създаване…' : 'Създай династия'}</span>
             </button>
-            <button type="button" className="auth-link" onClick={() => setScreen('login')}>
+            <button
+              type="button"
+              className="auth-link auth-link-wide"
+              onClick={() => {
+                setErrorMsg(null);
+                setScreen('login');
+              }}
+            >
               Назад към портите
             </button>
           </form>
