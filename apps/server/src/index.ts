@@ -38,12 +38,17 @@ async function initDatabase(): Promise<IDatabaseAdapter> {
   }
 }
 
+async function main(): Promise<void> {
 const db = await initDatabase();
 const auth = new LocalAuthAdapter();
-const seeded = await seedDatabase(db, auth);
-console.log(
-  `[BULGARIUM] Seed check complete (+${seeded.usersSeeded} users, +${seeded.questionsSeeded} questions).`
-);
+if (process.env.SEED_ON_BOOT === 'false') {
+  console.log('[BULGARIUM] Seed check skipped (SEED_ON_BOOT=false).');
+} else {
+  const seeded = await seedDatabase(db, auth);
+  console.log(
+    `[BULGARIUM] Seed check complete (+${seeded.usersSeeded} users, +${seeded.questionsSeeded} questions).`
+  );
+}
 
 const { app } = await createServer({
   db,
@@ -53,3 +58,6 @@ const { app } = await createServer({
 
 await app.listen({ port: PORT, host: '0.0.0.0' });
 console.log(`[BULGARIUM] Server listening on http://localhost:${PORT}`);
+}
+
+void main();

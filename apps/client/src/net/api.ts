@@ -11,6 +11,9 @@ export function setStoredToken(token: string | null): void {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
+/** Absolute API origin when the client and server are deployed separately. */
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+
 export async function apiRequest<T>(
   path: string,
   options?: { method?: string; body?: unknown; token?: string | null }
@@ -20,7 +23,7 @@ export async function apiRequest<T>(
   if (options?.body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method: options?.method ?? 'GET',
     headers,
     body: options?.body !== undefined ? JSON.stringify(options.body) : undefined,
@@ -51,8 +54,10 @@ export class GameSocketClient {
     if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
       return;
     }
+    const explicit = (import.meta.env.VITE_WS_URL ?? '').replace(/\/$/, '');
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${proto}//${window.location.host}/ws?token=${encodeURIComponent(this.token)}`;
+    const wsBase = explicit || `${proto}//${window.location.host}`;
+    const wsUrl = `${wsBase}/ws?token=${encodeURIComponent(this.token)}`;
     const ws = new WebSocket(wsUrl);
     this.ws = ws;
 

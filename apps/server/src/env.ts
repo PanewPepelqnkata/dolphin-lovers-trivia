@@ -1,13 +1,22 @@
+import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
 /**
- * Loads the workspace-root .env regardless of the process cwd.
- * `npm run <script> -w @bulgarium/server` runs with cwd = apps/server, where a
- * `.env` usually does not exist — without this, the server silently falls back
- * to the localhost default instead of the configured database.
+ * Loads the nearest `.env`, starting from the process cwd and walking up.
+ * `npm run <script> -w @bulgarium/server` runs with cwd = apps/server, while the
+ * repo-root `.env` lives two levels up. On Vercel no `.env` exists and the
+ * platform injects the variables, so this is a no-op there.
  */
-const here = path.dirname(fileURLToPath(import.meta.url));
-export const envPath = path.resolve(here, '../../../.env');
-export const envLoaded = !dotenv.config({ path: envPath }).error;
+const candidates = [
+  path.resolve(process.cwd(), '.env'),
+  path.resolve(process.cwd(), '../../.env'),
+  path.resolve(process.cwd(), '.env.local'),
+];
+
+for (const candidate of candidates) {
+  if (fs.existsSync(candidate)) {
+    dotenv.config({ path: candidate });
+    break;
+  }
+}

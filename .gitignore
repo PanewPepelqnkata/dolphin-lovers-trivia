@@ -9,3 +9,5 @@ smoke.png
 # Local artifacts and recovery copies (large, machine-specific)
 artifacts/
 .node_modules-recovery-*/
+.vercel
+.env*

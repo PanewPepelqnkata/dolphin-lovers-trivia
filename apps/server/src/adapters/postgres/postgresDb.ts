@@ -1,6 +1,6 @@
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { Pool } from 'pg';
 import type {
   AchievementDefinition,
@@ -23,7 +23,22 @@ import type {
 } from '../interfaces.js';
 import { DAILY_CHALLENGE_TEMPLATES, DEFAULT_ACHIEVEMENTS } from '../memory/memoryDb.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+/**
+ * Resolves the SQL migration directory without import.meta: the file is bundled
+ * to CommonJS for serverless builds, where import.meta.url is unavailable.
+ * MIGRATIONS_DIR wins; otherwise probe the common cwds (apps/server, repo root).
+ */
+function resolveMigrationsDir(): string | null {
+  const override = process.env.MIGRATIONS_DIR;
+  const candidates = override
+    ? [override]
+    : [
+        path.resolve(process.cwd(), 'src/db/migrations'),
+        path.resolve(process.cwd(), 'apps/server/src/db/migrations'),
+        path.resolve(process.cwd(), 'db/migrations'),
+      ];
+  return candidates.find((dir) => fsSync.existsSync(dir)) ?? null;
+}
 
 function mapUserRow(row: Record<string, unknown>): StoredUser {
   return {
@@ -99,7 +114,30 @@ export class PostgresDatabaseAdapter implements IDatabaseAdapter {
   private pool: Pool;
 
   constructor(connectionString: string) {
-    this.pool = new Pool({ connectionString, max: 15, idleTimeoutMillis: 30_000 });
+    // pg's connection-string parser treats sslmode=require as verify-full and
+    // overrides an explicit `ssl` option, which fails against Supabase's
+    // self-signed pooler chain (SELF_SIGNED_CERT_IN_CHAIN). Strip sslmode and
+    // decide TLS here: encrypted, without CA validation.
+    let dsn = connectionString;
+    let needsTls = false;
+    try {
+      const url = new URL(connectionString);
+      const mode = url.searchParams.get('sslmode');
+      if (mode) {
+        needsTls = mode !== 'disable';
+        url.searchParams.delete('sslmode');
+      }
+      dsn = url.toString();
+    } catch {
+      needsTls = /[?&]sslmode=(require|verify-ca|verify-full|no-verify)/.test(connectionString);
+    }
+    this.pool = new Pool({
+      connectionString: dsn,
+      ssl: needsTls ? { rejectUnauthorized: false } : undefined,
+      max: Number(process.env.DB_POOL_MAX ?? 15),
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 15_000,
+    });
   }
 
   async init(): Promise<void> {
@@ -115,7 +153,15 @@ export class PostgresDatabaseAdapter implements IDatabaseAdapter {
   }
 
   async runMigrations(): Promise<void> {
-    const migrationsDir = path.resolve(__dirname, '../../db/migrations');
+    if (process.env.RUN_MIGRATIONS === 'false') {
+      console.log('[BULGARIUM] Migrations skipped (RUN_MIGRATIONS=false).');
+      return;
+    }
+    const migrationsDir = resolveMigrationsDir();
+    if (!migrationsDir) {
+      console.log('[BULGARIUM] No migrations directory found; skipping.');
+      return;
+    }
     const files = (await fs.readdir(migrationsDir)).filter((f) => f.endsWith('.sql')).sort();
     const applied = await this.appliedMigrationVersions();
     let pending = 0;

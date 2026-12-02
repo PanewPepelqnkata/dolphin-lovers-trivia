@@ -1,11 +1,21 @@
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { QuestionRecord } from '@bulgarium/shared';
 import type { IAuthAdapter, IDatabaseAdapter } from '../adapters/interfaces.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '../../../../data/questions');
+/** Resolved from cwd so the bundled serverless build needs no import.meta. */
+function resolveDataDir(): string {
+  const override = process.env.QUESTIONS_DIR;
+  const candidates = override
+    ? [override]
+    : [
+        path.resolve(process.cwd(), 'data/questions'),
+        path.resolve(process.cwd(), '../../data/questions'),
+      ];
+  return candidates.find((dir) => fsSync.existsSync(dir)) ?? candidates[candidates.length - 1];
+}
+const DATA_DIR = resolveDataDir();
 
 export async function loadCuratedQuestionsFromDisk(): Promise<Omit<QuestionRecord, 'id'>[]> {
   const results: Omit<QuestionRecord, 'id'>[] = [];
