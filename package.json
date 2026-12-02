@@ -1,0 +1,30 @@
+{
+  "name": "bulgarium",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev -w @bulgarium/server\" \"npm run dev -w @bulgarium/client\"",
+    "dev:server": "npm run dev -w @bulgarium/server",
+    "dev:client": "npm run dev -w @bulgarium/client",
+    "build": "npm run build -w @bulgarium/shared && npm run build -w @bulgarium/server && npm run build -w @bulgarium/client",
+    "typecheck": "npm run typecheck -w @bulgarium/shared && npm run typecheck -w @bulgarium/server && npm run typecheck -w @bulgarium/client",
+    "test": "vitest run",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w @bulgarium/server",
+    "db:seed": "npm run db:seed -w @bulgarium/server",
+    "db:reset": "npm run db:reset -w @bulgarium/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "polygon-clipping": "^0.15.7",
+    "sharp": "^0.35.6",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

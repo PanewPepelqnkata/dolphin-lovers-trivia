@@ -1,0 +1,87 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { QuestionRecord } from '@bulgarium/shared';
+import type { IAuthAdapter, IDatabaseAdapter } from '../adapters/interfaces.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.resolve(__dirname, '../../../../data/questions');
+
+export async function loadCuratedQuestionsFromDisk(): Promise<Omit<QuestionRecord, 'id'>[]> {
+  const results: Omit<QuestionRecord, 'id'>[] = [];
+  for (const file of ['mc-questions.json', 'numerical-questions.json']) {
+    const full = path.join(DATA_DIR, file);
+    try {
+      const raw = await fs.readFile(full, 'utf8');
+      const parsed = JSON.parse(raw) as Omit<QuestionRecord, 'id'>[];
+      results.push(...parsed);
+    } catch {
+      // File may not exist yet in isolated unit test
+    }
+  }
+  return results;
+}
+
+export async function seedDatabase(
+  db: IDatabaseAdapter,
+  auth: IAuthAdapter,
+  options?: { adminEmail?: string; adminPassword?: string }
+): Promise<{ questionsSeeded: number; usersSeeded: number }> {
+  const adminEmail = options?.adminEmail ?? process.env.ADMIN_EMAIL ?? 'admin@bulgarium.bg';
+  const adminPass = options?.adminPassword ?? process.env.ADMIN_PASSWORD ?? 'BulgariumAdmin2026!';
+
+  let usersSeeded = 0;
+
+  if (!(await db.findUserByEmailOrUsername(adminEmail))) {
+    await db.createUser({
+      username: 'ЦарАдмин',
+      email: adminEmail,
+      passwordHash: auth.hashPassword(adminPass),
+      role: 'admin',
+      characterId: 'tsar_kaloyan',
+    });
+    usersSeeded++;
+  }
+
+  if (!(await db.findUserByEmailOrUsername('player@bulgarium.bg'))) {
+    const u = await db.createUser({
+      username: 'ВоеводаИван',
+      email: 'player@bulgarium.bg',
+      passwordHash: auth.hashPassword('Bulgarium123!'),
+      role: 'player',
+      characterId: 'voevoda_momchil',
+    });
+    await db.updateUserProfile(u.id, {
+      xp: 420,
+      level: 3,
+      rankTitle: 'Оръженосец',
+      eloRating: 1245,
+      rankedGames: 4,
+      rankedWins: 3,
+      casualGames: 6,
+      casualWins: 4,
+      questionsAnswered: 48,
+      questionsCorrect: 37,
+      territoriesConquered: 24,
+    });
+    usersSeeded++;
+  }
+
+  const questions = await loadCuratedQuestionsFromDisk();
+  let questionsSeeded = 0;
+  const existing = await db.listQuestions({ limit: 1000 });
+  const existingCodes = new Set(existing.items.map((q) => q.externalCode));
+
+  for (const q of questions) {
+    if (existingCodes.has(q.externalCode)) continue;
+    await db.createQuestion({
+      ...q,
+      verifiedAt: q.verificationStatus === 'published' || q.verificationStatus === 'verified'
+        ? new Date().toISOString()
+        : null,
+    });
+    questionsSeeded++;
+  }
+
+  return { questionsSeeded, usersSeeded };
+}

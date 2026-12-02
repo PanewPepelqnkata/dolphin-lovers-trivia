@@ -1,0 +1,3802 @@
+[
+  {
+    "externalCode": "BG-MC-001",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Кой владетел е свързан с основаването на Дунавска България през 681 г.?",
+    "options": [
+      "Хан Крум",
+      "Княз Борис I",
+      "Цар Симеон I",
+      "Хан Аспарух"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "През 681 г. Византия признава с договор властта на Аспаруховите българи южно от Дунав. Тази година се приема за начало на българската държава.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-002",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Коя е първата столица на Дунавска България?",
+    "options": [
+      "Преслав",
+      "Плиска",
+      "Търново",
+      "Видин"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Аспарух и наследниците му установяват владетелския си двор в Плиска. По-късно столицата е преместена в Преслав.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-003",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "При кой български владетел християнството е прието за държавна религия?",
+    "options": [
+      "Омуртаг",
+      "Тервел",
+      "Борис I",
+      "Иван Асен II"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Покръстването на България се извършва при княз Борис I през IX век и има решаващо значение за развитието на българската църква и книжнина.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-004",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "С управлението на кой владетел се свързва Златният век на българската книжнина?",
+    "options": [
+      "Петър I",
+      "Самуил",
+      "Калоян",
+      "Симеон I"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Управлението на Симеон I от 893 до 927 г. е период на голям книжовен и културен разцвет, известен като Златен век.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-005",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "Кои братя оглавяват въстанието от 1185 г., довело до възстановяването на българската държава?",
+    "options": [
+      "Кирил и Методий",
+      "Климент и Наум",
+      "Петър и Асен",
+      "Самуил и Арон"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Въстанието на братята Петър и Асен срещу византийската власт през 1185 г. поставя началото на Второто българско царство.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-006",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Кой написва „История славянобългарска“ през 1762 г.?",
+    "options": [
+      "Софроний Врачански",
+      "Неофит Рилски",
+      "Паисий Хилендарски",
+      "Петър Берон"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Паисий Хилендарски завършва „История славянобългарска“ през 1762 г. Трудът насърчава националното самосъзнание през Българското възраждане.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-007",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Каква е рождената фамилия на Васил Левски?",
+    "options": [
+      "Кунчев",
+      "Ботев",
+      "Бенковски",
+      "Каравелов"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Васил Левски е роден като Васил Иванов Кунчев. Левски е неговият революционен псевдоним.",
+    "sourceTitle": "Encyclopaedia Britannica — Васил Левски",
+    "sourceUrl": "https://www.britannica.com/biography/Vasil-Levski",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-008",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Кой мирен договор е подписан на 3 март 1878 г.?",
+    "options": [
+      "Берлинският договор",
+      "Ньойският договор",
+      "Букурещкият договор",
+      "Санстефанският договор"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Санстефанският предварителен мирен договор е подписан на 3 март 1878 г. след Руско-турската война от 1877–1878 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Санстефанският и Берлинският договор",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/Treaties-of-San-Stefano-and-Berlin",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-009",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Коя автономна област се съединява с Княжество България на 6 септември 1885 г.?",
+    "options": [
+      "Северна Добруджа",
+      "Босна и Херцеговина",
+      "Източна Румелия",
+      "Бесарабия"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "На 6 септември 1885 г. е провъзгласено Съединението на Княжество България с Източна Румелия.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-010",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "Кой български владетел обявява независимостта на страната през 1908 г.?",
+    "options": [
+      "Фердинанд I",
+      "Александър I Батенберг",
+      "Борис III",
+      "Симеон II"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "На 22 септември 1908 г. княз Фердинанд обявява независимостта на България и приема титлата цар.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-011",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "През коя година България става член на НАТО?",
+    "options": [
+      "2004 г.",
+      "1999 г.",
+      "2007 г.",
+      "2013 г."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "България се присъединява към НАТО на 29 март 2004 г.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-012",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "easy",
+    "prompt": "Кога България става пълноправен член на Европейския съюз?",
+    "options": [
+      "1 януари 2004 г.",
+      "1 януари 2010 г.",
+      "1 януари 2007 г.",
+      "1 януари 2013 г."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Договорът за присъединяване е подписан през 2005 г., а членството на България в Европейския съюз започва на 1 януари 2007 г.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-013",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "В кой град е преместена българската столица от Плиска при възкачването на Симеон I?",
+    "options": [
+      "Охрид",
+      "Преслав",
+      "Средец",
+      "Търново"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "След отстраняването на Владимир столицата е преместена от Плиска в Преслав, а Симеон заема престола през 893 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-014",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Каква византийска титла получава хан Тервел, след като помага на Юстиниан II да си върне престола?",
+    "options": [
+      "Севастократор",
+      "Деспот",
+      "Кесар",
+      "Патрикий"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Тервел подпомага възстановяването на Юстиниан II на византийския престол и е удостоен с високата титла кесар.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-015",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Кой византийски император загива при разгрома на войската му от хан Крум през 811 г.?",
+    "options": [
+      "Василий II",
+      "Константин IV",
+      "Никифор I",
+      "Алексий I Комнин"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "През 811 г. армията на Никифор I е разгромена от българите при хан Крум, а самият император загива.",
+    "sourceTitle": "Encyclopaedia Britannica — Хан Крум",
+    "sourceUrl": "https://www.britannica.com/biography/Krum",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-016",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Кой син на Борис I прави опит да възстанови езичеството след неговото оттегляне?",
+    "options": [
+      "Симеон",
+      "Владимир-Расате",
+      "Гаврил",
+      "Петър"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Владимир прави опит да върне езическите порядки. Борис I излиза от манастира и го отстранява от престола.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-017",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "Кой византийски император побеждава войската на цар Самуил през 1014 г.?",
+    "options": [
+      "Василий II",
+      "Юстиниан I",
+      "Мануил I Комнин",
+      "Ираклий"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "През 1014 г. Василий II нанася тежко поражение на Самуиловата армия и нарежда ослепяването на множество пленници.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-018",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "Под властта на коя държава попадат българските земи през 1018 г.?",
+    "options": [
+      "Византийската империя",
+      "Османската империя",
+      "Франкската империя",
+      "Латинската империя"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "През 1018 г. Първото българско царство губи независимостта си и българските земи преминават под византийска власт.",
+    "sourceTitle": "Encyclopaedia Britannica — Първата българска държава",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/The-first-Bulgarian-empire",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-019",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Кой договор налага мирните условия на България след Първата световна война?",
+    "options": [
+      "Севърският договор",
+      "Ньойският договор",
+      "Трианонският договор",
+      "Сенжерменският договор"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Ньойският договор от 1919 г. урежда следвоенните условия за България и ѝ налага териториални, военни и финансови ограничения.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-020",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "На страната на кой военнополитически блок участва България в Първата световна война?",
+    "options": [
+      "Антантата",
+      "Балканския съюз",
+      "Свещения съюз",
+      "Централните сили"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "България участва в Първата световна война на страната на Централните сили.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-021",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "През коя година монархията в България е заменена с република?",
+    "options": [
+      "1944 г.",
+      "1946 г.",
+      "1947 г.",
+      "1956 г."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "България е провъзгласена за народна република през 1946 г., когато монархическата форма на управление е премахната.",
+    "sourceTitle": "Министерски съвет на Република България — История на България",
+    "sourceUrl": "https://government.bg/en/About-Bulgaria/HISTORY",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-022",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "В кой град заседава Учредителното събрание, изработило първата българска конституция през 1879 г.?",
+    "options": [
+      "София",
+      "Пловдив",
+      "Търново",
+      "Русе"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Учредителното събрание се свиква в Търново през 1879 г. и изработва конституцията, останала известна като Търновската.",
+    "sourceTitle": "Encyclopaedia Britannica — Санстефанският и Берлинският договор",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/Treaties-of-San-Stefano-and-Berlin",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-023",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Кой председател на Народното събрание организира противодействието на преврата срещу Александър Батенберг през 1886 г.?",
+    "options": [
+      "Стефан Стамболов",
+      "Константин Стоилов",
+      "Драган Цанков",
+      "Васил Радославов"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "След преврата срещу Александър Батенберг Стефан Стамболов, тогава председател на Народното събрание, оглавява противодействието заедно със Сава Муткуров.",
+    "sourceTitle": "Encyclopaedia Britannica — Санстефанският и Берлинският договор",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/Treaties-of-San-Stefano-and-Berlin",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-024",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Коя спогодба от 1886 г. урежда положението след Съединението, като княз Александър е назначен и за генерал-губернатор на Източна Румелия?",
+    "options": [
+      "Цариградската конвенция за Суецкия канал",
+      "Лондонският протокол",
+      "Мюрцщегската програма",
+      "Топханенската спогодба"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Топханенската спогодба от 1886 г. признава новото положение чрез назначаването на българския княз за генерал-губернатор на Източна Румелия.",
+    "sourceTitle": "Encyclopaedia Britannica — Санстефанският и Берлинският договор",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/Treaties-of-San-Stefano-and-Berlin",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-025",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "medium",
+    "prompt": "Кой е първият княз на България след Освобождението?",
+    "options": [
+      "Фердинанд I",
+      "Александър II",
+      "Александър I Батенберг",
+      "Борис III"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Александър I Батенберг е избран за български княз през 1879 г. и управлява до 1886 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Александър I Батенберг",
+    "sourceUrl": "https://www.britannica.com/biography/Alexander-I-prince-of-Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-026",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска история",
+    "difficulty": "hard",
+    "prompt": "Кой руски император нарежда изтеглянето на руските офицери от българската армия след Съединението през 1885 г.?",
+    "options": [
+      "Александър II",
+      "Александър III",
+      "Николай I",
+      "Николай II"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "След Съединението Александър III отзовава руските офицери и съветници от българската армия в знак на неодобрение на самостоятелните български действия.",
+    "sourceTitle": "Encyclopaedia Britannica — Санстефанският и Берлинският договор",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/Treaties-of-San-Stefano-and-Berlin",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-027",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "Кой град е столица на България?",
+    "options": [
+      "Пловдив",
+      "София",
+      "Варна",
+      "Велико Търново"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "София е столицата на България и се намира в котловина в западната част на страната.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-028",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "Кое море мие източните брегове на България?",
+    "options": [
+      "Егейско море",
+      "Адриатическо море",
+      "Йонийско море",
+      "Черно море"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Източната граница на България е по крайбрежието на Черно море.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-029",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "В коя планина се намира връх Мусала?",
+    "options": [
+      "Пирин",
+      "Рила",
+      "Стара планина",
+      "Витоша"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Мусала се издига в Рила и е най-високият връх както в България, така и на Балканския полуостров.",
+    "sourceTitle": "Encyclopaedia Britannica — Рила",
+    "sourceUrl": "https://www.britannica.com/place/Rila",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-030",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Кой е най-високият връх на Стара планина?",
+    "options": [
+      "Миджур",
+      "Ком",
+      "Ботев",
+      "Вежен"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Връх Ботев, висок около 2376 метра, е първенецът на Стара планина.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-031",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Коя планина има за свой най-висок връх Вихрен?",
+    "options": [
+      "Рила",
+      "Пирин",
+      "Родопите",
+      "Беласица"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Вихрен е най-високият връх на Пирин, а по височина в България отстъпва само на Мусала.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-032",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "hard",
+    "prompt": "Кой е най-високият връх в Родопите?",
+    "options": [
+      "Голям Перелик",
+      "Персенк",
+      "Снежанка",
+      "Голяма Сюткя"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Голям Перелик е най-високият връх в Родопите с височина около 2191 метра.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-033",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "Коя река образува по-голямата част от границата между България и Румъния?",
+    "options": [
+      "Марица",
+      "Дунав",
+      "Искър",
+      "Тимок"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Река Дунав очертава по-голямата част от северната граница на България с Румъния.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-034",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "Коя от изброените държави граничи с България на запад?",
+    "options": [
+      "Албания",
+      "Черна гора",
+      "Сърбия",
+      "Босна и Херцеговина"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Сърбия е западна съседка на България. Албания, Черна гора и Босна и Херцеговина нямат обща граница с нея.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-035",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Коя голяма равнина се простира между Дунав и Предбалкана?",
+    "options": [
+      "Горнотракийската низина",
+      "Софийското поле",
+      "Дунавската равнина",
+      "Казанлъшката котловина"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Дунавската равнина заема значителна част от Северна България, южно от Дунав и северно от Предбалкана.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-036",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "hard",
+    "prompt": "Коя планинска система се простира успоредно на Стара планина, южно от Задбалканските котловини?",
+    "options": [
+      "Странджа",
+      "Средна гора",
+      "Сакар",
+      "Люлин"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Средна гора е част от преходната област между Северна и Южна България и се простира южно от Задбалканските котловини.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-037",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "Коя планина се издига непосредствено южно от София?",
+    "options": [
+      "Витоша",
+      "Славянка",
+      "Осогово",
+      "Странджа"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Витоша се намира край София и е част от планинското обкръжение на столицата.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-038",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "В кое море се влива река Марица?",
+    "options": [
+      "Черно море",
+      "Адриатическо море",
+      "Егейско море",
+      "Мраморно море"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Марица извира в Рила, протича през България и се влива в Егейско море. Долното ѝ течение образува граница между Гърция и Турция.",
+    "sourceTitle": "Encyclopaedia Britannica — Река Марица",
+    "sourceUrl": "https://www.britannica.com/place/Maritsa-River",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-039",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "На коя голяма река е приток Искър?",
+    "options": [
+      "Марица",
+      "Дунав",
+      "Струма",
+      "Места"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Искър прорязва Стара планина и се влива в Дунав западно от Никопол.",
+    "sourceTitle": "Encyclopaedia Britannica — Река Искър",
+    "sourceUrl": "https://www.britannica.com/place/Iskur-River",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-040",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "hard",
+    "prompt": "От коя планина извира река Струма?",
+    "options": [
+      "Витоша",
+      "Рила",
+      "Пирин",
+      "Стара планина"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Струма извира от Витоша, преминава през Западна България и Северна Гърция и достига Егейско море.",
+    "sourceTitle": "Encyclopaedia Britannica — Река Струма",
+    "sourceUrl": "https://www.britannica.com/place/Struma-River",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-041",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "hard",
+    "prompt": "Коя от тези реки е приток на Марица?",
+    "options": [
+      "Янтра",
+      "Арда",
+      "Осъм",
+      "Вит"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Арда е сред големите притоци на Марица. Янтра, Осъм и Вит се оттичат към Дунав.",
+    "sourceTitle": "Encyclopaedia Britannica — Река Марица",
+    "sourceUrl": "https://www.britannica.com/place/Maritsa-River",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-042",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "hard",
+    "prompt": "Коя планина дава началото на реките Искър, Марица и Места?",
+    "options": [
+      "Пирин",
+      "Родопите",
+      "Рила",
+      "Средна гора"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "В Рила са изворните области на Искър, Марица и Места, чиито води се оттичат към различни морски басейни.",
+    "sourceTitle": "Encyclopaedia Britannica — Рила",
+    "sourceUrl": "https://www.britannica.com/place/Rila",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-043",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "С колония на коя едра водолюбива птица е особено известен резерватът „Сребърна“?",
+    "options": [
+      "Розово фламинго",
+      "Ням лебед",
+      "Къдроглав пеликан",
+      "Черен щъркел"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Езерото Сребърна е важно място за гнездене на къдроглавия пеликан и на много други водолюбиви птици.",
+    "sourceTitle": "ЮНЕСКО — Природен резерват „Сребърна“",
+    "sourceUrl": "https://whc.unesco.org/en/list/219/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-044",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Край кой областен град се намира езерото Сребърна?",
+    "options": [
+      "Видин",
+      "Плевен",
+      "Силистра",
+      "Шумен"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Сребърна се намира приблизително на 16 километра западно от Силистра, близо до река Дунав.",
+    "sourceTitle": "ЮНЕСКО — Природен резерват „Сребърна“",
+    "sourceUrl": "https://whc.unesco.org/en/list/219/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-045",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "easy",
+    "prompt": "Кой от тези български градове има пристанище на Черно море?",
+    "options": [
+      "Русе",
+      "Лом",
+      "Бургас",
+      "Свищов"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Бургас е голям черноморски пристанищен град. Русе, Лом и Свищов са пристанища на Дунав.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-046",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Кое българско селище е известно с минерална вода с температура около 103 °C?",
+    "options": [
+      "Хисаря",
+      "Вършец",
+      "Сапарева баня",
+      "Банкя"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "В Сапарева баня има изключително горещ минерален извор, чиято вода достига около 103 °C.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-047",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Какъв е произходът на много от високопланинските езера в Рила и Пирин?",
+    "options": [
+      "Ледников",
+      "Вулкански",
+      "Крайморски",
+      "Речен"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Много от езерата в Рила и Пирин заемат вдлъбнатини, оформени от някогашни планински ледници.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-048",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска география",
+    "difficulty": "medium",
+    "prompt": "Какъв климат преобладава в по-голямата част от България?",
+    "options": [
+      "Екваториален",
+      "Умереноконтинентален",
+      "Субарктичен",
+      "Тропичен мусонен"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "В значителна част от България климатът е умереноконтинентален, а в южните райони се усеща средиземноморско влияние.",
+    "sourceTitle": "Encyclopaedia Britannica — България: природа и география",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-049",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "Кой е авторът на романа „Под игото“?",
+    "options": [
+      "Алеко Константинов",
+      "Димитър Димов",
+      "Йордан Йовков",
+      "Иван Вазов"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Иван Вазов създава „Под игото“ — роман за българското общество и борбата за освобождение в навечерието на Априлското въстание.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-050",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "Кой литературен герой е създаден от Алеко Константинов?",
+    "options": [
+      "Бойчо Огнянов",
+      "Борис Морев",
+      "Бай Ганьо",
+      "Шибил"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Алеко Константинов създава Бай Ганьо като сатиричен образ на съвременния му български обществен живот.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-051",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "Повестта „Гераците“ е дело на кой български писател?",
+    "options": [
+      "Антон Страшимиров",
+      "Димитър Талев",
+      "Любен Каравелов",
+      "Елин Пелин"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Елин Пелин публикува „Гераците“ през 1911 г. В повестта той проследява разпадането на едно селско семейство.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-052",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "С кой писател свързваме сборника „Старопланински легенди“?",
+    "options": [
+      "Елин Пелин",
+      "Николай Райнов",
+      "Йордан Йовков",
+      "Димитър Димов"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "„Старопланински легенди“ е сборник с разкази на Йордан Йовков, издаден през 1927 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-053",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "hard",
+    "prompt": "Кой поет създава литературната мистификация „На Острова на блажените“?",
+    "options": [
+      "Пейо Яворов",
+      "Димчо Дебелянов",
+      "Николай Лилиев",
+      "Пенчо Славейков"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "В „На Острова на блажените“ Пенчо Славейков представя стихотворения и биографии на въображаеми поети. Книгата излиза през 1910 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-054",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "На кой поет принадлежи стихосбирката „Моторни песни“?",
+    "options": [
+      "Христо Смирненски",
+      "Никола Вапцаров",
+      "Гео Милев",
+      "Христо Ботев"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "„Моторни песни“ е стихосбирка на Никола Вапцаров, публикувана през 1940 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-055",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "Кой описва свои преживявания в „Записки по българските въстания“?",
+    "options": [
+      "Стоян Заимов",
+      "Георги Раковски",
+      "Петко Р. Славейков",
+      "Захари Стоянов"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Захари Стоянов е автор на „Записки по българските въстания“, в които разказва като участник и свидетел на революционните събития.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-056",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "hard",
+    "prompt": "Кой старобългарски книжовник е автор на „Шестоднев“?",
+    "options": [
+      "Черноризец Храбър",
+      "Константин Преславски",
+      "Презвитер Козма",
+      "Йоан Екзарх"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Йоан Екзарх създава „Шестоднев“ през Златния век на българската книжнина. Съчинението разглежда сътворението на света.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-057",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "hard",
+    "prompt": "Кой български патриарх е водеща фигура в Търновската книжовна школа през XIV век?",
+    "options": [
+      "Евтимий",
+      "Дамян",
+      "Йоаким I",
+      "Герман"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Патриарх Евтимий е сред най-значимите представители на Търновската книжовна школа и работи за усъвършенстването на книжовния език.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-058",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "hard",
+    "prompt": "Кой възрожденски книжовник издава сборника „Неделник“ през 1806 г.?",
+    "options": [
+      "Паисий Хилендарски",
+      "Неофит Рилски",
+      "Софроний Врачански",
+      "Иван Богоров"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "„Неделник“ на Софроний Врачански е сред основополагащите печатни книги на новобългарската книжнина.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-059",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "hard",
+    "prompt": "Кой литературен критик основава списание „Мисъл“?",
+    "options": [
+      "Боян Пенев",
+      "Владимир Василев",
+      "Кръстьо Кръстев",
+      "Иван Шишманов"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Кръстьо Кръстев основава списание „Мисъл“ през 1892 г. Около него се оформя важен кръг от български писатели модернисти.",
+    "sourceTitle": "Encyclopaedia Britannica — Българска литература",
+    "sourceUrl": "https://www.britannica.com/art/Bulgarian-literature",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-060",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "С кой светец е свързано основаването на Рилския манастир?",
+    "options": [
+      "Свети Иван Рилски",
+      "Свети Климент Охридски",
+      "Свети Наум",
+      "Свети Патриарх Евтимий"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Според историческата традиция Рилският манастир е основан през X век от отшелника свети Иван Рилски.",
+    "sourceTitle": "ЮНЕСКО — Рилски манастир",
+    "sourceUrl": "https://whc.unesco.org/en/list/216/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-061",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "Какъв вид паметник е Мадарският конник?",
+    "options": [
+      "Скален релеф",
+      "Бронзова статуя",
+      "Подова мозайка",
+      "Стенопис в църква"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Мадарският конник е релеф, издялан в скалите край село Мадара. Той изобразява конник, който побеждава лъв.",
+    "sourceTitle": "ЮНЕСКО — Мадарски конник",
+    "sourceUrl": "https://whc.unesco.org/en/list/43/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-062",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "Коя българска църква е прочута със стенописите си от 1259 г.?",
+    "options": [
+      "Базиликата „Света София“",
+      "Църквата „Свети Стефан“ в Несебър",
+      "Боянската църква",
+      "Църквата „Свети Димитър“ в Търново"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Стенописите от 1259 г. в Боянската църква са сред най-ценните паметници на средновековната живопис в България.",
+    "sourceTitle": "ЮНЕСКО — Боянска църква",
+    "sourceUrl": "https://whc.unesco.org/en/list/42/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-063",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "На кой древен народ принадлежи прочутата гробница в Казанлък?",
+    "options": [
+      "Прабългарите",
+      "Славяните",
+      "Келтите",
+      "Траките"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Казанлъшката гробница е тракийски паметник от края на IV век пр.н.е., известен с добре запазените си стенописи.",
+    "sourceTitle": "ЮНЕСКО — Тракийска гробница в Казанлък",
+    "sourceUrl": "https://whc.unesco.org/en/list/44/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-064",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "Коя гробница се отличава с релефни женски фигури, наречени кариатиди?",
+    "options": [
+      "Казанлъшката гробница",
+      "Александровската гробница",
+      "Гробницата при Свещари",
+      "Поморийската гробница"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "В централната камера на Свещарската гробница има десет женски фигури с растителни елементи, известни като кариатиди.",
+    "sourceTitle": "ЮНЕСКО — Тракийска гробница при Свещари",
+    "sourceUrl": "https://whc.unesco.org/en/list/359/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-065",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "Край кое село се намира включеният в списъка на ЮНЕСКО комплекс от скални църкви в долината на Русенски Лом?",
+    "options": [
+      "Иваново",
+      "Арбанаси",
+      "Жеравна",
+      "Боженци"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Ивановските скални църкви се намират край село Иваново в долината на Русенски Лом и пазят ценни средновековни стенописи.",
+    "sourceTitle": "ЮНЕСКО — Ивановски скални църкви",
+    "sourceUrl": "https://whc.unesco.org/en/list/45/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-066",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "medium",
+    "prompt": "Кое антично име се свързва с днешния Несебър?",
+    "options": [
+      "Одесос",
+      "Аполония",
+      "Месембрия",
+      "Сердика"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Несебър е известен в Античността като Месембрия. Старият град съхранява следи от тракийската, гръцката и средновековната култура.",
+    "sourceTitle": "Encyclopaedia Britannica — История на България",
+    "sourceUrl": "https://www.britannica.com/place/Bulgaria/History",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-067",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "Кои два цвята традиционно се съчетават в българската мартеница?",
+    "options": [
+      "Синьо и жълто",
+      "Бяло и червено",
+      "Зелено и бяло",
+      "Черно и златно"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Мартениците се изработват от усукани бели и червени конци и се подаряват за здраве и благополучие на 1 март.",
+    "sourceTitle": "ЮНЕСКО — Културни практики, свързани с 1 март",
+    "sourceUrl": "https://ich.unesco.org/en/RL/cultural-practices-associated-to-the-1st-of-march-01287",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-068",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Българска култура",
+    "difficulty": "easy",
+    "prompt": "Какво е характерното действие в нестинарския обред?",
+    "options": [
+      "Прескачане на река",
+      "Катерене по високо дърво",
+      "Гребане със запалени факли",
+      "Танцуване върху жарава"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Нестинарството включва ритуален танц върху гореща жарава. Традицията е особено свързана със село Българи в Странджа.",
+    "sourceTitle": "ЮНЕСКО — Нестинарството в село Българи",
+    "sourceUrl": "https://ich.unesco.org/en/RL/nestinarstvo-messages-from-the-past-the-panagyr-of-saints-constantine-and-helena-in-the-village-of-bulgari-00191",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-069",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "easy",
+    "prompt": "Кой е най-големият океан на Земята?",
+    "options": [
+      "Тихият океан",
+      "Атлантическият океан",
+      "Индийският океан",
+      "Северният ледовит океан"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Тихият океан е най-големият и най-дълбокият океански басейн на Земята.",
+    "sourceTitle": "NOAA — Кой е най-големият океански басейн на Земята?",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/biggestocean.html",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-070",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "easy",
+    "prompt": "В коя част на света се простира пустинята Сахара?",
+    "options": [
+      "Южна Америка",
+      "Централна Азия",
+      "Северна Африка",
+      "Западна Австралия"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Сахара заема огромна част от Северна Африка и е най-голямата гореща пустиня в света.",
+    "sourceTitle": "Encyclopaedia Britannica — Сахара",
+    "sourceUrl": "https://www.britannica.com/place/Sahara-desert-Africa",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-071",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "easy",
+    "prompt": "Коя планинска верига се простира по западния край на Южна Америка?",
+    "options": [
+      "Скалистите планини",
+      "Андите",
+      "Апалачите",
+      "Алпите"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Андите следват тихоокеанското крайбрежие на Южна Америка и образуват основния планински гръбнак на континента.",
+    "sourceTitle": "Encyclopaedia Britannica — Южна Америка",
+    "sourceUrl": "https://www.britannica.com/place/South-America",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-072",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "easy",
+    "prompt": "Кой град е столица на Австралия?",
+    "options": [
+      "Сидни",
+      "Мелбърн",
+      "Пърт",
+      "Канбера"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Столицата на Австралия е Канбера, където се намират парламентът и основните федерални институции.",
+    "sourceTitle": "Национален столичен орган на Австралия — Столични зони на Канбера",
+    "sourceUrl": "https://www.nca.gov.au/planning/planning-act/designated-areas",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-073",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "easy",
+    "prompt": "В кое море се влива Нил?",
+    "options": [
+      "Червено море",
+      "Арабско море",
+      "Черно море",
+      "Средиземно море"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Нил тече на север през Североизточна Африка и се влива в Средиземно море чрез делта на египетското крайбрежие.",
+    "sourceTitle": "National Geographic — Река Нил",
+    "sourceUrl": "https://education.nationalgeographic.org/resource/nile-river/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-074",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "easy",
+    "prompt": "Коя е столицата на Канада?",
+    "options": [
+      "Торонто",
+      "Монреал",
+      "Ванкувър",
+      "Отава"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Отава е столицата на Канада и се намира на река Отава в провинция Онтарио.",
+    "sourceTitle": "Правителство на Канада — Територия, климат и градове",
+    "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/land-climate.html",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-075",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "В коя планинска система се намира връх Еверест?",
+    "options": [
+      "Каракорум",
+      "Хиндукуш",
+      "Хималаите",
+      "Памир"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Еверест е част от Хималаите и се издига на границата между Непал и Китай.",
+    "sourceTitle": "Encyclopaedia Britannica — Най-високите върхове по континенти",
+    "sourceUrl": "https://www.britannica.com/story/7-or-8-summits-the-worlds-highest-mountains-by-continent",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-076",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "В кой океан се влива Амазонка?",
+    "options": [
+      "Тихия океан",
+      "Атлантическия океан",
+      "Индийския океан",
+      "Северния ледовит океан"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Амазонка тече от запад на изток през северната част на Южна Америка и достига Атлантическия океан на бразилското крайбрежие.",
+    "sourceTitle": "Encyclopaedia Britannica — Река Амазонка",
+    "sourceUrl": "https://www.britannica.com/place/Amazon-River",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-077",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "В кой океан се намира остров Мадагаскар?",
+    "options": [
+      "Индийския океан",
+      "Атлантическия океан",
+      "Тихия океан",
+      "Южния океан"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Мадагаскар се намира в югозападната част на Индийския океан, край югоизточния бряг на Африка.",
+    "sourceTitle": "Encyclopaedia Britannica — Мадагаскар",
+    "sourceUrl": "https://www.britannica.com/place/Madagascar",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-078",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "Кое море приема водите на Дунав?",
+    "options": [
+      "Балтийско море",
+      "Черно море",
+      "Северно море",
+      "Каспийско море"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Дунав извира в Германия и се влива в Черно море чрез обширна делта.",
+    "sourceTitle": "Encyclopaedia Britannica — Река Дунав",
+    "sourceUrl": "https://www.britannica.com/place/Danube-River",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-079",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "Кои две морета свързва Босфорът?",
+    "options": [
+      "Мраморно и Егейско море",
+      "Средиземно и Червено море",
+      "Черно и Мраморно море",
+      "Балтийско и Северно море"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Босфорът свързва Черно с Мраморно море и разделя европейската и азиатската част на Истанбул.",
+    "sourceTitle": "Encyclopaedia Britannica — Важни морски проливи",
+    "sourceUrl": "https://www.britannica.com/topic/List-of-Important-Straits",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-080",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "В коя държава се намира пустинята Атакама?",
+    "options": [
+      "Чили",
+      "Еквадор",
+      "Уругвай",
+      "Парагвай"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Атакама е изключително суха пустиня в Северно Чили, между крайбрежните планини и Андите.",
+    "sourceTitle": "Encyclopaedia Britannica — Пустинята Атакама",
+    "sourceUrl": "https://www.britannica.com/place/Atacama-Desert",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-081",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "medium",
+    "prompt": "В коя африканска държава се издига Килиманджаро?",
+    "options": [
+      "Танзания",
+      "Кения",
+      "Уганда",
+      "Етиопия"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Килиманджаро се намира в Североизточна Танзания близо до границата с Кения и е най-високият планински масив в Африка.",
+    "sourceTitle": "Encyclopaedia Britannica — Килиманджаро",
+    "sourceUrl": "https://www.britannica.com/place/Kilimanjaro",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-082",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "hard",
+    "prompt": "Кои две държави споделят езерото Титикака?",
+    "options": [
+      "Перу и Боливия",
+      "Чили и Аржентина",
+      "Бразилия и Парагвай",
+      "Колумбия и Венецуела"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Езерото Титикака се намира високо в Андите на границата между Перу и Боливия.",
+    "sourceTitle": "Encyclopaedia Britannica — Езерото Титикака",
+    "sourceUrl": "https://www.britannica.com/place/Lake-Titicaca",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-083",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "hard",
+    "prompt": "Коя е единствената река, която изтича от езерото Байкал?",
+    "options": [
+      "Ангара",
+      "Селенга",
+      "Лена",
+      "Об"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "В Байкал се вливат множество реки, но единственият му отток е Ангара, която е приток на Енисей.",
+    "sourceTitle": "Encyclopaedia Britannica — Езерото Байкал",
+    "sourceUrl": "https://www.britannica.com/place/Lake-Baikal",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-084",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "hard",
+    "prompt": "Как се нарича столицата на Гренландия?",
+    "options": [
+      "Рейкявик",
+      "Торсхавн",
+      "Лонгийърбиен",
+      "Нуук"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Нуук е столицата на самоуправляващата се Гренландия, която е част от Кралство Дания.",
+    "sourceTitle": "Encyclopaedia Britannica — Гренландия",
+    "sourceUrl": "https://www.britannica.com/place/Greenland",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-085",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "hard",
+    "prompt": "Кой пролив се намира между остров Суматра и Малайския полуостров?",
+    "options": [
+      "Зондският пролив",
+      "Малакският пролив",
+      "Ломбокският пролив",
+      "Макасарският пролив"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Малакският пролив отделя Суматра от Малайския полуостров и е един от най-натоварените морски пътища в света.",
+    "sourceTitle": "Encyclopaedia Britannica — Важни морски проливи",
+    "sourceUrl": "https://www.britannica.com/topic/List-of-Important-Straits",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-086",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна география",
+    "difficulty": "hard",
+    "prompt": "Кой пролив отделя Южна Америка от Антарктида?",
+    "options": [
+      "Протокът Дрейк",
+      "Магелановият проток",
+      "Беринговият проток",
+      "Датският проток"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Протокът Дрейк се намира южно от нос Хорн и отделя Южна Америка от Антарктида.",
+    "sourceTitle": "Encyclopaedia Britannica — Южна Америка",
+    "sourceUrl": "https://www.britannica.com/place/South-America",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-087",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "Коя древна цивилизация построява пирамидите в Гиза?",
+    "options": [
+      "Шумерската",
+      "Финикийската",
+      "Древноегипетската",
+      "Персийската"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Пирамидите в Гиза са царски погребални паметници на Древен Египет и са част от некропола на древния Мемфис.",
+    "sourceTitle": "ЮНЕСКО — Мемфис и некрополите с пирамидите от Гиза до Дахшур",
+    "sourceUrl": "https://whc.unesco.org/en/list/86/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-088",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "Кой се смята за първия римски император?",
+    "options": [
+      "Юлий Цезар",
+      "Нерон",
+      "Октавиан Август",
+      "Траян"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Октавиан Август установява принципата през 27 г. пр.н.е. и е признат за първия римски император.",
+    "sourceTitle": "Encyclopaedia Britannica — Октавиан Август",
+    "sourceUrl": "https://www.britannica.com/biography/Augustus-Roman-emperor",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-089",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "Кой е първият президент на Съединените американски щати?",
+    "options": [
+      "Томас Джеферсън",
+      "Джон Адамс",
+      "Джордж Вашингтон",
+      "Ейбрахам Линкълн"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Джордж Вашингтон заема президентския пост през 1789 г. и служи два мандата до 1797 г.",
+    "sourceTitle": "Маунт Върнън — Джордж Вашингтон, първият президент",
+    "sourceUrl": "https://www.mountvernon.org/george-washington/the-first-president",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-090",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "Кой германски майстор разработва влиятелна система за книгопечатане с подвижни метални букви в Европа през XV век?",
+    "options": [
+      "Йоханес Гутенберг",
+      "Албрехт Дюрер",
+      "Герард Меркатор",
+      "Йоханес Кеплер"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Гутенберг съчетава подвижни метални букви, подходящо мастило и печатарска преса в система, която преобразява европейското книгоиздаване.",
+    "sourceTitle": "Encyclopaedia Britannica — Йоханес Гутенберг",
+    "sourceUrl": "https://www.britannica.com/biography/Johannes-Gutenberg",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-091",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "При коя битка Наполеон Бонапарт претърпява окончателното си военно поражение през 1815 г.?",
+    "options": [
+      "Аустерлиц",
+      "Ватерло",
+      "Йена",
+      "Маренго"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "На 18 юни 1815 г. Наполеон е победен при Ватерло от съюзническите войски на Уелингтън и Блюхер.",
+    "sourceTitle": "Национален военен музей на Великобритания — Битката при Ватерло",
+    "sourceUrl": "https://www.nam.ac.uk/explore/battle-waterloo",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-092",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "Кой мореплавател достига Карибите през 1492 г., търсейки западен път към Азия?",
+    "options": [
+      "Васко да Гама",
+      "Христофор Колумб",
+      "Фернандо Магелан",
+      "Джеймс Кук"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "През първото си атлантическо плаване през 1492 г. Христофор Колумб достига острови в Карибския регион, като смята, че се приближава към Азия.",
+    "sourceTitle": "Encyclopaedia Britannica — Първото плаване на Христофор Колумб",
+    "sourceUrl": "https://www.britannica.com/biography/Christopher-Columbus/The-first-voyage",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-093",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "easy",
+    "prompt": "Коя парижка крепост е превзета на 14 юли 1789 г.?",
+    "options": [
+      "Консиержери",
+      "Бастилията",
+      "Венсенският замък",
+      "Лувърът"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Превземането на Бастилията на 14 юли 1789 г. се превръща в символично събитие на Френската революция.",
+    "sourceTitle": "Encyclopaedia Britannica — Френската революция: събитията от 1789 г.",
+    "sourceUrl": "https://www.britannica.com/event/French-Revolution/Events-of-1789",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-094",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "В кое средновековно кралство е издадена Магна харта през 1215 г.?",
+    "options": [
+      "Франция",
+      "Англия",
+      "Кастилия",
+      "Унгария"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Английският крал Джон приема Магна харта през 1215 г. под натиска на бароните. Документът ограничава кралската власт чрез писани правила.",
+    "sourceTitle": "Encyclopaedia Britannica — Магна харта",
+    "sourceUrl": "https://www.britannica.com/topic/Magna-Carta",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-095",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "Кой град е столица на Византийската империя?",
+    "options": [
+      "Антиохия",
+      "Константинопол",
+      "Александрия",
+      "Солун"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Константинопол е политическият и религиозният център на Византия в продължение на векове, до османското му завладяване през 1453 г.",
+    "sourceTitle": "Британска библиотека — Последният ден на Константинопол",
+    "sourceUrl": "https://www.bl.uk/stories/blogs/posts/the-last-day-of-constantinople",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-096",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "Кой богослов е автор на Деветдесет и петте тезиса от 1517 г.?",
+    "options": [
+      "Жан Калвин",
+      "Мартин Лутер",
+      "Улрих Цвингли",
+      "Еразъм Ротердамски"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Мартин Лутер пише тезисите си по въпроса за индулгенциите. Те се превръщат във важен тласък за Реформацията.",
+    "sourceTitle": "Encyclopaedia Britannica — Деветдесет и петте тезиса",
+    "sourceUrl": "https://www.britannica.com/event/Ninety-five-Theses",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-097",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "През коя година е отворена Берлинската стена?",
+    "options": [
+      "1987 г.",
+      "1989 г.",
+      "1990 г.",
+      "1991 г."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "На 9 ноември 1989 г. са отворени граничните пунктове в Берлинската стена, което бележи нейното падане.",
+    "sourceTitle": "Encyclopaedia Britannica — Берлинската стена",
+    "sourceUrl": "https://www.britannica.com/topic/Berlin-Wall",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-098",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "Кой древногръцки философ е учител на младия Александър Велики?",
+    "options": [
+      "Аристотел",
+      "Платон",
+      "Сократ",
+      "Епикур"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Аристотел обучава Александър приблизително между неговата тринадесета и шестнадесета година и насърчава интереса му към философията и науката.",
+    "sourceTitle": "Encyclopaedia Britannica — Александър Велики",
+    "sourceUrl": "https://www.britannica.com/biography/Alexander-the-Great",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-099",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "Коя цивилизация изгражда Мачу Пикчу през XV век?",
+    "options": [
+      "Ацтеките",
+      "Маите",
+      "Инките",
+      "Олмеките"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Мачу Пикчу е създаден в пределите на Империята на инките и е забележителен пример за нейната архитектура и инженерство.",
+    "sourceTitle": "ЮНЕСКО — Историческото светилище Мачу Пикчу",
+    "sourceUrl": "https://whc.unesco.org/en/list/274/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-100",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "medium",
+    "prompt": "Владетел на кой древен град е Хамурапи, известен със своя сборник от закони?",
+    "options": [
+      "Ур",
+      "Вавилон",
+      "Ниневия",
+      "Персеполис"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Хамурапи е вавилонски цар. Неговите правни решения са издълбани върху стела, която днес се пази в Лувъра.",
+    "sourceTitle": "Музей Лувър — Законите на Хамурапи",
+    "sourceUrl": "https://www.louvre.fr/en/the-code-of-hammurabi",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-101",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "hard",
+    "prompt": "В коя държава Реставрацията Мейджи възстановява прякото императорско управление през 1868 г.?",
+    "options": [
+      "Китай",
+      "Корея",
+      "Сиам",
+      "Япония"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Реставрацията Мейджи премахва управлението на шогуната Токугава в Япония и поставя началото на бърза модернизация.",
+    "sourceTitle": "Encyclopaedia Britannica — Реставрацията Мейджи",
+    "sourceUrl": "https://www.britannica.com/summary/Meiji-Restoration",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-102",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "hard",
+    "prompt": "Коя война завършва с Вестфалския мир през 1648 г.?",
+    "options": [
+      "Седемгодишната война",
+      "Стогодишната война",
+      "Войната за испанското наследство",
+      "Тридесетгодишната война"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Договорите от Мюнстер и Оснабрюк, известни като Вестфалски мир, слагат край на Тридесетгодишната война в Европа.",
+    "sourceTitle": "Библиотека на Конгреса на САЩ — Вестфалският мир",
+    "sourceUrl": "https://blogs.loc.gov/law/2017/10/the-peace-of-westphalia/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-103",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "hard",
+    "prompt": "Кой френски учен прави решаващия пробив в разчитането на египетските йероглифи през 1822 г.?",
+    "options": [
+      "Жан-Франсоа Шамполион",
+      "Жан-Батист Ламарк",
+      "Жорж Кювие",
+      "Антоан Лавоазие"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Жан-Франсоа Шамполион разкрива основни принципи на йероглифната писменост, използвайки и сведенията от Розетския камък.",
+    "sourceTitle": "Британски музей — Йероглифите: разкриване на Древен Египет, ръководство за учители",
+    "sourceUrl": "https://www.britishmuseum.org/sites/default/files/2022-10/Guide_for_teachers_Hieroglyphs_unlocking_ancient_Egypt_The_British_Museum.pdf",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-104",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Световна история",
+    "difficulty": "hard",
+    "prompt": "Кои римски императори се договарят за религиозна търпимост в Милано през 313 г.?",
+    "options": [
+      "Диоклециан и Максимиан",
+      "Константин I и Лициний",
+      "Теодосий I и Грациан",
+      "Валериан и Галиен"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Споразумението на Константин и Лициний от 313 г., известно като Милански едикт, гарантира свобода на религиозното изповедание и връщане на християнски имоти.",
+    "sourceTitle": "Университет Фордам — Едикти за веротърпимост от 311 и 313 г.",
+    "sourceUrl": "https://sourcebooks.web.fordham.edu/source/edict-milan.asp",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-105",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "Коя планета е известна като Червената планета?",
+    "options": [
+      "Венера",
+      "Меркурий",
+      "Юпитер",
+      "Марс"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Марс изглежда червеникав заради окислените железни минерали в скалите и праха на повърхността му.",
+    "sourceTitle": "НАСА — Факти за Марс",
+    "sourceUrl": "https://science.nasa.gov/mars/facts/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-106",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "От кои химични елементи е съставена водата?",
+    "options": [
+      "Въглерод и кислород",
+      "Водород и кислород",
+      "Водород и азот",
+      "Кислород и сяра"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Молекулата на водата съдържа два водородни атома и един кислороден атом, затова формулата ѝ е H₂O.",
+    "sourceTitle": "Encyclopaedia Britannica — Вода",
+    "sourceUrl": "https://www.britannica.com/science/water",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-107",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "Как се нарича процесът, чрез който зелените растения използват светлина, за да образуват органични вещества?",
+    "options": [
+      "Фотосинтеза",
+      "Ферментация",
+      "Изпарение",
+      "Осмоза"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "При фотосинтезата растенията преобразуват светлинната енергия в химична и използват вода и въглероден диоксид за образуване на органични вещества.",
+    "sourceTitle": "Encyclopaedia Britannica — Фотосинтеза",
+    "sourceUrl": "https://www.britannica.com/science/photosynthesis",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-108",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "Кой човешки орган изпомпва кръвта в кръвоносната система?",
+    "options": [
+      "Черният дроб",
+      "Стомахът",
+      "Далакът",
+      "Сърцето"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Сърцето работи като помпа, която движи кръвта по кръвоносните съдове и осигурява доставката на кислород и хранителни вещества.",
+    "sourceTitle": "Национален институт по сърдечни, белодробни и кръвни заболявания на САЩ — Как работи сърцето",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/heart",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-109",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "С кой уред се измерва температура?",
+    "options": [
+      "Барометър",
+      "Термометър",
+      "Хигрометър",
+      "Анемометър"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Термометърът измерва температурата. Другите изброени уреди служат съответно за налягане, влажност и скорост на вятъра.",
+    "sourceTitle": "Encyclopaedia Britannica — Термометър",
+    "sourceUrl": "https://www.britannica.com/technology/thermometer",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-110",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "Какъв вид небесно тяло е Слънцето?",
+    "options": [
+      "Звезда",
+      "Планета",
+      "Комета",
+      "Естествен спътник"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Слънцето е звездата в центъра на Слънчевата система и излъчва светлина и топлина благодарение на ядрен синтез.",
+    "sourceTitle": "НАСА — Факти за Слънцето",
+    "sourceUrl": "https://science.nasa.gov/sun/facts/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-111",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "easy",
+    "prompt": "Коя от тези частици има отрицателен електричен заряд?",
+    "options": [
+      "Протонът",
+      "Неутронът",
+      "Електронът",
+      "Алфа-частицата"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Електронът носи отрицателен заряд. Протонът е положително зареден, а неутронът е електрически неутрален.",
+    "sourceTitle": "Encyclopaedia Britannica — Електрон",
+    "sourceUrl": "https://www.britannica.com/science/electron",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-112",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Кой газ съставлява най-голямата част от земната атмосфера близо до повърхността?",
+    "options": [
+      "Кислород",
+      "Азот",
+      "Въглероден диоксид",
+      "Аргон"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Около 78% от земната атмосфера е азот, а кислородът е приблизително 21%.",
+    "sourceTitle": "НАСА — Факти за Земята",
+    "sourceUrl": "https://science.nasa.gov/earth/facts/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-113",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Коя молекула съхранява основната наследствена информация в човешките клетки?",
+    "options": [
+      "ДНК",
+      "Глюкоза",
+      "Хемоглобин",
+      "Холестерол"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Дезоксирибонуклеиновата киселина, или ДНК, носи генетичните инструкции за развитието, функционирането и възпроизводството на организма.",
+    "sourceTitle": "Национален институт за изследване на човешкия геном на САЩ — ДНК",
+    "sourceUrl": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-114",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Коя е мерната единица за сила в Международната система SI?",
+    "options": [
+      "Джаул",
+      "Ват",
+      "Паскал",
+      "Нютон"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Силата се измерва в нютони. Един нютон придава на тяло с маса един килограм ускорение един метър за секунда на квадрат.",
+    "sourceTitle": "Национален институт за стандарти и технологии на САЩ — Единици на SI",
+    "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-115",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Кои клетъчни органели произвеждат голяма част от АТФ при аеробното клетъчно дишане?",
+    "options": [
+      "Рибозомите",
+      "Лизозомите",
+      "Митохондриите",
+      "Центриолите"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Митохондриите преобразуват енергията от хранителни вещества и я съхраняват в молекули АТФ, използвани за клетъчните процеси.",
+    "sourceTitle": "Национален институт за изследване на човешкия геном на САЩ — Митохондрии",
+    "sourceUrl": "https://www.genome.gov/genetics-glossary/Mitochondria",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-116",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Кой орган произвежда хормона инсулин?",
+    "options": [
+      "Щитовидната жлеза",
+      "Хипофизата",
+      "Надбъбречната жлеза",
+      "Панкреасът"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Инсулинът се произвежда в панкреаса и подпомага навлизането на глюкоза в клетките, като участва в регулирането на кръвната захар.",
+    "sourceTitle": "Национален институт по диабет, храносмилателни и бъбречни заболявания на САЩ — Какво е диабет?",
+    "sourceUrl": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-117",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Кой уред записва движенията на земната повърхност при земетресение?",
+    "options": [
+      "Спектрометър",
+      "Сеизмограф",
+      "Дозиметър",
+      "Манометър"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Сеизмографът регистрира движението на земята. Полученият запис се нарича сеизмограма.",
+    "sourceTitle": "Геоложка служба на САЩ — Сеизмометри, сеизмографи и сеизмограми",
+    "sourceUrl": "https://www.usgs.gov/faqs/seismometers-seismographs-seismograms-whats-difference-how-do-they-work",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-118",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Кой химичен елемент има символ Na?",
+    "options": [
+      "Азот",
+      "Неон",
+      "Никел",
+      "Натрий"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Na е символът на натрия, произлизащ от латинското му наименование natrium.",
+    "sourceTitle": "Кралско химическо дружество — Натрий",
+    "sourceUrl": "https://periodic-table.rsc.org/element/11/sodium",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-119",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "medium",
+    "prompt": "Кой от изброените метали е течен при температура 20 °C?",
+    "options": [
+      "Галий",
+      "Калай",
+      "Олово",
+      "Живак"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Живакът е течен при 20 °C. Температурата му на топене е приблизително −38,8 °C.",
+    "sourceTitle": "Кралско химическо дружество — Живак",
+    "sourceUrl": "https://periodic-table.rsc.org/element/80/mercury",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-120",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "hard",
+    "prompt": "Около коя планета обикаля спътникът Титан?",
+    "options": [
+      "Сатурн",
+      "Юпитер",
+      "Уран",
+      "Нептун"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Титан е най-големият спътник на Сатурн и се отличава с плътна атмосфера и езера от течни въглеводороди.",
+    "sourceTitle": "НАСА — Факти за Титан",
+    "sourceUrl": "https://science.nasa.gov/saturn/moons/titan/facts/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-121",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "hard",
+    "prompt": "Как се нарича директното преминаване на вещество от твърдо в газообразно състояние?",
+    "options": [
+      "Кондензация",
+      "Кристализация",
+      "Втечняване",
+      "Сублимация"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "При сублимацията веществото преминава от твърдо в газообразно състояние, без да преминава през течната фаза.",
+    "sourceTitle": "Encyclopaedia Britannica — Сублимация",
+    "sourceUrl": "https://www.britannica.com/science/sublimation-phase-change",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-122",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "hard",
+    "prompt": "Коя азотна база се среща в РНК вместо тимин?",
+    "options": [
+      "Аденин",
+      "Урацил",
+      "Гуанин",
+      "Цитозин"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "РНК съдържа аденин, урацил, гуанин и цитозин. В ДНК вместо урацил се използва тимин.",
+    "sourceTitle": "Национален институт за изследване на човешкия геном на САЩ — РНК",
+    "sourceUrl": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/ribonucleic-acid-fact-sheet",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-123",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "hard",
+    "prompt": "Кой процес е основният източник на енергия в ядрото на Слънцето?",
+    "options": [
+      "Ядрено делене на уран",
+      "Ядрен синтез на водород в хелий",
+      "Химично горене на въглерод",
+      "Радиоактивен разпад на радий"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "В слънчевото ядро водородни ядра се сливат и образуват хелий, като част от масата се преобразува в енергия.",
+    "sourceTitle": "НАСА — Факти за Слънцето",
+    "sourceUrl": "https://science.nasa.gov/sun/facts/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-124",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Наука",
+    "difficulty": "hard",
+    "prompt": "С коя база се свързва аденинът в обичайната двойна спирала на ДНК?",
+    "options": [
+      "Цитозин",
+      "Гуанин",
+      "Тимин",
+      "Урацил"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "При комплементарното свързване в ДНК аденинът образува двойка с тимина, а гуанинът — с цитозина.",
+    "sourceTitle": "Национален институт за изследване на човешкия геном на САЩ — ДНК",
+    "sourceUrl": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-125",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "easy",
+    "prompt": "В коя лекоатлетическа дисциплина се състезава Стефка Костадинова?",
+    "options": [
+      "Скок на дължина",
+      "Овчарски скок",
+      "Троен скок",
+      "Скок на височина"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Стефка Костадинова е състезателка в скока на височина и олимпийска шампионка от Атланта през 1996 г.",
+    "sourceTitle": "Olympedia — Стефка Костадинова",
+    "sourceUrl": "https://www.olympedia.org/athletes/65675",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-126",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "easy",
+    "prompt": "Кой зимен спорт съчетава ски бягане и стрелба с пушка?",
+    "options": [
+      "Северна комбинация",
+      "Ски ориентиране",
+      "Ски алпинизъм",
+      "Биатлон"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "В биатлона състезателите изминават трасе със ски и спират на рубежи, за да стрелят по мишени.",
+    "sourceTitle": "Encyclopaedia Britannica — Биатлон",
+    "sourceUrl": "https://www.britannica.com/sports/biathlon",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-127",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "easy",
+    "prompt": "В кой спорт се използва перце вместо топка?",
+    "options": [
+      "Скуош",
+      "Бадминтон",
+      "Тенис на маса",
+      "Падел"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Бадминтонът се играе с ракети и перце, което състезателите прехвърлят над мрежа.",
+    "sourceTitle": "Encyclopaedia Britannica — Бадминтон",
+    "sourceUrl": "https://www.britannica.com/sports/badminton",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-128",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "easy",
+    "prompt": "На каква настилка се провежда тенис турнирът Уимбълдън?",
+    "options": [
+      "Трева",
+      "Червен клей",
+      "Твърда настилка",
+      "Синтетичен килим"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Уимбълдън е единственият турнир от Големия шлем, който се играе на естествена трева.",
+    "sourceTitle": "Encyclopaedia Britannica — Уимбълдън",
+    "sourceUrl": "https://www.britannica.com/sports/Wimbledon-Championships",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-129",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "easy",
+    "prompt": "В кой спорт състезателите на ринга си нанасят удари само с юмруци, защитени с подплатени ръкавици?",
+    "options": [
+      "Таекуондо",
+      "Кикбокс",
+      "Борба",
+      "Бокс"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "В бокса са разрешени удари с юмруци по определени части на тялото; ритниците и борцовите хватки не са част от правилата.",
+    "sourceTitle": "Encyclopaedia Britannica — Бокс",
+    "sourceUrl": "https://www.britannica.com/sports/boxing",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-130",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "easy",
+    "prompt": "Какъв цвят е фланелката на водача в генералното класиране на Тур дьо Франс?",
+    "options": [
+      "Зелена",
+      "Бяла",
+      "Жълта",
+      "Червена"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Жълтата фланелка се носи от колоездача с най-ниско общо време в генералното класиране на Тур дьо Франс.",
+    "sourceTitle": "Encyclopaedia Britannica — Тур дьо Франс",
+    "sourceUrl": "https://www.britannica.com/sports/Tour-de-France",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-131",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "medium",
+    "prompt": "Колко играчи от един отбор има едновременно на игрището в класическия волейбол?",
+    "options": [
+      "Петима",
+      "Седмина",
+      "Осмина",
+      "Шестима"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Във волейбола в зала всеки отбор играе с шестима състезатели на полето.",
+    "sourceTitle": "Международна федерация по волейбол — Основни правила",
+    "sourceUrl": "https://www.fivb.com/volleyball/the-game/basic-rules/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-132",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "medium",
+    "prompt": "Кой национален отбор печели световното първенство по футбол за мъже през 2022 г.?",
+    "options": [
+      "Франция",
+      "Аржентина",
+      "Хърватия",
+      "Бразилия"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Аржентина печели титлата в Катар през 2022 г., след като побеждава Франция във финала след изпълнение на дузпи.",
+    "sourceTitle": "ФИФА — Голмайсторите на световните първенства по футбол",
+    "sourceUrl": "https://www.fifa.com/en/articles/fontaine-mbappe-ronaldo-and-more-every-world-cup-top-scorer",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-133",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "medium",
+    "prompt": "Кой отбор печели първото световно първенство по футбол за мъже през 1930 г.?",
+    "options": [
+      "Аржентина",
+      "Италия",
+      "Уругвай",
+      "Бразилия"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Уругвай става първият световен шампион по футбол през 1930 г., когато турнирът се провежда на негова територия.",
+    "sourceTitle": "ФИФА — Голмайсторите на световните първенства по футбол",
+    "sourceUrl": "https://www.fifa.com/en/articles/fontaine-mbappe-ronaldo-and-more-every-world-cup-top-scorer",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-134",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "medium",
+    "prompt": "Кой град е домакин на първите съвременни олимпийски игри през 1896 г.?",
+    "options": [
+      "Париж",
+      "Лондон",
+      "Атина",
+      "Рим"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Първите олимпийски игри на модерната епоха са проведени в Атина през април 1896 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Олимпийските игри в Атина през 1896 г.",
+    "sourceUrl": "https://www.britannica.com/event/Athens-1896-Olympic-Games",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-135",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "medium",
+    "prompt": "В коя държава възниква съвременното джудо?",
+    "options": [
+      "Китай",
+      "Япония",
+      "Корея",
+      "Тайланд"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Джигоро Кано създава съвременното джудо в Япония и основава школата Кодокан през 1882 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Джудо",
+    "sourceUrl": "https://www.britannica.com/sports/judo",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-136",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "medium",
+    "prompt": "В кой спорт бътерфлай е официален състезателен стил?",
+    "options": [
+      "Скокове във вода",
+      "Художествена гимнастика",
+      "Плуване",
+      "Фигурно пързаляне"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Бътерфлай е един от основните състезателни стилове в плуването, наред със свободния стил, гърба и бруста.",
+    "sourceTitle": "Encyclopaedia Britannica — Плуване",
+    "sourceUrl": "https://www.britannica.com/sports/swimming-sport",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-137",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "hard",
+    "prompt": "На кои зимни олимпийски игри Екатерина Дафовска печели златен медал?",
+    "options": [
+      "Нагано 1998",
+      "Лилехамер 1994",
+      "Солт Лейк Сити 2002",
+      "Торино 2006"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Екатерина Дафовска печели индивидуалното състезание по биатлон на 15 километра в Нагано през 1998 г.",
+    "sourceTitle": "Olympedia — Екатерина Дафовска",
+    "sourceUrl": "https://www.olympedia.org/athletes/80903",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-138",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "hard",
+    "prompt": "С кой футболист Христо Стоичков дели първото място при голмайсторите на световното първенство през 1994 г.?",
+    "options": [
+      "Ромарио",
+      "Роберто Баджо",
+      "Юрген Клинсман",
+      "Олег Саленко"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Стоичков и руският нападател Олег Саленко завършват първенството през 1994 г. с по шест гола.",
+    "sourceTitle": "ФИФА — Голмайсторите на световните първенства по футбол",
+    "sourceUrl": "https://www.fifa.com/en/articles/fontaine-mbappe-ronaldo-and-more-every-world-cup-top-scorer",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-139",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "hard",
+    "prompt": "На кой крак се приземява атлетът след първата фаза на правилно изпълнен троен скок?",
+    "options": [
+      "На противоположния крак",
+      "Едновременно на двата крака",
+      "На произволен крак по избор",
+      "На същия, с който се е оттласнал"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Първата фаза е подскок с приземяване на същия крак. След нея идват крачка с приземяване на другия крак и финален скок към пясъка.",
+    "sourceTitle": "Encyclopaedia Britannica — Троен скок",
+    "sourceUrl": "https://www.britannica.com/sports/triple-jump",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-140",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Спорт",
+    "difficulty": "hard",
+    "prompt": "Колко червени топки има на масата в началото на стандартен фрейм по снукър?",
+    "options": [
+      "Петнадесет",
+      "Дванадесет",
+      "Шестнадесет",
+      "Десет"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Стандартният снукър започва с петнадесет червени топки, шест други цветни топки и една бяла топка за удар.",
+    "sourceTitle": "Encyclopaedia Britannica — Снукър",
+    "sourceUrl": "https://www.britannica.com/topic/snooker",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-141",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "easy",
+    "prompt": "Кой рисува прочутия портрет „Мона Лиза“?",
+    "options": [
+      "Рафаело",
+      "Леонардо да Винчи",
+      "Сандро Ботичели",
+      "Тициан"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "„Мона Лиза“, наричана още „Джокондата“, е портрет на Лиза Герардини, създаден от Леонардо да Винчи.",
+    "sourceTitle": "Музей Лувър — Портрет на Лиза Герардини, известен като „Мона Лиза“",
+    "sourceUrl": "https://collections.louvre.fr/en/ark:/53355/cl010062370",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-142",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "easy",
+    "prompt": "На кой художник принадлежи картината „Звездна нощ“ от 1889 г.?",
+    "options": [
+      "Пол Гоген",
+      "Пол Сезан",
+      "Анри Матис",
+      "Винсент ван Гог"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Винсент ван Гог рисува „Звездна нощ“ в Сен Реми през юни 1889 г. Картината се пази в Музея за модерно изкуство в Ню Йорк.",
+    "sourceTitle": "Музей за модерно изкуство, Ню Йорк — Винсент ван Гог, „Звездна нощ“",
+    "sourceUrl": "https://www.moma.org/collection/works/79802",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-143",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "easy",
+    "prompt": "Кой български художник е известен с прозвището Майстора?",
+    "options": [
+      "Златю Бояджиев",
+      "Дечко Узунов",
+      "Давид Перец",
+      "Владимир Димитров"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Владимир Димитров – Майстора е сред най-разпознаваемите български живописци, известен с ярките си изображения на хора и природа.",
+    "sourceTitle": "БНР, Архивен фонд — Гениалният Владимир Димитров – Майстора",
+    "sourceUrl": "https://archives.bnr.bg/archives/post/12410/genialniat-vladimir-dimitrov-majstora",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-144",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "easy",
+    "prompt": "В кой град се намира музеят Лувър?",
+    "options": [
+      "Лондон",
+      "Мадрид",
+      "Виена",
+      "Париж"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Лувърът се помещава в бивш кралски дворец в Париж и съхранява една от най-значимите художествени колекции в света.",
+    "sourceTitle": "Encyclopaedia Britannica — Лувър",
+    "sourceUrl": "https://www.britannica.com/topic/Louvre-Museum",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-145",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "easy",
+    "prompt": "Кой вид изобразително изкуство създава триизмерни фигури чрез изсичане, моделиране или отливане?",
+    "options": [
+      "Скулптура",
+      "Графика",
+      "Акварел",
+      "Калиграфия"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Скулптурата работи с обемни форми и може да използва камък, глина, метал, дърво и други материали.",
+    "sourceTitle": "Encyclopaedia Britannica — Скулптура",
+    "sourceUrl": "https://www.britannica.com/art/sculpture",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-146",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "medium",
+    "prompt": "Кой сюрреалист изобразява „меки“ часовници в „Постоянството на паметта“?",
+    "options": [
+      "Рене Магрит",
+      "Салвадор Дали",
+      "Макс Ернст",
+      "Хуан Миро"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Салвадор Дали рисува „Постоянството на паметта“ през 1931 г. Необичайните часовници са сред най-разпознаваемите образи на сюрреализма.",
+    "sourceTitle": "Музей за модерно изкуство, Ню Йорк — Салвадор Дали, „Постоянството на паметта“",
+    "sourceUrl": "https://www.moma.org/collection/works/79018",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-147",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "medium",
+    "prompt": "Кое художествено направление развиват Пабло Пикасо и Жорж Брак в началото на XX век?",
+    "options": [
+      "Импресионизъм",
+      "Барок",
+      "Кубизъм",
+      "Рококо"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Пикасо и Брак развиват кубизма, при който предметите се разлагат на форми и се показват едновременно от различни гледни точки.",
+    "sourceTitle": "Галерия Тейт — Кубизъм",
+    "sourceUrl": "https://www.tate.org.uk/art/art-terms/c/cubism",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-148",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "medium",
+    "prompt": "Картината „Герника“ е отговор на бомбардировка по време на коя война?",
+    "options": [
+      "Първата световна война",
+      "Испанската гражданска война",
+      "Френско-пруската война",
+      "Кримската война"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Пикасо създава „Герника“ през 1937 г. след бомбардировката на баския град по време на Испанската гражданска война.",
+    "sourceTitle": "Encyclopaedia Britannica — „Герника“",
+    "sourceUrl": "https://www.britannica.com/topic/Guernica-by-Picasso",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-149",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "medium",
+    "prompt": "Кой ренесансов майстор изписва тавана на Сикстинската капела между 1508 и 1512 г.?",
+    "options": [
+      "Леонардо да Винчи",
+      "Рафаело Санцио",
+      "Микеланджело Буонароти",
+      "Джото ди Бондоне"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Микеланджело създава монументалните фрески на тавана на Сикстинската капела по поръчка на папа Юлий II.",
+    "sourceTitle": "Encyclopaedia Britannica — Сикстинска капела",
+    "sourceUrl": "https://www.britannica.com/topic/Sistine-Chapel",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-150",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "medium",
+    "prompt": "Кой френски художник превръща водните лилии от градината си в Живерни в голям живописен цикъл?",
+    "options": [
+      "Едуар Мане",
+      "Клод Моне",
+      "Едгар Дега",
+      "Пиер-Огюст Реноар"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Клод Моне рисува езерцата с водни лилии в своята градина в Живерни в многобройни картини, включително монументални пана.",
+    "sourceTitle": "Музей за модерно изкуство, Ню Йорк — Клод Моне, „Водни лилии“",
+    "sourceUrl": "https://www.moma.org/collection/works/80220",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-151",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "medium",
+    "prompt": "Кой норвежки художник създава прочутия образ „Викът“?",
+    "options": [
+      "Густав Климт",
+      "Едвард Мунк",
+      "Егон Шиле",
+      "Емил Нолде"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Едвард Мунк създава няколко версии на „Викът“, изразяващи тревога чрез извити линии и силен цветови контраст.",
+    "sourceTitle": "Encyclopaedia Britannica — „Викът“ на Едвард Мунк",
+    "sourceUrl": "https://www.britannica.com/topic/The-Scream-by-Munch",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-152",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "hard",
+    "prompt": "Върху каква основа се нанасят пигментите при техниката „буон фреско“?",
+    "options": [
+      "Сухо лакирано дърво",
+      "Грундирано платно",
+      "Полирана метална плоча",
+      "Прясна влажна мазилка"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "При истинската фреска пигментите се полагат върху още влажна мазилка и се свързват с нея при изсъхването.",
+    "sourceTitle": "Encyclopaedia Britannica — Фрескова живопис",
+    "sourceUrl": "https://www.britannica.com/art/fresco-painting",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-153",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "hard",
+    "prompt": "Коя живописна техника изгражда изображението от малки отделни цветни точки?",
+    "options": [
+      "Поантилизъм",
+      "Сфумато",
+      "Гризайл",
+      "Енкаустика"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Поантилизмът използва малки точки или щрихи от цвят, които се сливат оптически при гледане от разстояние.",
+    "sourceTitle": "Encyclopaedia Britannica — Поантилизъм",
+    "sourceUrl": "https://www.britannica.com/art/pointillism",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-154",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "hard",
+    "prompt": "Кой френски скулптор създава „Мислителят“?",
+    "options": [
+      "Огюст Роден",
+      "Камий Клодел",
+      "Антоан Бурдел",
+      "Аристид Майол"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "„Мислителят“ на Огюст Роден първоначално е замислен като част от композицията „Портите на ада“.",
+    "sourceTitle": "Encyclopaedia Britannica — „Мислителят“ на Огюст Роден",
+    "sourceUrl": "https://www.britannica.com/topic/The-Thinker-sculpture-by-Rodin",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-155",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Изкуство",
+    "difficulty": "hard",
+    "prompt": "Кой рисува „Свободата води народа“, посветена на Юлската революция от 1830 г.?",
+    "options": [
+      "Йожен Дьолакроа",
+      "Теодор Жерико",
+      "Жак-Луи Давид",
+      "Жан-Огюст-Доминик Енгър"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Йожен Дьолакроа създава картината през 1830 г. Тя представя алегоричната Свобода начело на участниците в Юлската революция.",
+    "sourceTitle": "Музей Лувър — Йожен Дьолакроа, „Свободата води народа“",
+    "sourceUrl": "https://collections.louvre.fr/en/ark:/53355/cl010065872",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-156",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "easy",
+    "prompt": "Кой е режисьорът на филма „Титаник“ от 1997 г.?",
+    "options": [
+      "Стивън Спилбърг",
+      "Ридли Скот",
+      "Робърт Земекис",
+      "Джеймс Камерън"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Джеймс Камерън режисира, пише сценария и участва в продуцирането на „Титаник“, който печели единадесет награди „Оскар“.",
+    "sourceTitle": "Encyclopaedia Britannica — Джеймс Камерън",
+    "sourceUrl": "https://www.britannica.com/biography/James-Cameron",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-157",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "easy",
+    "prompt": "Кой създава филмовата вселена „Междузвездни войни“?",
+    "options": [
+      "Джордж Лукас",
+      "Джийн Родънбъри",
+      "Стэнли Кубрик",
+      "Кристофър Нолан"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Джордж Лукас създава „Междузвездни войни“ и режисира първия филм, излязъл през 1977 г.",
+    "sourceTitle": "Encyclopaedia Britannica — „Междузвездни войни“",
+    "sourceUrl": "https://www.britannica.com/topic/Star-Wars-film-series",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-158",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "easy",
+    "prompt": "Кой актьор изпълнява ролята на Хари Потър в осемте филма от първоначалната поредица?",
+    "options": [
+      "Рупърт Гринт",
+      "Елайджа Ууд",
+      "Том Фелтън",
+      "Даниъл Радклиф"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Даниъл Радклиф играе Хари Потър от първия филм през 2001 г. до финалната част през 2011 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Даниъл Радклиф",
+    "sourceUrl": "https://www.britannica.com/biography/Daniel-Radcliffe",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-159",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "easy",
+    "prompt": "Фронтмен на коя рок група е Фреди Меркюри?",
+    "options": [
+      "Куийн",
+      "Дийп Пърпъл",
+      "Лед Цепелин",
+      "Пинк Флойд"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Фреди Меркюри е вокалистът и един от основните автори на песни на британската група „Куийн“.",
+    "sourceTitle": "Encyclopaedia Britannica — Фреди Меркюри",
+    "sourceUrl": "https://www.britannica.com/biography/Freddie-Mercury",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-160",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "easy",
+    "prompt": "С кой английски град се свързва създаването на „Бийтълс“?",
+    "options": [
+      "Манчестър",
+      "Ливърпул",
+      "Бирмингам",
+      "Лийдс"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "„Бийтълс“ се оформя в Ливърпул около Джон Ленън и Пол Маккартни, към които се присъединяват Джордж Харисън и Ринго Стар.",
+    "sourceTitle": "Encyclopaedia Britannica — „Бийтълс“",
+    "sourceUrl": "https://www.britannica.com/topic/the-Beatles",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-161",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "medium",
+    "prompt": "Чия режисура е първият „Джурасик парк“, излязъл през 1993 г.?",
+    "options": [
+      "Питър Джаксън",
+      "Роланд Емерих",
+      "Джеймс Камерън",
+      "Стивън Спилбърг"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Стивън Спилбърг режисира „Джурасик парк“ по романа на Майкъл Крайтън, използвайки съчетание от аниматроника и компютърни ефекти.",
+    "sourceTitle": "Encyclopaedia Britannica — „Джурасик парк“",
+    "sourceUrl": "https://www.britannica.com/topic/Jurassic-Park-film-by-Spielberg",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-162",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "medium",
+    "prompt": "Кой японски режисьор създава „Седемте самураи“?",
+    "options": [
+      "Ясуджиро Одзу",
+      "Кенджи Мидзогучи",
+      "Акира Куросава",
+      "Хаяо Миядзаки"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "„Седемте самураи“ е филм на Акира Куросава от 1954 г. за група самураи, които защитават село от разбойници.",
+    "sourceTitle": "Encyclopaedia Britannica — „Седемте самураи“",
+    "sourceUrl": "https://www.britannica.com/topic/Seven-Samurai",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-163",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "medium",
+    "prompt": "Кой композитор създава операта „Кармен“?",
+    "options": [
+      "Джузепе Верди",
+      "Жорж Бизе",
+      "Джакомо Пучини",
+      "Жул Масне"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Жорж Бизе написва „Кармен“ по едноименната новела на Проспер Мериме. Премиерата е в Париж през 1875 г.",
+    "sourceTitle": "Encyclopaedia Britannica — Операта „Кармен“",
+    "sourceUrl": "https://www.britannica.com/topic/Carmen-opera-by-Bizet",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-164",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "medium",
+    "prompt": "Кой филм на Пон Джун-хо печели наградата „Оскар“ за най-добър филм през 2020 г.?",
+    "options": [
+      "Олдбой",
+      "Спомените на едно убийство",
+      "Влак до Пусан",
+      "Паразит"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "„Паразит“ печели „Оскар“ за най-добър филм през 2020 г., а Пон Джун-хо е отличен и за режисурата.",
+    "sourceTitle": "Американска академия за филмово изкуство и наука — Награди „Оскар“ за 2020 г.",
+    "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2020",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-165",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "medium",
+    "prompt": "Кой режисьор създава българския филм „Козият рог“ от 1972 г.?",
+    "options": [
+      "Рангел Вълчанов",
+      "Бинка Желязкова",
+      "Въло Радев",
+      "Методи Андонов"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "„Козият рог“ е режисиран от Методи Андонов по сценарий на Николай Хайтов, с Катя Паскалева и Антон Горчев в главните роли.",
+    "sourceTitle": "БНР, Архивен фонд — Методи Андонов: стрелата, пронизала киното и сатиричната сцена",
+    "sourceUrl": "https://archives.bnr.bg/archives/post/13292/metodi-andonov",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-166",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "medium",
+    "prompt": "Коя българска певица изпълнява „Излел е Дельо хайдутин“ в Златната плоча на „Вояджър“?",
+    "options": [
+      "Стефка Съботинова",
+      "Надка Караджова",
+      "Валя Балканска",
+      "Гюрга Пинджурова"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Записът на „Излел е Дельо хайдутин“ в изпълнение на Валя Балканска е включен сред музикалните послания на апаратите „Вояджър“.",
+    "sourceTitle": "НАСА — Звуци и музика в Златната плоча на „Вояджър“",
+    "sourceUrl": "https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-167",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "hard",
+    "prompt": "Кой филм е първият носител на наградата „Оскар“ за най-добър филм?",
+    "options": [
+      "Криле",
+      "Изгрев",
+      "Метрополис",
+      "Джаз певецът"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "„Криле“ печели наградата за най-добър филм на първата церемония на „Оскар“ през 1929 г.",
+    "sourceTitle": "Американска академия за филмово изкуство и наука — Първата церемония на наградите „Оскар“",
+    "sourceUrl": "https://www.oscars.org/oscars/ceremonies/1929",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-168",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "hard",
+    "prompt": "Кой композитор пише музиката към уестърна „Добрият, лошият и злият“?",
+    "options": [
+      "Енио Мориконе",
+      "Нино Рота",
+      "Джон Уилямс",
+      "Бернард Херман"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Енио Мориконе създава музиката към филма на Серджо Леоне, включително прочутата основна тема.",
+    "sourceTitle": "Encyclopaedia Britannica — Енио Мориконе",
+    "sourceUrl": "https://www.britannica.com/biography/Ennio-Morricone",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-169",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "hard",
+    "prompt": "Кой е авторът на немското либрето на Моцартовата опера „Вълшебната флейта“?",
+    "options": [
+      "Емануел Шиканедер",
+      "Лоренцо да Понте",
+      "Пиетро Метастазио",
+      "Раниери де Калцабиджи"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Емануел Шиканедер пише либретото на „Вълшебната флейта“ и изпълнява Папагено при премиерата през 1791 г.",
+    "sourceTitle": "Encyclopaedia Britannica — „Вълшебната флейта“",
+    "sourceUrl": "https://www.britannica.com/topic/The-Magic-Flute",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-170",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Кино и музика",
+    "difficulty": "hard",
+    "prompt": "Кой композира балета „Пролетно тайнство“, чиято премиера през 1913 г. предизвиква скандал?",
+    "options": [
+      "Игор Стравински",
+      "Сергей Прокофиев",
+      "Морис Равел",
+      "Клод Дебюси"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Игор Стравински създава „Пролетно тайнство“ за трупата на Сергей Дягилев. Парижката премиера през 1913 г. става известна с бурната реакция на публиката.",
+    "sourceTitle": "Encyclopaedia Britannica — „Пролетно тайнство“",
+    "sourceUrl": "https://www.britannica.com/topic/The-Rite-of-Spring",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-171",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "easy",
+    "prompt": "Как се казва училището за магия, в което учи Хари Потър?",
+    "options": [
+      "Дурмщранг",
+      "Бобатон",
+      "Хогуортс",
+      "Илвърморни"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Хари Потър получава покана да учи в училището за магия и вълшебство „Хогуортс“, където се сприятелява с Рон и Хърмаяни.",
+    "sourceTitle": "Encyclopaedia Britannica — Хари Потър",
+    "sourceUrl": "https://www.britannica.com/topic/Harry-Potter",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-172",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "easy",
+    "prompt": "Кой писател създава детектива Шерлок Холмс?",
+    "options": [
+      "Агата Кристи",
+      "Жорж Сименон",
+      "Артър Конан Дойл",
+      "Реймънд Чандлър"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Артър Конан Дойл представя Шерлок Холмс за първи път през 1887 г. в „Етюд в червено“.",
+    "sourceTitle": "Encyclopaedia Britannica — Шерлок Холмс",
+    "sourceUrl": "https://www.britannica.com/topic/Sherlock-Holmes",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-173",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "easy",
+    "prompt": "Към кой основен тип покемони принадлежи Пикачу?",
+    "options": [
+      "Огнен",
+      "Воден",
+      "Тревен",
+      "Електрически"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Пикачу е електрически покемон и съхранява електричество в торбички на бузите си.",
+    "sourceTitle": "The Pokémon Company — Официален покедекс: Пикачу",
+    "sourceUrl": "https://www.pokemon.com/us/pokedex/pikachu",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-174",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "easy",
+    "prompt": "Какво се случва с носа на Пинокио, когато той лъже?",
+    "options": [
+      "Става син",
+      "Изчезва",
+      "Превръща се в камък",
+      "Удължава се"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "В историята на Карло Колоди носът на дървеното момче Пинокио расте, когато той изрича лъжа.",
+    "sourceTitle": "Encyclopaedia Britannica — Пинокио",
+    "sourceUrl": "https://www.britannica.com/topic/Pinocchio",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-175",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "easy",
+    "prompt": "В коя настолна игра участниците купуват имоти и получават наем от съперниците си?",
+    "options": [
+      "Клуедо",
+      "Скрабъл",
+      "Монополи",
+      "Табла"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "В „Монополи“ играчите купуват и развиват имоти, а попадналите върху чужд имот плащат наем.",
+    "sourceTitle": "Encyclopaedia Britannica — „Монополи“",
+    "sourceUrl": "https://www.britannica.com/sports/Monopoly-board-game",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-176",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "medium",
+    "prompt": "В коя държава възниква компанията за играчки ЛЕГО?",
+    "options": [
+      "Дания",
+      "Швеция",
+      "Норвегия",
+      "Финландия"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Оле Кирк Кристиансен започва производството на играчки в датския град Билунд през 1932 г. От тази работилница се развива ЛЕГО.",
+    "sourceTitle": "Encyclopaedia Britannica — ЛЕГО",
+    "sourceUrl": "https://www.britannica.com/topic/LEGO",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-177",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "medium",
+    "prompt": "От коя държава е изобретателят на Кубчето на Рубик?",
+    "options": [
+      "Чехия",
+      "Унгария",
+      "Полша",
+      "Австрия"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Ерньо Рубик е унгарски изобретател и преподавател по архитектура, създал популярния триизмерен пъзел.",
+    "sourceTitle": "Encyclopaedia Britannica — Кубчето на Рубик",
+    "sourceUrl": "https://www.britannica.com/topic/Rubiks-Cube",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-178",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "medium",
+    "prompt": "Кой е градът, който Батман традиционно защитава в комиксите на „Ди Си“?",
+    "options": [
+      "Готъм",
+      "Метрополис",
+      "Стар Сити",
+      "Сентрал Сити"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Батман, чието истинско име е Брус Уейн, води борба с престъпността в измисления град Готъм.",
+    "sourceTitle": "Encyclopaedia Britannica — Батман",
+    "sourceUrl": "https://www.britannica.com/topic/Batman-fictional-character",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-179",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "medium",
+    "prompt": "Кое животно следва Алиса в началото на „Алиса в Страната на чудесата“?",
+    "options": [
+      "Чешърския котарак",
+      "Мартенския заек",
+      "Гъсеницата",
+      "Белия заек"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Алиса тръгва след Белия заек и попада в неговата дупка, която я отвежда в необикновения свят на Страната на чудесата.",
+    "sourceTitle": "Encyclopaedia Britannica — „Алиса в Страната на чудесата“",
+    "sourceUrl": "https://www.britannica.com/topic/Alices-Adventures-in-Wonderland",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-180",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "medium",
+    "prompt": "Каква е ролята на водещия в настолната ролева игра „Подземия и дракони“?",
+    "options": [
+      "Управлява само един герой от групата",
+      "Оценява единствено бързината на отговорите",
+      "Движи всички герои вместо участниците",
+      "Описва света и ръководи приключението"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Водещият, наричан Dungeon Master, представя света и събитията и ръководи приключението, на което реагират героите на останалите играчи.",
+    "sourceTitle": "Encyclopaedia Britannica — „Подземия и дракони“",
+    "sourceUrl": "https://www.britannica.com/topic/Dungeons-and-Dragons",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-181",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "medium",
+    "prompt": "Коя страна прави първия ход в стандартна шахматна партия?",
+    "options": [
+      "Черните",
+      "Белите",
+      "Страната, определена чрез жребий",
+      "Страната на победителя от предишната партия"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "По правилата на шахмата първият ход винаги е на белите, след което играчите се редуват.",
+    "sourceTitle": "Encyclopaedia Britannica — Шахмат",
+    "sourceUrl": "https://www.britannica.com/topic/chess",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-182",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "hard",
+    "prompt": "Кой е първият роман, в който се появява Шерлок Холмс?",
+    "options": [
+      "Етюд в червено",
+      "Знакът на четиримата",
+      "Баскервилското куче",
+      "Долината на страха"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Шерлок Холмс дебютира в „Етюд в червено“, публикуван през 1887 г. Останалите заглавия са по-късни романи за него.",
+    "sourceTitle": "Encyclopaedia Britannica — Шерлок Холмс",
+    "sourceUrl": "https://www.britannica.com/topic/Sherlock-Holmes",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-183",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "hard",
+    "prompt": "Под какво име се появява през 1979 г. в американско списание пъзелът, станал известен като судоку?",
+    "options": [
+      "Магически квадрат",
+      "Какуро",
+      "Кенкен",
+      "Поставяне на числа"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Пъзелът се появява в американско списание като Number Place, тоест „Поставяне на числа“, преди да стане популярен в Япония под името судоку.",
+    "sourceTitle": "Encyclopaedia Britannica — Судоку",
+    "sourceUrl": "https://www.britannica.com/topic/sudoku",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-184",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "hard",
+    "prompt": "Кой архитект създава играта с буквени плочки, която по-късно се превръща в Скрабъл?",
+    "options": [
+      "Алфред Бътс",
+      "Чарлз Дароу",
+      "Ерньо Рубик",
+      "Гари Гайгакс"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Архитектът Алфред Бътс разработва играта през 1931 г. По-късно Джеймс Бруно я преработва и продава под името Скрабъл.",
+    "sourceTitle": "Encyclopaedia Britannica — Скрабъл",
+    "sourceUrl": "https://www.britannica.com/sports/Scrabble",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-185",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Развлечения",
+    "difficulty": "hard",
+    "prompt": "Името на кой спорт участва в образуването на названието „Тетрис“?",
+    "options": [
+      "Тенис на маса",
+      "Триатлон",
+      "Ръгби",
+      "Тенис"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Алексей Пажитнов съчетава гръцката представка „тетра“, свързана с четирите квадратчета във всяка фигура, с думата „тенис“, за да получи „Тетрис“.",
+    "sourceTitle": "Encyclopaedia Britannica — Тетрис",
+    "sourceUrl": "https://www.britannica.com/topic/Tetris",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-186",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "easy",
+    "prompt": "Как се нарича писмеността от релефни точки, която може да се чете чрез допир?",
+    "options": [
+      "Морзова азбука",
+      "Стенография",
+      "Семафорна азбука",
+      "Брайлова писменост"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Брайловата писменост използва комбинации от релефни точки, които се разпознават с пръсти. Тя е разработена от Луи Брайл.",
+    "sourceTitle": "Encyclopaedia Britannica — Брайлова писменост",
+    "sourceUrl": "https://www.britannica.com/topic/Braille-writing-system",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-187",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "easy",
+    "prompt": "Какво представлява оригами?",
+    "options": [
+      "Техника за рисуване с туш",
+      "Изработка на керамични съдове",
+      "Традиционно тъкане на коприна",
+      "Изкуство за сгъване на хартия"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Оригами създава фигури чрез сгъване на хартия. Названието произлиза от японските думи за „сгъвам“ и „хартия“.",
+    "sourceTitle": "Encyclopaedia Britannica — Оригами",
+    "sourceUrl": "https://www.britannica.com/art/origami",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-188",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "easy",
+    "prompt": "Как се нарича паричната единица на Япония?",
+    "options": [
+      "Йена",
+      "Юан",
+      "Вона",
+      "Бат"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Японската парична единица е йената. Юанът, воната и батът са валути на други азиатски държави.",
+    "sourceTitle": "Encyclopaedia Britannica — Йена",
+    "sourceUrl": "https://www.britannica.com/money/yen",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-189",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "easy",
+    "prompt": "С коя национална кухня най-тясно се свързва сушито?",
+    "options": [
+      "Корейската",
+      "Тайландската",
+      "Японската",
+      "Виетнамската"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Сушито е характерно за японската кухня и се приготвя с овкусен с оцет ориз и различни добавки, не задължително сурова риба.",
+    "sourceTitle": "Encyclopaedia Britannica — Суши",
+    "sourceUrl": "https://www.britannica.com/topic/sushi",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-190",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "easy",
+    "prompt": "Коя система кодира буквите чрез комбинации от точки и тирета?",
+    "options": [
+      "Морзовата азбука",
+      "Брайловата писменост",
+      "Римската номерация",
+      "Международната фонетична азбука"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Морзовата азбука представя букви и други знаци чрез кратки и дълги сигнали, означавани с точки и тирета.",
+    "sourceTitle": "Encyclopaedia Britannica — Морзова азбука",
+    "sourceUrl": "https://www.britannica.com/topic/Morse-Code",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-191",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "В кои основни области работи ЮНЕСКО?",
+    "options": [
+      "Образование, наука и култура",
+      "Международна търговия и митници",
+      "Гражданска авиация и въздушен транспорт",
+      "Международно банкиране и валутни резерви"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "ЮНЕСКО е специализирана организация на ООН за международно сътрудничество в образованието, науката и културата.",
+    "sourceTitle": "Encyclopaedia Britannica — ЮНЕСКО",
+    "sourceUrl": "https://www.britannica.com/topic/UNESCO",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-192",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "Кой от изброените е сред шестте официални езика на ООН?",
+    "options": [
+      "Немски",
+      "Испански",
+      "Португалски",
+      "Италиански"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Официалните езици на ООН са английски, арабски, испански, китайски, руски и френски.",
+    "sourceTitle": "Организация на обединените нации — Официални езици",
+    "sourceUrl": "https://www.un.org/en/our-work/official-languages",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-193",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "Чие завещание осигурява средствата за учредяването на Нобеловите награди?",
+    "options": [
+      "Алфред Крьоп",
+      "Андрю Карнеги",
+      "Алфред Нобел",
+      "Джон Рокфелер"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Алфред Нобел оставя голяма част от състоянието си за награди за постижения в науката, литературата и укрепването на мира.",
+    "sourceTitle": "Нобелова фондация — Завещанието на Алфред Нобел",
+    "sourceUrl": "https://www.nobelprize.org/alfred-nobel/alfred-nobels-will/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-194",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "Какво всъщност са „зърната“, от които се приготвя кафе?",
+    "options": [
+      "Семена на плодовете на кафееното растение",
+      "Изсушени цветни пъпки",
+      "Парченца от корена на растението",
+      "Обелени части от стъблото"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Кафените зърна са семената на плодовете на кафееното растение. За напитката те обикновено се изпичат и смилат.",
+    "sourceTitle": "Encyclopaedia Britannica — Кафе",
+    "sourceUrl": "https://www.britannica.com/topic/coffee",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-195",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "От коя част на шафрановия минзухар се получава подправката шафран?",
+    "options": [
+      "Листата",
+      "Близалцата на цвета",
+      "Луковицата",
+      "Семената"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Шафранът се получава чрез събиране и изсушаване на близалцата на цветовете на шафрановия минзухар.",
+    "sourceTitle": "Encyclopaedia Britannica — Шафран",
+    "sourceUrl": "https://www.britannica.com/topic/saffron",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-196",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "Към коя от изброените езикови групи принадлежи българският език?",
+    "options": [
+      "Западнославянската",
+      "Източнославянската",
+      "Южнославянската",
+      "Балтийската"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Българският е южнославянски език. Към същата група се отнасят например сръбският и словенският.",
+    "sourceTitle": "Encyclopaedia Britannica — Български език",
+    "sourceUrl": "https://www.britannica.com/topic/Bulgarian-language",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-197",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "medium",
+    "prompt": "В коя държава се намира историческият винен район Шампан?",
+    "options": [
+      "Франция",
+      "Италия",
+      "Испания",
+      "Германия"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Шампан е район в Североизточна Франция, свързан с развитието на традиционния метод за производство на шампанско.",
+    "sourceTitle": "ЮНЕСКО — Лозя, винарски къщи и изби в Шампан",
+    "sourceUrl": "https://whc.unesco.org/en/list/1465/",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-198",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "hard",
+    "prompt": "Кой създава международния изкуствен език есперанто?",
+    "options": [
+      "Йохан Мартин Шлайер",
+      "Лудвиг Лазар Заменхоф",
+      "Луи Кутюра",
+      "Ото Йесперсен"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Заменхоф публикува основите на есперанто през 1887 г. с идеята езикът да служи за международно общуване.",
+    "sourceTitle": "Encyclopaedia Britannica — Есперанто",
+    "sourceUrl": "https://www.britannica.com/topic/Esperanto",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-199",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "hard",
+    "prompt": "Какво идентифицира международният номер ISBN?",
+    "options": [
+      "Периодично издание като списание",
+      "Международна патентна заявка",
+      "Запис на музикално изпълнение",
+      "Конкретно издание и формат на книга"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "ISBN е международен стандартен номер за книги. Различните издания и формати на една книга получават отделни номера.",
+    "sourceTitle": "Международна агенция ISBN — Какво е ISBN?",
+    "sourceUrl": "https://www.isbn-international.org/content/what-isbn/10",
+    "verificationStatus": "published"
+  },
+  {
+    "externalCode": "BG-MC-200",
+    "type": "multiple_choice",
+    "language": "bg",
+    "category": "Обща култура",
+    "difficulty": "hard",
+    "prompt": "В кой град се връчва Нобеловата награда за мир?",
+    "options": [
+      "Стокхолм",
+      "Копенхаген",
+      "Осло",
+      "Хелзинки"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Нобеловата награда за мир се връчва в Осло. Церемониите за останалите Нобелови награди се провеждат в Стокхолм.",
+    "sourceTitle": "Нобелова фондация — Факти за Нобеловата награда за мир",
+    "sourceUrl": "https://www.nobelprize.org/prizes/facts/facts-on-the-nobel-peace-prize/",
+    "verificationStatus": "published"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "BULGARIUM — Кралство на знанието",
+  "short_name": "BULGARIUM",
+  "description": "Средновековна българска стратегическа тривиа игра за завладяване на територии.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#140e0a",
+  "theme_color": "#c9983c",
+  "lang": "bg"
+}

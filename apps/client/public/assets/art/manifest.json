@@ -1,0 +1,274 @@
+[
+  {
+    "rel": "backgrounds/royal-court.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 88128
+  },
+  {
+    "rel": "backgrounds/auth-castle.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 33360
+  },
+  {
+    "rel": "environment/terrain-relief.webp",
+    "width": 1600,
+    "height": 1040,
+    "bytes": 83548,
+    "attribution": "Terrain Tiles (Mapzen/Tilezen). Produced using Copernicus data and information funded by the European Union – EU-DEM layers. SRTM and GMTED2010 data courtesy of the U.S. Geological Survey.",
+    "source": "https://registry.opendata.aws/terrain-tiles/"
+  },
+  {
+    "rel": "environment/agriculture/wheat-terraces.webp",
+    "width": 192,
+    "height": 108,
+    "bytes": 8370
+  },
+  {
+    "rel": "environment/agriculture/wheat-patch.webp",
+    "width": 192,
+    "height": 108,
+    "bytes": 6776
+  },
+  {
+    "rel": "environment/agriculture/vineyard.webp",
+    "width": 192,
+    "height": 108,
+    "bytes": 5946
+  },
+  {
+    "rel": "buildings/castle-royal-blue.webp",
+    "width": 420,
+    "height": 360,
+    "bytes": 14772
+  },
+  {
+    "rel": "buildings/castle-forest-green.webp",
+    "width": 420,
+    "height": 360,
+    "bytes": 14340
+  },
+  {
+    "rel": "buildings/castle-garnet-red.webp",
+    "width": 420,
+    "height": 360,
+    "bytes": 14422
+  },
+  {
+    "rel": "buildings/castle-antique-gold.webp",
+    "width": 420,
+    "height": 360,
+    "bytes": 15162
+  },
+  {
+    "rel": "backgrounds/painted-court.webp",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 394360
+  },
+  {
+    "rel": "backgrounds/painted-gates.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 197864
+  },
+  {
+    "rel": "portraits/tsar_kaloyan.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 31324
+  },
+  {
+    "rel": "portraits/tsar_kaloyan-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 29378
+  },
+  {
+    "rel": "portraits/tsar_kaloyan-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 29168
+  },
+  {
+    "rel": "portraits/tsar_kaloyan-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 29628
+  },
+  {
+    "rel": "portraits/tsaritsa_teodora.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 34780
+  },
+  {
+    "rel": "portraits/tsaritsa_teodora-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 32752
+  },
+  {
+    "rel": "portraits/tsaritsa_teodora-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 32710
+  },
+  {
+    "rel": "portraits/tsaritsa_teodora-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 33060
+  },
+  {
+    "rel": "portraits/voevoda_momchil.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 32714
+  },
+  {
+    "rel": "portraits/voevoda_momchil-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 30974
+  },
+  {
+    "rel": "portraits/voevoda_momchil-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 30378
+  },
+  {
+    "rel": "portraits/voevoda_momchil-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 31072
+  },
+  {
+    "rel": "portraits/ritsar_boril.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 30012
+  },
+  {
+    "rel": "portraits/ritsar_boril-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 28332
+  },
+  {
+    "rel": "portraits/ritsar_boril-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 27672
+  },
+  {
+    "rel": "portraits/ritsar_boril-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 28352
+  },
+  {
+    "rel": "portraits/knyaginya_desislava.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 33794
+  },
+  {
+    "rel": "portraits/knyaginya_desislava-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 31904
+  },
+  {
+    "rel": "portraits/knyaginya_desislava-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 31464
+  },
+  {
+    "rel": "portraits/knyaginya_desislava-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 31858
+  },
+  {
+    "rel": "portraits/bolyarin_dobrotitsa.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 29368
+  },
+  {
+    "rel": "portraits/bolyarin_dobrotitsa-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 27672
+  },
+  {
+    "rel": "portraits/bolyarin_dobrotitsa-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 27518
+  },
+  {
+    "rel": "portraits/bolyarin_dobrotitsa-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 27880
+  },
+  {
+    "rel": "ui/royal-crest.webp",
+    "width": 320,
+    "height": 360,
+    "bytes": 18246
+  },
+  {
+    "rel": "achievements/crown.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 17902
+  },
+  {
+    "rel": "achievements/scroll.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 16760
+  },
+  {
+    "rel": "achievements/book.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 17504
+  },
+  {
+    "rel": "achievements/sword.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 17350
+  },
+  {
+    "rel": "achievements/castle.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 16156
+  },
+  {
+    "rel": "achievements/shield.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 19872
+  },
+  {
+    "rel": "textures/parchment.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 2376
+  },
+  {
+    "rel": "textures/dark-wood.webp",
+    "width": 512,
+    "height": 512,
+    "bytes": 2862
+  }
+]

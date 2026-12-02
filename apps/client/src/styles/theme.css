@@ -1,0 +1,794 @@
+:root {
+  --bg-deep: #120d0a;
+  --bg-wood: #241912;
+  --bg-wood-light: #35251a;
+  --surface-walnut: #211912;
+  --surface-raised: #30241b;
+  --line-walnut: #685340;
+  --line-paper: #b49a72;
+  --parchment: #ebdcb9;
+  --parchment-light: #f6eed9;
+  --parchment-dark: #d7c194;
+  --gold: #cfa041;
+  --gold-bright: #f0c96e;
+  --gold-dim: #8a6723;
+  --crimson: #8f2424;
+  --crimson-bright: #b8292f;
+  --ink: #1e150f;
+  --ink-muted: #564231;
+  --sea: #274f5c;
+  --success: #2d7a47;
+  --danger: #b8292f;
+  --font-title: 'Montserrat', system-ui, sans-serif;
+  --font-button: 'Montserrat', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-serif: var(--font-display);
+  --font-ui: 'Montserrat', system-ui, sans-serif;
+  --font-ui-alt: 'Inter Variable', system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --control-min: 44px;
+  --radius-ui: 4px;
+  --motion-fast: 150ms;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 25%, #2b1d14 0%, #140e0a 75%);
+  color: var(--parchment-light);
+  font-family: var(--font-ui);
+  line-height: 1.45;
+  overflow: hidden;
+  user-select: none;
+}
+
+.scroll-y {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+
+.parchment-panel {
+  background: var(--parchment-light);
+  color: var(--ink);
+  border: 1px solid var(--line-paper);
+  border-radius: var(--radius-ui);
+  box-shadow: 0 10px 30px #110c0752;
+}
+
+.wood-panel {
+  background: var(--surface-walnut);
+  color: var(--parchment-light);
+  border: 1px solid var(--line-walnut);
+  border-radius: var(--radius-ui);
+  box-shadow: 0 8px 22px #100b0780;
+}
+
+.royal-title {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  text-wrap: balance;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  min-height: var(--control-min);
+  padding: 12px 24px;
+  border-radius: var(--radius-ui, 8px);
+  font-family: var(--font-button);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 1px solid var(--line-walnut);
+  background: var(--surface-raised);
+  color: var(--parchment-light);
+  transition:
+    transform var(--motion-fast, 120ms) ease,
+    border-color var(--motion-fast, 150ms) ease,
+    background-color var(--motion-fast) ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #b48d55;
+  background-color: #3b2c21;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #772e31;
+  border-color: #aa615b;
+  color: #fff6e0;
+}
+
+.btn-gold {
+  background: #c6a16a;
+  border-color: #d9b883;
+  color: #1c120a;
+  font-weight: 700;
+}
+
+.btn-primary:hover:not(:disabled) { background-color: #863a3d; }
+.btn-gold:hover:not(:disabled) { background-color: #d3b17b; }
+
+.btn-ghost {
+  background: #211912;
+  border-color: #685340;
+}
+
+.input-field {
+  width: 100%;
+  min-height: var(--control-min, 44px);
+  padding: 10px var(--space-3, 12px);
+  border-radius: var(--radius-ui, 7px);
+  border: 1.5px solid var(--gold-dim);
+  background: #17100c;
+  color: var(--parchment-light);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.3;
+  outline: none;
+  transition:
+    border-color var(--motion-fast, 150ms) ease,
+    box-shadow var(--motion-fast, 150ms) ease;
+}
+
+.input-field::placeholder {
+  color: #a28d6c;
+  opacity: 1;
+}
+
+.input-field:focus {
+  border-color: var(--gold-bright);
+}
+
+.input-field:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(240, 201, 110, 0.18);
+}
+
+.input-field:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+select.input-field {
+  cursor: pointer;
+  appearance: auto;
+}
+
+textarea.input-field {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Redesigned Game Screen Layout: Top Bar + Map Area (78-80%) + Right-Side Turn Tracker (20-22%) */
+.game-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #140f0b;
+  overflow: hidden;
+}
+
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(8px + var(--safe-top)) calc(14px + var(--safe-right)) 8px calc(14px + var(--safe-left));
+  background: linear-gradient(180deg, #2b1d14 0%, #1a120c 100%);
+  border-bottom: 1.5px solid var(--gold-dim);
+  z-index: 25;
+  min-height: 54px;
+}
+
+.phase-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.phase-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  color: #bcac93;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.phase-step.current {
+  color: #efd6a5;
+  font-weight: 700;
+  background: #423023;
+}
+
+.phase-step + .phase-step:not(.current) {
+  border-left: 1px solid #48382c;
+}
+
+.topbar-instruction {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.topbar-instruction-main {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f6eed9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.topbar-menu-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topbar-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 210px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  z-index: 40;
+}
+
+/* Main split body: 78-81% Map | 19-22% Right-Side Player Turn Tracker */
+.game-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 17vw, 274px);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.map-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dedicated Right-Side Player Turn Tracker */
+.turn-tracker {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-walnut);
+  border-left: 1px solid #554334;
+  padding: 10px calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) 10px;
+  gap: 8px;
+  overflow-y: auto;
+  z-index: 18;
+}
+
+.turn-tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(207, 160, 65, 0.25);
+}
+
+.turn-tracker-title {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.turn-tracker-round {
+  font-size: 11px;
+  color: #cbb792;
+  font-weight: 600;
+}
+
+.turn-tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tracker-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--line-walnut);
+  transition: background-color var(--motion-fast) ease;
+}
+
+.tracker-card.status-active {
+  background: #3a2b1f;
+}
+
+.tracker-card.status-next {
+  background: rgba(38, 27, 18, 0.78);
+  border-color: rgba(207, 160, 65, 0.5);
+}
+
+.tracker-card.status-eliminated {
+  opacity: 0.45;
+  filter: grayscale(0.75);
+}
+
+.tracker-order-badge {
+  width: 20px;
+  height: 20px;
+  color: #d5c4a8;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tracker-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tracker-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tracker-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.tracker-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tracker-status-pill {
+  font-size: 11px;
+  color: #ddc492;
+  font-weight: 650;
+  letter-spacing: .025em;
+}
+
+.tracker-status-pill.pill-eliminated { color: #efafa2; }
+
+.tracker-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #cbb792;
+}
+
+.tracker-castle-flag {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* Floating Map Controls (Bottom-Left of Map Viewport) */
+.map-controls-dock {
+  position: absolute;
+  bottom: calc(12px + var(--safe-bottom));
+  left: calc(12px + var(--safe-left));
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  z-index: 20;
+}
+
+.map-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 15px;
+  border-radius: 6px;
+}
+
+/* Collapsible Map Legend (Top-Left of Map Viewport) */
+.map-legend-dock {
+  position: absolute;
+  top: 10px;
+  left: calc(12px + var(--safe-left));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-legend-panel {
+  padding: 8px 10px;
+  display: grid;
+  gap: 5px;
+  font-size: 11.5px;
+  min-width: 170px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 245, 220, 0.55);
+  flex-shrink: 0;
+}
+
+/* Contextual Territory Info Card (Bottom-Right of Map Viewport) */
+.territory-info-card {
+  position: absolute;
+  bottom: calc(12px + var(--safe-bottom));
+  right: 12px;
+  width: min(290px, 46vw);
+  padding: 11px 14px;
+  z-index: 20;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+  animation: fadeIn 0.14s ease-out;
+}
+
+/* Non-obstructive Last Action / Turn Transition Notification */
+.action-feed-toast {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  z-index: 22;
+  font-size: 12.5px;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.question-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 8, 5, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.question-modal {
+  width: min(700px, 95vw);
+  max-height: 92vh;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.mc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mc-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 2px solid #9d7b42;
+  background: linear-gradient(180deg, #faf3e3 0%, #e7d5af 100%);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.mc-option:hover:not(:disabled) {
+  border-color: var(--crimson);
+  background: #fff8e8;
+  transform: translateY(-1px);
+}
+
+.mc-option.selected {
+  border-color: var(--crimson-bright);
+  background: #f3d7aa;
+  box-shadow: 0 0 0 2px rgba(184, 41, 47, 0.35);
+}
+
+.mc-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-wood);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* Custom On-Screen Numerical Keypad */
+.num-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.num-readout {
+  background: #1a120d;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.num-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.keypad-key {
+  height: 54px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold-dim);
+  background: linear-gradient(180deg, #3c2a1d 0%, #221710 100%);
+  color: var(--parchment-light);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.keypad-key:hover:not(:disabled) {
+  border-color: var(--gold-bright);
+  background: linear-gradient(180deg, #4b3525 0%, #2c1e15 100%);
+}
+
+.keypad-key:active:not(:disabled) {
+  transform: scale(0.94);
+  background: var(--gold);
+  color: #1a120d;
+}
+
+.keypad-key.action {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  background: linear-gradient(180deg, #572520 0%, #381613 100%);
+}
+
+/* Timer bar */
+.timer-track {
+  height: 8px;
+  width: 100%;
+  border-radius: 99px;
+  background: rgba(30, 21, 15, 0.25);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--crimson-bright) 100%);
+  transition: width 0.2s linear;
+}
+
+/* Mobile Landscape Reorganization: Horizontal Turn-Order Strip + Compact Top Bar */
+@media (max-height: 540px) and (orientation: landscape), (max-width: 900px) and (orientation: landscape) {
+  .game-topbar {
+    min-height: 40px;
+    padding: calc(4px + var(--safe-top)) calc(10px + var(--safe-right)) 4px calc(10px + var(--safe-left));
+    gap: 8px;
+  }
+
+  .phase-step {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .topbar-instruction-main {
+    font-size: 12px;
+  }
+
+  .game-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .turn-tracker {
+    border-left: none;
+    border-top: 1.5px solid var(--gold-dim);
+    padding: 5px calc(10px + var(--safe-right)) calc(5px + var(--safe-bottom)) calc(10px + var(--safe-left));
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .turn-tracker-header {
+    display: none;
+  }
+
+  .turn-tracker-list {
+    flex-direction: row;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .tracker-card {
+    flex: 1 0 150px;
+    padding: 4px 7px;
+    gap: 6px;
+  }
+
+  .territory-info-card {
+    width: 220px;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+  .question-backdrop {
+    padding: 6px calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left));
+  }
+
+  .question-modal {
+    width: min(94vw, 820px);
+    padding: 12px 14px;
+    max-height: 96vh;
+  }
+
+  .mc-grid {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .mc-option {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-height: 48px;
+  }
+
+  .num-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .num-readout {
+    font-size: 26px;
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+
+  .keypad-key {
+    height: 44px;
+    font-size: 20px;
+  }
+}
+
+/* Portrait phone banner */
+.portrait-guard {
+  display: none;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .portrait-guard {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(16, 11, 8, 0.96);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    text-align: center;
+    gap: 14px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}

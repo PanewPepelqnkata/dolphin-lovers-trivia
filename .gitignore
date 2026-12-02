@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+coverage/
+.DS_Store
+smoke.png
+
+# Local artifacts and recovery copies (large, machine-specific)
+artifacts/
+.node_modules-recovery-*/
