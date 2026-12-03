@@ -215,6 +215,10 @@ export const App: React.FC = () => {
           setScreen('menu');
         }
         showToast(msg.message);
+      } else if (msg.type === 'room:lost') {
+        setRoomState(null);
+        setScreen((cur) => (cur === 'private-create' ? 'menu' : cur));
+        showToast('Връзката със стаята е прекъсната. Създай нова и сподели новия код.');
       } else if (msg.type === 'room:state' && msg.room) {
         setRoomState(msg.room as PrivateRoomView);
         setScreen('private-create');

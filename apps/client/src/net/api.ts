@@ -90,10 +90,13 @@ export class GameSocketClient {
       try {
         const msg = JSON.parse(String(ev.data)) as Record<string, unknown>;
         if (msg.type === 'match:pong') this.lastPongAt = Date.now();
-        // A failed silent rejoin means the room expired; drop it without a toast.
+        // A failed silent rejoin means the room is gone (restart/deploy/expiry).
+        // Tell the app so it stops showing a lobby with a dead invite code.
         if (this.autoRejoinPending && msg.type === 'error') {
           this.autoRejoinPending = false;
           this.activeRoomCode = null;
+          this.persistRoomCode();
+          for (const fn of this.listeners) fn({ type: 'room:lost' });
           return;
         }
         if (this.autoRejoinPending && msg.type === 'room:state') this.autoRejoinPending = false;

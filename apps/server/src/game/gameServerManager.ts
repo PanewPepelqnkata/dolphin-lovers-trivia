@@ -69,7 +69,9 @@ export class GameServerManager {
   private matchmakingQueues = new Map<string, ConnectedClient[]>();
   /** Rooms whose last human disconnected survive this long so a reconnect can rejoin. */
   private static readonly ROOM_EMPTY_GRACE_MS = 120_000;
+  private static readonly ROOMS_CONFIG_KEY = 'active_rooms_v1';
   private roomSweeper: ReturnType<typeof setInterval> | null = null;
+  private persistTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private db: IDatabaseAdapter) {
     this.roomSweeper = setInterval(() => this.sweepRooms(), 30_000);
@@ -77,12 +79,48 @@ export class GameServerManager {
   }
 
   private sweepRooms(now = Date.now()): void {
+    let removed = false;
     for (const [code, room] of this.rooms) {
       if (room.emptySince !== null && now - room.emptySince > GameServerManager.ROOM_EMPTY_GRACE_MS) {
         console.warn('[BULGARIUM] room expired', code);
         this.rooms.delete(code);
+        removed = true;
       }
     }
+    if (removed) this.persistRooms();
+  }
+
+  /** Restores lobbies after a restart/deploy, so invite codes keep working. */
+  async restoreRooms(): Promise<void> {
+    try {
+      const config = await this.db.getGameConfig();
+      const stored = config[GameServerManager.ROOMS_CONFIG_KEY];
+      if (!Array.isArray(stored)) return;
+      for (const entry of stored) {
+        const room = entry as PrivateRoom;
+        if (!room?.roomCode || !Array.isArray(room.slots)) continue;
+        // Give restored rooms the normal grace period before the sweeper drops them.
+        room.emptySince = Date.now();
+        this.rooms.set(room.roomCode, room);
+      }
+      if (this.rooms.size > 0) {
+        console.log('[BULGARIUM] restored rooms', this.rooms.size, [...this.rooms.keys()].join(','));
+      }
+    } catch (error) {
+      console.warn('[BULGARIUM] room restore failed', (error as Error).message);
+    }
+  }
+
+  private persistRooms(): void {
+    if (this.persistTimer) clearTimeout(this.persistTimer);
+    this.persistTimer = setTimeout(() => {
+      this.persistTimer = null;
+      const snapshot = [...this.rooms.values()];
+      void this.db
+        .setGameConfig(GameServerManager.ROOMS_CONFIG_KEY, snapshot)
+        .catch((error: Error) => console.warn('[BULGARIUM] room persist failed', error.message));
+    }, 400);
+    this.persistTimer.unref?.();
   }
 
   registerClient(socket: WebSocket, user: StoredUser): ConnectedClient {
@@ -316,6 +354,7 @@ export class GameServerManager {
     this.rooms.set(code, room);
     client.roomCode = code;
     console.log('[BULGARIUM] room created', code, 'by', client.user.username, 'total', this.rooms.size);
+    this.persistRooms();
     this.broadcastRoom(room);
   }
 
@@ -412,6 +451,7 @@ export class GameServerManager {
       room.emptySince = Date.now();
     } else {
       room.emptySince = null;
+      this.persistRooms();
       this.broadcastRoom(room);
     }
   }
@@ -438,6 +478,7 @@ export class GameServerManager {
 
     const bots = room.slots.filter((s) => s.isBot);
     this.rooms.delete(room.roomCode);
+    this.persistRooms();
 
     await this.launchMatch({
       mode: room.mode,
@@ -959,6 +1000,7 @@ export class GameServerManager {
   }
 
   private broadcastRoom(room: PrivateRoom): void {
+    this.persistRooms();
     for (const c of this.clients.values()) {
       if (c.roomCode === room.roomCode) {
         this.send(c, { type: 'room:state', room });

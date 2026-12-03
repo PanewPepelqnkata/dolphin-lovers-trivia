@@ -68,6 +68,7 @@ export async function createServer(deps: {
   });
 
   const gameManager = new GameServerManager(db);
+  await gameManager.restoreRooms();
 
   async function resolveAuth(req: FastifyRequest): Promise<StoredUser | null> {
     const header = req.headers.authorization;
