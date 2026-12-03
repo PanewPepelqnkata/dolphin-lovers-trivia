@@ -58,6 +58,8 @@ export async function createServer(deps: {
   await app.register(cors, {
     origin: deps.clientOrigin ?? true,
     credentials: true,
+    // @fastify/cors defaults to GET,HEAD,POST only; the client PATCHes profile and customization.
+    methods: ['GET', 'HEAD', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
   });
 
   await app.register(rateLimit, {
