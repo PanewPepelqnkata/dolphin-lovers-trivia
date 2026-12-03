@@ -61,7 +61,7 @@ function makeDeterministicQuestions(count = 60): QuestionRecord[] {
   return qs;
 }
 
-function makeEngine(mode: 'quick' | 'classic' = 'quick', playerCount = 2, seed = 42): MatchEngine {
+function makeEngine(mode: 'quick' | 'classic' = 'quick', playerCount = 2, seed = 42, durationMinutes?: number): MatchEngine {
   const players = Array.from({ length: playerCount }, (_, idx) => ({
     id: `p${idx + 1}`,
     userId: `u${idx + 1}`,
@@ -78,7 +78,8 @@ function makeEngine(mode: 'quick' | 'classic' = 'quick', playerCount = 2, seed =
   return new MatchEngine({
     matchId: `test-${mode}-${seed}`,
     mode,
-    queueType: 'casual',
+    queueType: durationMinutes === undefined ? 'casual' : 'private',
+    durationMinutes,
     players,
     questions: makeDeterministicQuestions(),
     seed,
@@ -168,6 +169,25 @@ describe('1. Authentic Bulgaria GeoJSON Map Integrity (Quick 11 & Classic 18)', 
 });
 
 describe('2. State Machine: Intro, Castle Selection & Expansion Rules', () => {
+  it('ends a timed party at its deadline using the standings, not an unfinished turn', () => {
+    const engine = makeEngine('quick', 3, 42, 5);
+    engine.startMatch(1000);
+    engine.beginCastleSelection(4000);
+    const [first, second] = engine.turnOrder;
+    engine.selectStartingCastle(first, 'severozapad', 4100);
+    engine.players.find((player) => player.id === second)!.score = 1234;
+    expect(engine.finishIfTimeExpired(300999)).toBe(false);
+    expect(engine.finishIfTimeExpired(301000)).toBe(true);
+    expect(engine.toPublicState()).toMatchObject({
+      matchEndsAt: 301000, endedByTime: true, winnerId: second,
+      state: 'MATCH_FINISHED', stepEndsAt: null, activePlayerId: null,
+    });
+    expect(engine.finishIfTimeExpired(301001)).toBe(false);
+    const unlimited = makeEngine('quick', 2, 42, 0);
+    unlimited.startMatch(1000);
+    expect(unlimited.finishIfTimeExpired(3600000)).toBe(false);
+  });
+
   it('skips a resigned ruler before castle placement and ends when one ruler remains', () => {
     const engine = makeEngine('quick', 3);
     engine.startMatch(1000);

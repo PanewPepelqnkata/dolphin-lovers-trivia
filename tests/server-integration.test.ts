@@ -29,7 +29,7 @@ beforeAll(async () => {
       externalCode: `INT-MC-${i}`,
       type: 'multiple_choice',
       language: 'bg',
-      category: 'Българска история',
+      category: i < 3 ? 'Българска история' : 'Българска география',
       difficulty: 'easy',
       prompt: `Кой е основател ${i}?`,
       options: ['Хан Аспарух', 'Хан Крум', 'Цар Симеон', 'Княз Борис'],
@@ -182,15 +182,32 @@ describe('Server Auth, RBAC, Admin & Multiplayer WS', () => {
     expect(waitingRoom.slots.find(slot => slot.userId === playerUserId)?.ready).toBe(false);
     expect(waitingRoom.slots.find(slot => slot.userId === null)?.ready).toBe(true);
 
+    const topics = await fetch(`${baseUrl}/api/party/topics`, { headers: { Authorization: `Bearer ${playerToken}` } });
+    expect(await topics.json()).toEqual({ topics: ['Българска история', 'Българска география'] });
+    const roomCode = (roomMsg.room as { roomCode: string }).roomCode;
+    const config = { type: 'room:configure', roomCode, mode: 'classic', maxPlayers: 2 };
+    ws.send(JSON.stringify({ ...config, settings: { durationMinutes: 5, categories: ['Математика'] } }));
+    await waitForType('room:state', 5);
+    ws.send(JSON.stringify({ type: 'room:start' }));
+    expect((await waitForType('error')).message).toContain('числови въпроси');
+    ws.send(JSON.stringify({ ...config, settings: { durationMinutes: 5, categories: ['Българска география'] } }));
+    expect((await waitForType('room:state', 6)).room).toMatchObject({
+      roomCode, mode: 'classic', settings: { durationMinutes: 5, categories: ['Българска география'] },
+    });
+
     ws.send(JSON.stringify({ type: 'room:start' }));
     const matchMsg = await waitForType('match:state', 1);
     const state = matchMsg.state as {
       matchId: string;
       state: string;
       currentQuestion: Record<string, unknown> | null;
+      matchEndsAt: number;
+      mode: string;
     };
     expect(state.state).toBe('MATCH_INTRO');
     expect(state.currentQuestion).toBeNull();
+    expect(state.mode).toBe('classic');
+    expect(state.matchEndsAt - Date.now()).toBeGreaterThan(290000);
 
     ws.send(JSON.stringify({ type: 'match:skip_intro' }));
     const castleMsg = await waitForType('match:state', 2);

@@ -19,7 +19,7 @@ const DATA_DIR = resolveDataDir();
 
 export async function loadCuratedQuestionsFromDisk(): Promise<Omit<QuestionRecord, 'id'>[]> {
   const results: Omit<QuestionRecord, 'id'>[] = [];
-  for (const file of ['mc-questions.json', 'numerical-questions.json']) {
+  for (const file of ['mc-questions.json', 'numerical-questions.json', 'math-questions.json']) {
     const full = path.join(DATA_DIR, file);
     try {
       const raw = await fs.readFile(full, 'utf8');

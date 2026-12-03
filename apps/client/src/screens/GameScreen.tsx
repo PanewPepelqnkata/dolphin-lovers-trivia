@@ -30,6 +30,18 @@ interface Props {
   onResign: () => void;
 }
 
+function PartyClock({ deadline }: { deadline: number }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(timer);
+  }, []);
+  const seconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+  return <span className="party-clock" role="timer" aria-label="Оставащо време за мача">
+    {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
+  </span>;
+}
+
 export const GameScreen: React.FC<Props> = ({
   state,
   myPlayerId,
@@ -375,6 +387,7 @@ export const GameScreen: React.FC<Props> = ({
         </div>
 
         <div className="topbar-menu-wrap">
+          {state.matchEndsAt != null && <PartyClock deadline={state.matchEndsAt} />}
           <button
             type="button"
             className="btn btn-ghost"

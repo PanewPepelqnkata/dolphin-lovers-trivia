@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import type { WebSocket } from 'ws';
 import { isConfusableCodeMatch, roomCodeCandidates } from '@bulgarium/shared';
 import {
+  DEFAULT_PARTY_SETTINGS,
   MatchEngine,
   computeLevelFromXp,
   computeMultiplayerElo,
@@ -15,6 +16,8 @@ import {
   type GameMode,
   type MatchPlayer,
   type MatchRulesConfig,
+  type PartySettings,
+  type QuestionRecord,
   type QueueType,
   type WsClientMessage,
 } from '@bulgarium/shared';
@@ -47,6 +50,7 @@ export interface PrivateRoom {
   mode: GameMode;
   maxPlayers: number;
   botDifficulty: BotDifficulty;
+  settings?: PartySettings;
   slots: RoomSlot[];
   createdAt: number;
   /** Set when the last human socket leaves; the room is pruned after a grace period. */
@@ -189,6 +193,13 @@ export class GameServerManager {
   }
 
   async handleMessage(client: ConnectedClient, msg: WsClientMessage): Promise<void> {
+    if (msg.type.startsWith('match:') && msg.type !== 'match:ping' && client.matchId) {
+      const active = this.matches.get(client.matchId);
+      if (active?.engine.finishIfTimeExpired()) {
+        await this.persistFinishedMatch(active);
+        return;
+      }
+    }
     switch (msg.type) {
       case 'match:ping':
         this.send(client, { type: 'match:pong', ts: msg.ts, serverTs: Date.now() });
@@ -206,6 +217,23 @@ export class GameServerManager {
       case 'room:create':
         this.handleRoomCreate(client, msg);
         return;
+
+      case 'room:configure': {
+        const room = client.roomCode === msg.roomCode ? this.rooms.get(msg.roomCode) : undefined;
+        if (!room || room.hostUserId !== client.user.id) {
+          this.send(client, { type: 'error', message: 'Само домакинът може да променя настройките.' });
+          return;
+        }
+        if (msg.maxPlayers < room.slots.length) {
+          this.send(client, { type: 'error', message: 'Местата не могат да са по-малко от заетите.' });
+          return;
+        }
+        room.mode = msg.mode;
+        room.maxPlayers = msg.maxPlayers;
+        room.settings = msg.settings;
+        this.broadcastRoom(room);
+        return;
+      }
 
       case 'room:join':
         this.handleRoomJoin(client, msg.roomCode);
@@ -493,15 +521,24 @@ export class GameServerManager {
       return;
     }
 
-    const humanClients: ConnectedClient[] = [];
-    for (const c of this.clients.values()) {
-      if (c.roomCode === room.roomCode) {
-        c.roomCode = null;
-        humanClients.push(c);
-      }
+    const published = await this.db.getPublishedQuestions();
+    if (client.roomCode !== room.roomCode || this.rooms.get(room.roomCode) !== room || room.hostUserId !== client.user.id) return;
+    const settings = room.settings ?? DEFAULT_PARTY_SETTINGS;
+    const categories = settings.categories;
+    const questions = categories ? published.filter((q) => categories.includes(q.category)) : published;
+    if (!questions.some((q) => q.type === 'multiple_choice') || !questions.some((q) => q.type === 'numerical')) {
+      this.send(client, { type: 'error', message: 'Избраните теми трябва да имат публикувани въпроси с избор и числови въпроси.' });
+      return;
     }
 
+    const connections = [...this.clients.values()].filter((c) => c.roomCode === room.roomCode);
+    const humanClients = [...new Map(connections.map((c) => [c.user.id, c])).values()];
     const bots = room.slots.filter((s) => s.isBot);
+    if (humanClients.length + bots.length < 2) {
+      this.send(client, { type: 'error', message: 'Необходими са поне 2 играчи или ботове.' });
+      return;
+    }
+    for (const connection of connections) connection.roomCode = null;
     this.rooms.delete(room.roomCode);
     this.persistRooms();
 
@@ -513,6 +550,8 @@ export class GameServerManager {
       explicitBots: bots,
       botCount: 0,
       botDifficulty: room.botDifficulty,
+      questions,
+      durationMinutes: settings.durationMinutes,
     });
   }
 
@@ -524,9 +563,11 @@ export class GameServerManager {
     explicitBots?: RoomSlot[];
     botCount: number;
     botDifficulty: BotDifficulty;
+    questions?: QuestionRecord[];
+    durationMinutes?: number;
   }): Promise<void> {
-    const questions = await this.db.getPublishedQuestions();
-    if (questions.length < 4) {
+    const questions = params.questions ?? await this.db.getPublishedQuestions();
+    if (!params.questions && questions.length < 4) {
       for (const h of params.humans) {
         this.send(h, { type: 'error', message: 'Базата с въпроси не е заредена.' });
       }
@@ -604,6 +645,7 @@ export class GameServerManager {
       players,
       questions,
       rulesOverride,
+      durationMinutes: params.durationMinutes,
     });
 
     const active: ActiveMatch = {
@@ -780,9 +822,14 @@ export class GameServerManager {
     if (engine.state === 'MATCH_FINISHED') return;
 
     const now = Date.now();
-    const delayMs = engine.stepEndsAt ? Math.max(250, engine.stepEndsAt - now) : 3000;
+    const remaining = engine.stepEndsAt ? Math.max(250, engine.stepEndsAt - now) : 3000;
+    const delayMs = Math.min(remaining, Math.max(0, (engine.matchEndsAt ?? Infinity) - now));
 
     active.stepTimer = setTimeout(async () => {
+      if (engine.finishIfTimeExpired()) {
+        await this.persistFinishedMatch(active);
+        return;
+      }
       if (engine.activeQuestion && !engine.awaitingResolutionAck) {
         await this.resolveAndContinue(active);
         return;
@@ -807,6 +854,7 @@ export class GameServerManager {
         if (!bot || engine.submissions.has(pid)) continue;
         const decision = decideBotAnswer(bot.botDifficulty ?? 'medium', engine.activeQuestion);
         const t = setTimeout(async () => {
+          if (engine.matchEndsAt !== null && Date.now() >= engine.matchEndsAt) return;
           const res = engine.submitAnswer(
             bot.id,
             { optionIndex: decision.optionIndex, numericValue: decision.numericValue },
@@ -831,6 +879,7 @@ export class GameServerManager {
 
     if (engine.state === 'CASTLE_SELECTION') {
       const t = setTimeout(() => {
+        if (engine.matchEndsAt !== null && Date.now() >= engine.matchEndsAt) return;
         const legal = engine.getLegalCastleSelections();
         if (legal.length > 0) {
           const pick = decideBotCastleSelection(
@@ -848,6 +897,7 @@ export class GameServerManager {
       active.botTimers.push(t);
     } else if (engine.state === 'EXPANSION') {
       const t = setTimeout(() => {
+        if (engine.matchEndsAt !== null && Date.now() >= engine.matchEndsAt) return;
         const legal = engine.getLegalExpansionTargets(activePlayer.id);
         if (legal.length > 0) {
           const pick = decideBotExpansionTerritory(
@@ -865,6 +915,7 @@ export class GameServerManager {
       active.botTimers.push(t);
     } else if (engine.state === 'WAR') {
       const t = setTimeout(() => {
+        if (engine.matchEndsAt !== null && Date.now() >= engine.matchEndsAt) return;
         const legal = engine.getLegalAttackTargets(activePlayer.id);
         if (legal.length > 0) {
           const pair = decideBotAttackTarget(

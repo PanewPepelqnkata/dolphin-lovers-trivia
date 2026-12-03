@@ -5,6 +5,18 @@ import { QUESTION_CATEGORIES, type QuestionRecord } from '../packages/shared/src
 
 const DATA_DIR = path.resolve(process.cwd(), 'data/questions');
 
+it('publishes mathematically correct questions in both formats', async () => {
+  const rows = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'math-questions.json'), 'utf8')) as QuestionRecord[];
+  const recorded = rows.map((q) => q.type === 'numerical' ? q.correctValue : Number(q.options![q.correctOptionIndex!]));
+  const isPrime = (n: number) => n > 1 && !Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).some((d) => n % d === 0);
+  expect(recorded).toEqual([
+    60 * 3 / 4, [21, 27, 29, 33].find(isPrime), 7 + 3 * (8 - 2),
+    Array.from({ length: 18 }, (_, i) => 12 * (i + 1)).find((value) => value % 18 === 0),
+    240 * 15 / 100, 9 * 14, (51 - 7) / 4, Math.hypot(8, 15),
+  ]);
+  expect(new Set(rows.filter((q) => q.verificationStatus === 'published').map((q) => q.type))).toEqual(new Set(['multiple_choice', 'numerical']));
+});
+
 describe('Curated 400-Question Bulgarian Database Integrity', () => {
   it('contains exactly 200 unique verified multiple-choice questions across all 11 categories', async () => {
     const raw = await fs.readFile(path.join(DATA_DIR, 'mc-questions.json'), 'utf8');

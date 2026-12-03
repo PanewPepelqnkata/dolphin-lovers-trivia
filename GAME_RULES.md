@@ -123,3 +123,10 @@ Core loop defines an extensible `AbilityHook` pipeline (`beforeQuestion`, `after
 - **Immediate Victory:** One player controls all active castles.
 - **Round-Limit Victory:** Highest total `kingdomScore` after the final battle round. Tiebreakers: (1) Territories owned, (2) Total correct answers, (3) Fastest average answer time.
 - **Ranked Elo:** Multi-player pairwise Elo (`K = 32` for <30 matches, `K = 24` thereafter; starting rating `1200`). Each player is scored pairwise against every other human/ranked participant in the match.
+
+## 9. Code-based party games
+
+- The host can set the map, seats, question subjects, and a match limit of 5, 10, 15, 20 or 30 minutes. New rooms start with all published subjects selected and no match limit.
+- Only published questions from the selected subjects are used. A selection needs both multiple-choice and numerical questions; otherwise the lobby remains open so the host can adjust it.
+- The clock starts with the match intro. Normal conquest can end the match early. At the limit, unfinished questions and actions do not score; surviving players rank by earned points, then territories owned, then correct answers. Exact ties keep the original player order.
+- Public and ranked queues do not use party settings.

@@ -83,6 +83,8 @@ export class MatchEngine {
   combat: CombatContext | null = null;
   activeQuestion: ActiveServerQuestion | null = null;
   stepEndsAt: number | null = null;
+  matchEndsAt: number | null = null;
+  private endedByTime = false;
   submissions = new Map<string, PlayerAnswerSubmission>();
   lastResolution: ResolutionBanner | null = null;
   phaseAnnouncementBg: string | null = null;
@@ -99,6 +101,7 @@ export class MatchEngine {
   private usedQuestionIds = new Set<string>();
   private questionPool: QuestionRecord[];
   private rng: () => number;
+  private readonly durationMinutes: number;
   private abilityHooks: AbilityHook[] = [];
 
   constructor(params: {
@@ -118,11 +121,13 @@ export class MatchEngine {
     >;
     questions: QuestionRecord[];
     rulesOverride?: Partial<MatchRulesConfig>;
+    durationMinutes?: number;
     seed?: number;
   }) {
     this.matchId = params.matchId;
     this.mode = params.mode;
     this.queueType = params.queueType;
+    this.durationMinutes = params.queueType === 'private' ? params.durationMinutes ?? 0 : 0;
     this.rules = {
       ...DEFAULT_RULES_BY_MODE[params.mode],
       ...params.rulesOverride,
@@ -179,6 +184,7 @@ export class MatchEngine {
     this.activeQuestion = null;
     this.combat = null;
     this.lastResolution = null;
+    this.matchEndsAt = this.durationMinutes ? now + this.durationMinutes * 60_000 : null;
     this.stepEndsAt = now + this.rules.introDurationSec * 1000;
   }
 
@@ -1280,6 +1286,14 @@ export class MatchEngine {
     return this.players.filter((p) => !p.eliminated && p.castleTerritoryId !== null).length;
   }
 
+  finishIfTimeExpired(now = Date.now()): boolean {
+    if (this.matchEndsAt === null || now < this.matchEndsAt || this.state === 'MATCH_FINISHED') return false;
+    this.finishMatch(this.getStandings()[0]?.id ?? null);
+    this.endedByTime = true;
+    this.phaseAnnouncementBg = 'Времето изтече. Класирането е според резултата.';
+    return true;
+  }
+
   private checkVictory(): boolean {
     const survivors = this.players.filter((p) => !p.eliminated);
     if (survivors.length > 1) return false;
@@ -1408,6 +1422,11 @@ export class MatchEngine {
       combat: this.combat ? { ...this.combat } : null,
       currentQuestion,
       stepEndsAt: this.stepEndsAt,
+      matchEndsAt: this.matchEndsAt,
+      ...(this.state === 'MATCH_FINISHED' && {
+        endedByTime: this.endedByTime,
+        placementOrder: this.getStandings().map((player) => player.id),
+      }),
       submittedPlayerIds: [...this.submissions.keys()],
       lastResolution: this.awaitingResolutionAck ? this.lastResolution : null,
       phaseAnnouncementBg: this.phaseAnnouncementBg,

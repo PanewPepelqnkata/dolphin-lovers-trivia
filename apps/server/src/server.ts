@@ -240,6 +240,12 @@ export async function createServer(deps: {
     return { challenges };
   });
 
+  app.get('/api/party/topics', async (req, reply) => {
+    if (!(await requireAuth(req, reply))) return;
+    const topics = [...new Set((await db.getPublishedQuestions()).map((question) => question.category))];
+    return { topics };
+  });
+
   app.get('/api/profile/matches', async (req, reply) => {
     const user = await requireAuth(req, reply);
     if (!user) return;

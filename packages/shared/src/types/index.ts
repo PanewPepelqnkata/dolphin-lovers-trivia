@@ -32,9 +32,20 @@ export const QUESTION_CATEGORIES = [
   'Кино и музика',
   'Развлечения',
   'Обща култура',
+  'Математика',
 ] as const;
 
 export type QuestionCategory = (typeof QUESTION_CATEGORIES)[number];
+
+export const PARTY_DURATION_MINUTES = [0, 5, 10, 15, 20, 30] as const;
+
+export interface PartySettings {
+  durationMinutes: (typeof PARTY_DURATION_MINUTES)[number];
+  /** Null includes every published subject, including subjects added later. */
+  categories: QuestionCategory[] | null;
+}
+
+export const DEFAULT_PARTY_SETTINGS: PartySettings = { durationMinutes: 0, categories: null };
 
 export interface PlayerColorTheme {
   slot: 0 | 1 | 2 | 3;
@@ -388,8 +399,11 @@ export interface PublicMatchState {
   territories: Record<string, TerritoryState>;
   combat: CombatContext | null;
   currentQuestion: PublicQuestion | null;
-  /** Timestamp when active question/action/intro timer ends; NO match-level timer */
+  /** Timestamp when active question/action/intro timer ends. */
   stepEndsAt: number | null;
+  matchEndsAt?: number | null;
+  endedByTime?: boolean;
+  placementOrder?: string[];
   submittedPlayerIds: string[];
   /** Non-null during brief post-resolution announcement before next state */
   lastResolution: ResolutionBanner | null;

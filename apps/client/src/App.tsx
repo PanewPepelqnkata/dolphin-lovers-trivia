@@ -7,6 +7,7 @@ import {
   type QueueType,
   type UserProfile,
 } from '@bulgarium/shared';
+import type { PartySettings } from '@bulgarium/shared';
 import { apiRequest, gameSocket, getStoredToken, setStoredToken } from './net/api.js';
 import { audioEngine } from './audio/audioEngine.js';
 import type { GraphicsQuality } from './engine/BulgariaMapRenderer.js';
@@ -85,6 +86,7 @@ interface PrivateRoomView {
   mode: GameMode;
   maxPlayers: number;
   botDifficulty: BotDifficulty;
+  settings?: PartySettings;
   slots: Array<{
     playerId: string;
     userId: string | null;
@@ -921,6 +923,10 @@ export const App: React.FC = () => {
           host={roomState.hostUserId === user.id}
           mode={roomState.mode}
           maxPlayers={roomState.maxPlayers}
+          settings={roomState.settings}
+          onConfigure={(mode, maxPlayers, settings) =>
+            gameSocket.send({ type: 'room:configure', roomCode: roomState.roomCode, mode, maxPlayers, settings })
+          }
           slots={roomState.slots}
           myUserId={user.id}
           onReady={(ready) => gameSocket.send({ type: 'room:ready', ready })}

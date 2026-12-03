@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { QUESTION_CATEGORIES } from '../types/index.js';
+import { PARTY_DURATION_MINUTES, QUESTION_CATEGORIES, type PartySettings } from '../types/index.js';
 
 export const registerSchema = z.object({
   username: z.string().trim().min(3, 'Потребителското име е поне 3 символа').max(24).optional(),
@@ -85,6 +85,17 @@ export const wsClientMessageSchema = z.discriminatedUnion('type', [
     mode: z.enum(['quick', 'classic']),
     maxPlayers: z.number().int().min(2).max(4),
     botDifficulty: z.enum(['easy', 'medium', 'hard', 'expert']).default('medium'),
+  }),
+  z.object({
+    type: z.literal('room:configure'),
+    roomCode: z.string().min(1),
+    mode: z.enum(['quick', 'classic']),
+    maxPlayers: z.number().int().min(2).max(4),
+    settings: z.object({
+      durationMinutes: z.number().refine((value): value is PartySettings['durationMinutes'] =>
+        PARTY_DURATION_MINUTES.some((minutes) => minutes === value)),
+      categories: z.array(z.enum(QUESTION_CATEGORIES)).min(1).max(QUESTION_CATEGORIES.length).nullable(),
+    }),
   }),
   z.object({
     type: z.literal('room:join'),

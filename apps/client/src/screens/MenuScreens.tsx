@@ -5,6 +5,8 @@ import {
   CHARACTERS,
   COSMETICS,
   PLAYER_COLORS,
+  DEFAULT_PARTY_SETTINGS,
+  type PartySettings,
   BULGARIA_GEO_FEATURES,
   getTerritoriesForMode,
   getTerritoryOwnerTheme,
@@ -18,6 +20,7 @@ import {
 } from '@bulgarium/shared';
 import { IllustratedPortrait } from '../components/IllustratedPortrait.js';
 import { MenuWorld, RoyalButton, ScreenFrame } from '../components/MenuWorld.js';
+import { PartySetup } from '../components/PartySetup.js';
 import type { GraphicsQuality } from '../engine/BulgariaMapRenderer.js';
 
 export interface DailyChallengeView {
@@ -912,6 +915,8 @@ export function PrivateLobbyScreen({
   host,
   mode,
   maxPlayers,
+  settings = DEFAULT_PARTY_SETTINGS,
+  onConfigure,
   slots,
   myUserId,
   onReady,
@@ -928,6 +933,8 @@ export function PrivateLobbyScreen({
   host: boolean;
   mode: GameMode;
   maxPlayers: number;
+  settings?: PartySettings;
+  onConfigure: (mode: GameMode, maxPlayers: number, settings: PartySettings) => void;
   myUserId: string;
   onReady: (ready: boolean) => void;
   slots: {
@@ -950,6 +957,7 @@ export function PrivateLobbyScreen({
   /** Leave the lobby view but keep the player (and room) alive. */
   onMinimize: () => void;
 }) {
+  const [configuring, setConfiguring] = React.useState(false);
   return (
     <ScreenFrame
       title="Съвет на владетелите"
@@ -975,6 +983,14 @@ export function PrivateLobbyScreen({
       }
     >
       <div className="lobby-chamber">
+        <div className="party-lobby-summary">
+          <p><strong>{settings.durationMinutes ? `${settings.durationMinutes} минути` : 'Без лимит'}</strong> · {settings.categories?.join(', ') ?? 'Всички теми'}</p>
+          {host && <RoyalButton onClick={() => setConfiguring(true)}>Настройки на играта</RoyalButton>}
+        </div>
+        {host && configuring && (
+          <PartySetup mode={mode} maxPlayers={maxPlayers} occupied={slots.length} settings={settings}
+            onClose={() => setConfiguring(false)} onSave={onConfigure} />
+        )}
         <div className="throne-row">
           {Array.from({ length: maxPlayers }, (_, i) => {
             const slot = slots[i];
@@ -1102,9 +1118,10 @@ export function ResultsScreen({
 }) {
   const winner = state.players.find((p) => p.id === state.winnerId);
   const won = winner?.id === myPlayerId;
-  const standings = [...state.players].sort(
-    (a, b) => Number(b.id === state.winnerId) - Number(a.id === state.winnerId) || b.score - a.score,
-  );
+  const placement = state.placementOrder;
+  const standings = [...state.players].sort((a, b) => placement
+    ? placement.indexOf(a.id) - placement.indexOf(b.id)
+    : Number(b.id === state.winnerId) - Number(a.id === state.winnerId) || b.score - a.score);
   const geometry = BULGARIA_GEO_FEATURES;
   const territories = getTerritoriesForMode(state.mode);
   return (
@@ -1180,6 +1197,7 @@ export function ResultsScreen({
         <section className="victory-scroll">
           <span>{won ? 'Велика победа' : 'Край на похода'}</span>
           <h1>{winner ? `${winner.displayName} спечели короната` : 'Походът приключи'}</h1>
+          {state.endedByTime && <p>Времето изтече. Класирането е според резултата.</p>}
           {rewards && (
             <div className="reward-ribbon">
               +{rewards.xpEarned} XP · {rewards.eloDelta >= 0 ? '+' : ''}
