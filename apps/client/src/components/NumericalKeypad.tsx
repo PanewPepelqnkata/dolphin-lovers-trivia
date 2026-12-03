@@ -26,27 +26,24 @@ export const NumericalKeypad: React.FC<Props & { children?: React.ReactNode }> =
       if (prev === '0') return d;
       return prev + d;
     });
-    audioEngine.playKeypad();
   };
 
   const handleBackspace = () => {
     if (disabled) return;
     setDigits((prev) => prev.slice(0, -1));
-    audioEngine.playKeypad();
   };
 
   const handleClear = () => {
     if (disabled) return;
     setDigits('');
-    audioEngine.playClick();
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (shortcut = false) => {
     const current = digitsRef.current;
     if (disabled || current.length === 0) return;
     const val = Number(current);
     if (!Number.isFinite(val)) return;
-    audioEngine.playClick();
+    if (shortcut) audioEngine.playClick();
     onSubmitRef.current(val);
   };
 
@@ -57,15 +54,18 @@ export const NumericalKeypad: React.FC<Props & { children?: React.ReactNode }> =
       if (e.key >= '0' && e.key <= '9') {
         e.preventDefault();
         appendDigit(e.key);
+        audioEngine.playClick();
       } else if (e.key === 'Backspace') {
         e.preventDefault();
         handleBackspace();
+        audioEngine.playClick();
       } else if (e.key === 'Escape') {
         e.preventDefault();
         handleClear();
+        audioEngine.playClick();
       } else if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) {
         e.preventDefault();
-        handleSubmit();
+        handleSubmit(true);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -89,7 +89,7 @@ export const NumericalKeypad: React.FC<Props & { children?: React.ReactNode }> =
           type="button"
           className="btn btn-gold num-submit"
           disabled={disabled || digits.length === 0}
-          onClick={handleSubmit}
+          onClick={() => handleSubmit()}
           data-testid="keypad-submit"
         >
           Потвърди отговора

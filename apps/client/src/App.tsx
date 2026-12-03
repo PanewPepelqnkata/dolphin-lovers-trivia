@@ -145,7 +145,6 @@ export const App: React.FC = () => {
   const [audioCfg, setAudioCfg] = useState(() => audioEngine.getSettings());
   const [reduceMotion, setReduceMotion] = useState<boolean>(readStoredReduceMotion);
   const [graphicsQuality, setGraphicsQuality] = useState<GraphicsQuality>(readStoredGraphicsQuality);
-  const previousScreenRef = useRef<ScreenId>('loading');
   const isMatchWinner = Boolean(myPlayerId && matchState?.winnerId === myPlayerId);
 
   useEffect(() => {
@@ -188,11 +187,7 @@ export const App: React.FC = () => {
     } else {
       audioEngine.setScene(screen === 'loading' ? null : 'menu');
     }
-    if (previousScreenRef.current !== screen && user && screen !== 'game' && screen !== 'results') {
-      audioEngine.playMenuTransition();
-    }
-    previousScreenRef.current = screen;
-  }, [screen, user, matchState?.state, matchState?.combat?.returnContext, matchState?.matchId, isMatchWinner]);
+  }, [screen, matchState?.state, matchState?.combat?.returnContext, matchState?.matchId, isMatchWinner]);
 
   const changeMute = (muted: boolean) => {
     audioEngine.setMuted(muted);

@@ -7,7 +7,6 @@ import {
   type PublicQuestion,
   type ResolutionBanner,
 } from '@bulgarium/shared';
-import { audioEngine } from '../audio/audioEngine.js';
 import { IllustratedPortrait } from './IllustratedPortrait.js';
 import { NumericalKeypad } from './NumericalKeypad.js';
 
@@ -261,7 +260,6 @@ function ActiveQuestion({
                 aria-pressed={selected === index}
                 onClick={() => {
                   setSelected(index);
-                  audioEngine.playClick();
                   onAnswerMc(index);
                 }}
               >

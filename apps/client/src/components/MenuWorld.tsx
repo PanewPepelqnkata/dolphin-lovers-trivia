@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { audioEngine } from '../audio/audioEngine.js';
 
 interface WorldProps {
   children: React.ReactNode;
@@ -111,15 +110,11 @@ export const ScreenFrame: React.FC<ScreenFrameProps> = ({
 
 export const RoyalButton: React.FC<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { dominant?: boolean }
-> = ({ dominant = false, className = '', type = 'button', children, onClick, ...props }) => (
+> = ({ dominant = false, className = '', type = 'button', children, ...props }) => (
   <button
     {...props}
     type={type}
     className={`royal-action ${dominant ? 'royal-action-dominant' : ''} ${className}`}
-    onClick={(e) => {
-      audioEngine.playClick();
-      onClick?.(e);
-    }}
   >
     <span className="royal-action-label">{children}</span>
   </button>

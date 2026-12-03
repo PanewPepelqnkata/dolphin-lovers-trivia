@@ -2,7 +2,7 @@ import { renderOriginalCue } from './originalScore.js';
 
 type Cue = Parameters<typeof renderOriginalCue>[0];
 type Scene = Exclude<Cue, 'ambience'>;
-type Effect = 'click' | 'keypad' | 'transition' | 'select' | 'correct' | 'wrong' | 'conquest' | 'siege' | 'march' | 'intro' | 'castle';
+type Effect = 'click' | 'select' | 'correct' | 'wrong' | 'conquest' | 'siege' | 'march' | 'intro' | 'castle';
 type Note = [frequency: number, duration: number, peak: number, delay?: number, type?: OscillatorType];
 type Deck = { source: AudioBufferSourceNode; gain: GainNode; started: number; fade: number };
 
@@ -37,9 +37,11 @@ function readSettings(): Settings {
 }
 
 const effects: Record<Effect, { notes: Note[]; noise?: [number, number, number]; cinematic?: boolean }> = {
-  click: { notes: [[392, .055, .15]], noise: [1750, .045, .18] },
-  keypad: { notes: [[587, .047, .13, 0, 'sine']], noise: [2800, .025, .09] },
-  transition: { notes: [[294, .16, .15], [440, .22, .11, .065]], noise: [850, .14, .11] },
+  // A dry impact with inharmonic, rapidly decaying resonances rather than a pitched UI note.
+  click: {
+    notes: [[911, .13, .14, 0, 'sine'], [1493, .17, .18, 0, 'sine'], [2387, .105, .12, .014, 'sine'], [3617, .07, .068, .014, 'sine']],
+    noise: [3100, .055, .23],
+  },
   select: { notes: [[294, .13, .22], [440, .2, .15, .043]], noise: [1200, .075, .14] },
   correct: { notes: [[294, .28, .26], [440, .31, .23, .075], [587, .42, .20, .15]] },
   wrong: { notes: [[220, .24, .24], [147, .38, .20, .11, 'sine']] },
@@ -87,18 +89,26 @@ class BulgariumAudioEngine {
         this.master.connect(limiter).connect(ctx.destination);
         this.updateMix();
         this.loadEffect('click');
-        this.loadEffect('transition');
         void this.syncScene();
       }
       if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
     };
+    const click = (event: MouseEvent) => {
+      if (!event.isTrusted || !(event.target instanceof Element)) return;
+      const button = event.target.closest('button, [role="button"]');
+      if (!button || button.matches(':disabled') || button.closest('[aria-disabled="true"]')) return;
+      activate(event);
+      this.playClick();
+    };
     const visibility = () => this.updateMix();
     window.addEventListener('pointerup', activate, true);
     window.addEventListener('keydown', activate, true);
+    document.addEventListener('click', click, true);
     document.addEventListener('visibilitychange', visibility);
     return () => {
       window.removeEventListener('pointerup', activate, true);
       window.removeEventListener('keydown', activate, true);
+      document.removeEventListener('click', click, true);
       document.removeEventListener('visibilitychange', visibility);
     };
   }
@@ -320,8 +330,6 @@ class BulgariumAudioEngine {
   }
 
   playClick(): void { this.play('click'); }
-  playKeypad(): void { this.play('keypad'); }
-  playMenuTransition(): void { this.play('transition'); }
   playTerritorySelect(): void { this.play('select'); }
   playCorrect(): void { this.play('correct'); }
   playWrong(): void { this.play('wrong'); }

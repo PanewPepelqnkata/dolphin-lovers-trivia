@@ -23,7 +23,7 @@ The bundled original score uses lute, reed, bowed-string and horn synthesis with
 
 | Cue filename stem | Trigger | Original cue |
 |---|---|---|
-| `click`, `keypad`, `transition` | Menu and action clicks, digits, screen transition | Short wood, pitch and paper transients. |
+| `click` | Enabled buttons and numerical shortcuts | Short steel-on-steel tap; an inharmonic ring and filtered impact in the source-only build. |
 | `select` | Valid castle, territory or attack selection | Two-note map marker and soft tap. |
 | `correct`, `wrong` | Answer revealed | Ascending open interval or softened descending response. |
 | `conquest`, `castle` | Territory captured, or enemy castle falls | Distinct rising motifs and impacts. |
@@ -35,7 +35,7 @@ Downloaded 2026-12-03 from the [official GDC 2026 Part 9 torrent](https://downlo
 
 | Delivery file | Original filename | Vendor | Edit |
 |---|---|---|---|
-| `click.m4a` | `PAPRMisc_Antique Books Flicking Through Pages 11_344 Audio_Antiques - Books.wav` | 344 Audio | First 0.70 s, mono, 0.20 s fade-out |
+| `click.m4a` | `WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav` | 344 Audio | 0.15–0.41 s, mono, 0.11 s fade-out |
 | `select.m4a` | `WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav` | 344 Audio | First 1.60 s, mono, 0.40 s fade-out |
 | `siege.m4a` | `WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav` | 344 Audio | First 3.20 s, stereo, 0.80 s fade-out |
 | `march.m4a` | `WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav` | 344 Audio | First 5.00 s, stereo, 1.20 s fade-out |
