@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   buildPlayerTrackerEntries,
+  getTerritoryMapForMode,
   type PublicMatchState,
 } from '@bulgarium/shared';
 import { IllustratedPortrait } from './IllustratedPortrait.js';
@@ -18,6 +19,8 @@ interface Props {
  */
 export const PlayerTurnTracker: React.FC<Props> = ({ state, myPlayerId }) => {
   const entries = buildPlayerTrackerEntries(state);
+  const opening = state.state === 'CASTLE_SELECTION' || state.state === 'EXPANSION';
+  const territoryMap = React.useMemo(() => getTerritoryMapForMode(state.mode), [state.mode]);
   const activeEntry =
     entries.find((entry) => entry.player.id === state.activePlayerId && !entry.player.eliminated) ??
     null;
@@ -55,7 +58,12 @@ export const PlayerTurnTracker: React.FC<Props> = ({ state, myPlayerId }) => {
           const isMe = player.id === myPlayerId;
           const fullName = `${player.displayName}${isMe ? ' (Ти)' : ''}`;
           const statusText = player.eliminated ? 'Паднал' : statusLabelBg || 'Изчаква';
-          const castleText = player.eliminated ? 'без замък' : hasActiveCastle ? 'замъкът е активен' : 'още избира замък';
+          const castleName = opening && hasActiveCastle && player.castleTerritoryId
+            ? territoryMap.get(player.castleTerritoryId)?.nameBg
+            : undefined;
+          const castleText = player.eliminated ? 'без замък'
+            : castleName ? `Замък: ${castleName}`
+              : hasActiveCastle ? 'замъкът е активен' : 'още избира замък';
 
           return (
             <div
@@ -102,7 +110,7 @@ export const PlayerTurnTracker: React.FC<Props> = ({ state, myPlayerId }) => {
 
                 <div className="tracker-castle-row">
                   <span className="tracker-castle-flag" title={castleText}>
-                    {player.eliminated ? <><HeraldicIcon kind="eliminated" size={13} /> Паднал</> : hasActiveCastle ? <><HeraldicIcon kind="castle" size={13} /> Замък</> : 'Избира'}
+                    {player.eliminated ? <><HeraldicIcon kind="eliminated" size={13} /> Паднал</> : hasActiveCastle ? <><HeraldicIcon kind="castle" size={13} /> {castleName ?? 'Замък'}</> : 'Избира'}
                   </span>
                   {statusLabelBg && (
                     <span

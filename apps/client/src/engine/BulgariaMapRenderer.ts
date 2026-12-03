@@ -125,6 +125,7 @@ export class BulgariaMapRenderer {
   private combatInk = new Graphics();
   private legalInk = new Graphics();
   private borderInk = new Graphics();
+  private openingClaimInk = new Graphics({ visible: false });
   private world = new Container();
   private backdropLayer = new Container();
   private territoryLayer = new Container();
@@ -213,7 +214,7 @@ export class BulgariaMapRenderer {
     this.host.appendChild(app.canvas);
 
     this.attackLayer.addChild(this.attackRoute);
-    this.inkLayer.addChild(this.borderInk, this.legalInk, this.hoverInk, this.selectionInk, this.combatInk);
+    this.inkLayer.addChild(this.borderInk, this.legalInk, this.hoverInk, this.selectionInk, this.combatInk, this.openingClaimInk);
     for (const layer of [this.backdropLayer, this.territoryLayer, this.attackLayer, this.castleLayer,
       this.troopLayer, this.geographyLayer, this.countrysideLayer, this.inkLayer, this.fxLayer]) {
       layer.eventMode = 'none';
@@ -544,6 +545,9 @@ export class BulgariaMapRenderer {
       }
     }
 
+    const showOpeningClaims = state.state === 'CASTLE_SELECTION' || state.state === 'EXPANSION';
+    let redrawOpeningClaims = showOpeningClaims && (!this.openingClaimInk.visible || changedMode);
+    this.openingClaimInk.visible = showOpeningClaims;
     for (const def of this.territoryDefs) {
       const territory = state.territories[def.id];
       const info = getTerritoryOwnerTheme(territory, state.players);
@@ -552,6 +556,7 @@ export class BulgariaMapRenderer {
       const alpha = info ? (territory?.isCastle ? .49 : .43) : 0;
       const previous = this.prevOwners.get(def.id);
       if (previous?.ownerId === ownerId && previous?.alpha === alpha && previous?.fillHex === fillHex) continue;
+      if (showOpeningClaims) redrawOpeningClaims = true;
 
       const wash = this.ownership.get(def.id)!;
       if (!this.reduceMotion && previous) {
@@ -567,6 +572,17 @@ export class BulgariaMapRenderer {
         this.setWash(def.id, fillHex, alpha);
       }
       this.prevOwners.set(def.id, { ownerId, fillHex, alpha });
+    }
+    if (redrawOpeningClaims) {
+      this.openingClaimInk.clear();
+      for (const player of state.players) {
+        const id = playerCastleId(player, state.territories);
+        const path = id ? this.territoryPaths.get(id) : undefined;
+        if (!path) continue;
+        const { fillHex, borderHex } = PLAYER_COLORS[player.colorSlot];
+        this.openingClaimInk.poly(path).stroke({ color: fillHex, width: 6, alignment: 1, join: 'round' });
+        this.openingClaimInk.poly(path).stroke({ color: borderHex, width: 2, alignment: 1, join: 'round' });
+      }
     }
 
     this.renderAttackIndicator(state);
