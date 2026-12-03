@@ -855,7 +855,8 @@
   font: 500 9px var(--font-ui);
 }
 .room-code-seal b {
-  font: 700 20px var(--font-ui);
+  /* Monospace: the display font made J look like G. */
+  font: 700 20px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   letter-spacing: 0.14em;
 }
 .join-room-altar {
@@ -876,7 +877,7 @@
   min-height: var(--control-min, 44px);
   padding: 17px;
   text-align: center;
-  font: 700 clamp(22px, 7vw, 30px) var(--font-ui);
+  font: 700 clamp(22px, 7vw, 30px) ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   letter-spacing: 0.18em;
   color: #2d1c10;
   background: #f2e2b9;

@@ -15,6 +15,7 @@ import {
   decideBotExpansionTerritory,
   evaluateNumericalAnswer,
   getTerritoryMapForMode,
+  isConfusableCodeMatch,
   roomCodeCandidates,
   resolveNumericalTiebreakerWinner,
   type QuestionRecord,
@@ -560,6 +561,14 @@ describe('4. Castle Assaults (3 Consecutive Wins), Failed Assault Reset, Full El
 });
 
 describe('Room codes', () => {
+  it('tolerates one confusable character for legacy codes', () => {
+    expect(isConfusableCodeMatch('G4VLXQ', 'J4VLXQ')).toBe(true);
+    expect(isConfusableCodeMatch('J4VLXQ', 'G4VLXQ')).toBe(true);
+    expect(isConfusableCodeMatch('5ABCDE', 'SABCDE')).toBe(true);
+    expect(isConfusableCodeMatch('ABCDEF', 'ABCDEF')).toBe(false);
+    expect(isConfusableCodeMatch('G4VLXQ', 'J4VLXW')).toBe(false);
+  });
+
   it('resolves Latin codes, phonetic and visual Cyrillic layouts', () => {
     expect(roomCodeCandidates('HEDK85')).toContain('HEDK85');
     expect(roomCodeCandidates('hedk85')).toContain('HEDK85');

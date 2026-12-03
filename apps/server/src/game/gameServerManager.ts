@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { WebSocket } from 'ws';
-import { roomCodeCandidates } from '@bulgarium/shared';
+import { isConfusableCodeMatch, roomCodeCandidates } from '@bulgarium/shared';
 import {
   MatchEngine,
   computeLevelFromXp,
@@ -370,6 +370,17 @@ export class GameServerManager {
         room = match;
         roomCode = candidate;
         break;
+      }
+    }
+    if (!room) {
+      // Last resort: a single misread character (J typed as G, 8 as B, ...).
+      const fuzzy = [...this.rooms.values()].filter((candidate) =>
+        candidates.some((typed) => isConfusableCodeMatch(typed, candidate.roomCode))
+      );
+      if (fuzzy.length === 1) {
+        room = fuzzy[0];
+        roomCode = room.roomCode;
+        console.log('[BULGARIUM] room:join fuzzy match', JSON.stringify(roomCodeInput), '->', roomCode);
       }
     }
     if (!room) {
@@ -1025,7 +1036,9 @@ export class GameServerManager {
   }
 
   private generateRoomCode(): string {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    // Letters and digits that are not easily confused in a stylised font:
+    // no I/O/0/1, no J (read as G), no 2 (Z), 5 (S) or 8 (B).
+    const chars = 'ABCDEFGHKLMNPQRSTUVWXYZ34679';
     let code = '';
     for (let i = 0; i < 6; i++) {
       code += chars[Math.floor(Math.random() * chars.length)];
