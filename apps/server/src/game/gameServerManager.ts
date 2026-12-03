@@ -79,6 +79,7 @@ export class GameServerManager {
   private sweepRooms(now = Date.now()): void {
     for (const [code, room] of this.rooms) {
       if (room.emptySince !== null && now - room.emptySince > GameServerManager.ROOM_EMPTY_GRACE_MS) {
+        console.warn('[BULGARIUM] room expired', code);
         this.rooms.delete(code);
       }
     }
@@ -120,8 +121,7 @@ export class GameServerManager {
       if (room) {
         room.slots = room.slots.filter((s) => s.userId !== client.user.id);
         if (room.slots.filter((s) => !s.isBot).length === 0) {
-          // Grace period instead of instant deletion: the host may be reconnecting
-          // after a proxy/NAT drop and still holds the invite code.
+          console.warn('[BULGARIUM] room empty (disconnect)', room.roomCode, 'by', client.user.username);
           room.emptySince = Date.now();
         } else {
           room.emptySince = null;
@@ -315,6 +315,7 @@ export class GameServerManager {
     };
     this.rooms.set(code, room);
     client.roomCode = code;
+    console.log('[BULGARIUM] room created', code, 'by', client.user.username, 'total', this.rooms.size);
     this.broadcastRoom(room);
   }
 
@@ -406,8 +407,11 @@ export class GameServerManager {
     if (!room) return;
     room.slots = room.slots.filter((s) => s.userId !== client.user.id);
     if (room.slots.filter((s) => !s.isBot).length === 0) {
-      this.rooms.delete(room.roomCode);
+      // Keep the invite code valid for a short while even on an explicit leave:
+      // hosts often step back to copy the code before the guest arrives.
+      room.emptySince = Date.now();
     } else {
+      room.emptySince = null;
       this.broadcastRoom(room);
     }
   }

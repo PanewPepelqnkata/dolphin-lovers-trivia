@@ -153,6 +153,8 @@ export const MainMenuScreen: React.FC<{
   onAdmin?: () => void;
   onLogout: () => void;
   onCreateAccount?: () => void;
+  activeRoomCode?: string | null;
+  onReturnToRoom?: () => void;
 }> = ({
   user,
   onQuick,
@@ -171,6 +173,8 @@ export const MainMenuScreen: React.FC<{
   onAdmin,
   onLogout,
   onCreateAccount,
+  activeRoomCode,
+  onReturnToRoom,
 }) => {
   const nextXp = xpForNextLevel(user.level);
   const prevXp = user.level > 1 ? xpForNextLevel(user.level - 1) : 0;
@@ -225,6 +229,9 @@ export const MainMenuScreen: React.FC<{
               </RoyalButton>
               <div className="room-actions">
                 <button onClick={onJoinRoom}>Влез с код</button>
+                {activeRoomCode && onReturnToRoom && (
+                  <button onClick={onReturnToRoom}>В стаята · {activeRoomCode}</button>
+                )}
               </div>
               {onCreateAccount && (
                 <button className="auth-link auth-link-wide" onClick={onCreateAccount}>
@@ -304,6 +311,9 @@ export const MainMenuScreen: React.FC<{
                 <RomanIcon kind="room" /> Създай стая
               </button>
               <button onClick={onJoinRoom}>Влез с код</button>
+              {activeRoomCode && onReturnToRoom && (
+                <button onClick={onReturnToRoom}>В стаята · {activeRoomCode}</button>
+              )}
             </div>
           </div>
         </section>
@@ -970,6 +980,7 @@ export function PrivateLobbyScreen({
   onRemoveBot,
   onStart,
   onLeave,
+  onMinimize,
 }: {
   roomCode: string;
   host: boolean;
@@ -994,24 +1005,31 @@ export function PrivateLobbyScreen({
   onRemoveBot: (id: string) => void;
   onStart: () => void;
   onLeave: () => void;
+  /** Leave the lobby view but keep the player (and room) alive. */
+  onMinimize: () => void;
 }) {
   return (
     <ScreenFrame
       title="Съвет на владетелите"
       subtitle={`${mode === 'quick' ? 'Бърз поход' : 'Класическа кампания'} · ${slots.length}/${maxPlayers} владетели`}
-      onBack={onLeave}
+      onBack={onMinimize}
       wide
       testId="private-lobby"
       actions={
-        <button
-          type="button"
-          className="room-code-seal"
-          onClick={onCopyCode}
-          aria-label={`Копирай код ${roomCode}`}
-        >
-          <span>Копирай покана</span>
-          <b>{roomCode}</b>
-        </button>
+        <>
+          <button
+            type="button"
+            className="room-code-seal"
+            onClick={onCopyCode}
+            aria-label={`Копирай код ${roomCode}`}
+          >
+            <span>Копирай покана</span>
+            <b>{roomCode}</b>
+          </button>
+          <button type="button" className="court-text-button" onClick={onLeave}>
+            Напусни стаята
+          </button>
+        </>
       }
     >
       <div className="lobby-chamber">

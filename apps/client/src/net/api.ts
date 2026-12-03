@@ -1,6 +1,7 @@
 import type { UserProfile } from '@bulgarium/shared';
 
 const TOKEN_KEY = 'bulgarium_auth_token';
+const ROOM_KEY = 'bulgarium_room_code';
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -45,7 +46,8 @@ export class GameSocketClient {
   /** Messages issued while the socket is still connecting (e.g. right after login). */
   private outbox: Record<string, unknown>[] = [];
   /** Room we are sitting in, so a reconnect can silently rejoin it. */
-  private activeRoomCode: string | null = null;
+  private activeRoomCode: string | null =
+    typeof localStorage !== 'undefined' ? localStorage.getItem(ROOM_KEY) : null;
   private heartbeat: ReturnType<typeof setInterval> | null = null;
   private lastPongAt = 0;
   /** True while a reconnect is silently re-joining the previous room. */
@@ -97,8 +99,10 @@ export class GameSocketClient {
         if (this.autoRejoinPending && msg.type === 'room:state') this.autoRejoinPending = false;
         if (msg.type === 'room:state' && msg.room) {
           this.activeRoomCode = String((msg.room as { roomCode?: string }).roomCode ?? '') || null;
+          this.persistRoomCode();
         } else if (msg.type === 'match:state' || msg.type === 'match:ended') {
           this.activeRoomCode = null;
+          this.persistRoomCode();
         }
         for (const fn of this.listeners) fn(msg);
       } catch {
@@ -138,6 +142,7 @@ export class GameSocketClient {
   disconnect(): void {
     this.closedManually = true;
     this.activeRoomCode = null;
+    this.persistRoomCode();
     this.stopHeartbeat();
     if (this.reconnectTimer) {
       clearTimeout(this.reconnectTimer);
@@ -151,7 +156,17 @@ export class GameSocketClient {
   /** Leaves the private room on purpose, so a reconnect will not rejoin it. */
   leaveRoom(): void {
     this.activeRoomCode = null;
+    this.persistRoomCode();
     this.send({ type: 'room:leave' });
+  }
+
+  private persistRoomCode(): void {
+    try {
+      if (this.activeRoomCode) localStorage.setItem(ROOM_KEY, this.activeRoomCode);
+      else localStorage.removeItem(ROOM_KEY);
+    } catch {
+      // storage unavailable: reconnect still works within the same page session
+    }
   }
 
   getRoomCode(): string | null {

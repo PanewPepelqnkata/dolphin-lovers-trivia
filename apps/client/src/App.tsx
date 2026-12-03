@@ -872,6 +872,8 @@ export const App: React.FC = () => {
           onAdmin={user.role === 'admin' || user.role === 'moderator' ? () => setScreen('admin') : undefined}
           onLogout={() => void handleLogout()}
           onCreateAccount={() => void handleLogout('register')}
+          activeRoomCode={roomState?.roomCode ?? null}
+          onReturnToRoom={() => setScreen('private-create')}
         />
       )}
 
@@ -918,6 +920,7 @@ export const App: React.FC = () => {
           onAddBot={() => gameSocket.send({ type: 'room:add_bot', difficulty: botDiff })}
           onRemoveBot={(id) => gameSocket.send({ type: 'room:remove_bot', slotPlayerId: id })}
           onStart={() => gameSocket.send({ type: 'room:start' })}
+          onMinimize={() => setScreen('menu')}
           onLeave={() => {
             gameSocket.leaveRoom();
             setRoomState(null);
