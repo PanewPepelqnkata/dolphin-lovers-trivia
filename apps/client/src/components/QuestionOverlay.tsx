@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
+  CASTLE_TOWER_COUNT,
   PLAYER_COLORS,
   getTerritoryMapForMode,
   type MatchPlayer,
@@ -146,6 +147,7 @@ function ActiveQuestion({
         : undefined;
   const numerical = question.type === 'numerical';
   const siege = combat?.kind === 'castle';
+  const castleTowers = siege ? state.territories[combat.targetTerritoryId].castleTowers : 0;
   const isCombat = !isExpansion && Boolean(attacker && defender);
   const duration = (numerical ? state.rules.tiebreakerTimerSec : state.rules.questionTimerSec) * 1000;
   const remaining = Math.max(0, (state.stepEndsAt ?? now) - now);
@@ -220,12 +222,10 @@ function ActiveQuestion({
           {siege && (
             <div
               className="siege-medals"
-              aria-label={`Обсада: ${combat.siegeWins} от ${combat.siegeRequiredWins} победи`}
+              aria-label={`Оставащи кули: ${castleTowers} от ${CASTLE_TOWER_COUNT}`}
             >
-              <span>Обсада</span>
-              <b>
-                {combat.siegeWins}/{combat.siegeRequiredWins}
-              </b>
+              <span>Кули</span>
+              <b>{castleTowers}/{CASTLE_TOWER_COUNT}</b>
             </div>
           )}
         </header>

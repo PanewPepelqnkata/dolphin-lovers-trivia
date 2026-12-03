@@ -251,10 +251,14 @@ export interface TerritoryDefinition {
   terrain: 'mountain' | 'plain' | 'coast' | 'valley';
 }
 
+export const CASTLE_TOWER_COUNT = 3;
+
 export interface TerritoryState {
   id: string;
   ownerId: string | null;
   isCastle: boolean;
+  /** Standing towers; zero for territories without a castle. */
+  castleTowers: number;
   baseValue: number;
   value: number;
   /** Persistent one-time flag: becomes true when first captured during WAR */
@@ -338,11 +342,6 @@ export interface CombatContext {
   defenderId: string | null;
   fromTerritoryId: string | null;
   targetTerritoryId: string;
-  /** For CASTLE_ASSAULT: consecutive wins by attacker in THIS assault (0..3) */
-  siegeWins: number;
-  siegeRequiredWins: number;
-  /** Which state triggered the current NUMERICAL_TIEBREAKER */
-  returnContext?: 'territory' | 'castle';
 }
 
 export interface TerritoryAnimationEvent {
@@ -377,7 +376,6 @@ export interface MatchRulesConfig {
   revealMultipleChoiceSec: number;
   /** Post-answer recap hold for numerical questions, in seconds. */
   revealNumericalSec: number;
-  castleAssaultRequiredWins: number;
   bothWrongDefenderBonus: number;
   castleBaseValue: number;
 }

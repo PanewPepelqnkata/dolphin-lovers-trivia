@@ -173,8 +173,6 @@ export const App: React.FC = () => {
       switch (matchState?.state) {
         case 'CASTLE_ASSAULT': audioEngine.setScene('siege'); break;
         case 'NUMERICAL_TIEBREAKER':
-          audioEngine.setScene(matchState.combat?.returnContext === 'castle' ? 'siege' : 'warfare');
-          break;
         case 'WAR':
         case 'TERRITORY_COMBAT': audioEngine.setScene('warfare'); break;
         case 'MATCH_FINISHED': break;
@@ -187,7 +185,7 @@ export const App: React.FC = () => {
     } else {
       audioEngine.setScene(screen === 'loading' ? null : 'menu');
     }
-  }, [screen, matchState?.state, matchState?.combat?.returnContext, matchState?.matchId, isMatchWinner]);
+  }, [screen, matchState?.state, matchState?.matchId, isMatchWinner]);
 
   const changeMute = (muted: boolean) => {
     audioEngine.setMuted(muted);

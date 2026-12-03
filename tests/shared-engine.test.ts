@@ -476,8 +476,8 @@ describe('3. Combat Scoring, Defender Both-Wrong Bonus, Tiebreaker & One-Time Do
   });
 });
 
-describe('4. Castle Assaults (3 Consecutive Wins), Failed Assault Reset, Full Elimination & No Match Timer', () => {
-  it('resets partial siege victories immediately on failed assault and eliminates defender + ends match on 3 consecutive wins', () => {
+describe('4. Castle towers, elimination, and untimed matches', () => {
+  it('destroys one tower per correct attacker answer and keeps damage across failed assaults', () => {
     const engine = makeEngine('quick', 2, 99);
     engine.startMatch(1000);
     engine.beginCastleSelection(2000);
@@ -515,20 +515,21 @@ describe('4. Castle Assaults (3 Consecutive Wins), Failed Assault Reset, Full El
     const def = att === p1 ? p2 : p1;
     const defCastleId = engine.players.find((p) => p.id === def)!.castleTerritoryId!;
 
-    // Assault #1: win 1, then lose round 2 -> assault ends immediately, NO partial progress carried
+    expect(engine.toPublicState().territories[defCastleId].castleTowers).toBe(3);
     expect(engine.selectAttackTarget(att, defCastleId, undefined, now).ok).toBe(true);
     expect(engine.state).toBe('CASTLE_ASSAULT');
 
-    // Win round 1/3
+    // Both answer correctly: the attack still destroys one tower, without a tiebreaker.
     let right = engine.activeQuestion!.shuffledCorrectIndex!;
     engine.submitAnswer(att, { optionIndex: right }, now + 500);
-    engine.submitAnswer(def, { optionIndex: (right + 1) % 4 }, now + 600);
+    engine.submitAnswer(def, { optionIndex: right }, now + 600);
     engine.resolveActiveQuestion(now + 700);
-    expect(engine.combat?.siegeWins).toBe(1);
+    expect(engine.toPublicState().territories[defCastleId]).toMatchObject({ castleTowers: 2, ownerId: def });
     engine.advanceAfterResolution();
     expect(engine.state).toBe('CASTLE_ASSAULT');
+    expect(engine.activeQuestion?.record.type).toBe('multiple_choice');
 
-    // Lose round 2/3 -> assault aborted immediately, turn passes to defender
+    // A wrong answer ends the assault without restoring the fallen tower.
     right = engine.activeQuestion!.shuffledCorrectIndex!;
     engine.submitAnswer(att, { optionIndex: (right + 1) % 4 }, now + 1500);
     engine.submitAnswer(def, { optionIndex: right }, now + 1600);
@@ -537,29 +538,35 @@ describe('4. Castle Assaults (3 Consecutive Wins), Failed Assault Reset, Full El
     engine.advanceAfterResolution();
     expect(engine.state).toBe('WAR');
     expect(engine.activePlayerId).toBe(def);
+    expect(engine.toPublicState().territories[defCastleId].castleTowers).toBe(2);
 
     // Even after 20+ minutes of game time, there is NO automatic match timeout!
     now += 25 * 60 * 1000;
     expect(engine.state).toBe('WAR');
 
-    // Defender now assaults att's castle and wins 3 consecutive rounds -> full elimination & MATCH_FINISHED
     const attCastleId = engine.players.find((p) => p.id === att)!.castleTerritoryId!;
     expect(engine.selectAttackTarget(def, attCastleId, undefined, now).ok).toBe(true);
-    for (let r = 1; r <= 3; r++) {
-      expect(engine.state).toBe('CASTLE_ASSAULT');
-      right = engine.activeQuestion!.shuffledCorrectIndex!;
-      engine.submitAnswer(def, { optionIndex: right }, now + 500);
-      engine.submitAnswer(att, { optionIndex: (right + 1) % 4 }, now + 600);
-      engine.resolveActiveQuestion(now + 700);
+    engine.resolveActiveQuestion(now + 10_000); // attacker times out
+    engine.advanceAfterResolution();
+    expect(engine.activePlayerId).toBe(att);
+    expect(engine.toPublicState().territories[attCastleId].castleTowers).toBe(3);
+    expect(engine.selectAttackTarget(att, defCastleId, undefined, now + 11_000).ok).toBe(true);
+    expect(engine.toPublicState().territories[defCastleId].castleTowers).toBe(2);
+
+    for (const remaining of [1, 0]) {
+      const question = engine.activeQuestion!;
+      expect(engine.submitAnswer(att, { optionIndex: question.shuffledCorrectIndex! }, question.startedAt + 500).accepted).toBe(true);
+      engine.resolveActiveQuestion(question.startedAt + question.timerMs);
+      expect(engine.toPublicState().territories[defCastleId].castleTowers).toBe(remaining);
+      expect(engine.players.find((p) => p.id === def)!.eliminated).toBe(remaining === 0);
       engine.advanceAfterResolution();
-      now += 1500;
     }
 
-    expect(engine.players.find((p) => p.id === att)!.eliminated).toBe(true);
-    expect(engine.countOwnedTerritories(att)).toBe(0);
-    expect(engine.countOwnedTerritories(def)).toBe(11);
+    expect(engine.toPublicState().territories[defCastleId]).toMatchObject({ isCastle: false, ownerId: att });
+    expect(engine.countOwnedTerritories(def)).toBe(0);
+    expect(engine.countOwnedTerritories(att)).toBe(11);
     expect(engine.state).toBe('MATCH_FINISHED');
-    expect(engine.winnerId).toBe(def);
+    expect(engine.winnerId).toBe(att);
   });
 
   it('simulates a full 3-player AI match from MATCH_INTRO through CASTLE_SELECTION, EXPANSION, WAR to MATCH_FINISHED', () => {

@@ -11,7 +11,7 @@ All numeric balance constants live in `packages/shared/src/config/gameRules.ts` 
 |-----------|----------------------|---------------------------|
 | Player Count | 2–4 | 2–4 |
 | Starting Territories | 1 Castle Territory | 1 Castle Territory |
-| Starting Castle Towers (HP) | 2 | 3 |
+| Starting Castle Towers (HP) | 3 | 3 |
 | Expansion Rounds | 3 (or until 0 neutral left) | 4 (or until 0 neutral left) |
 | Battle Rounds | 3 | 6 |
 | Multiple-Choice Timer | 12 seconds | 15 seconds |
@@ -91,10 +91,11 @@ Each battle round gives every active player one **Attack Turn** (ordered by lowe
 2. **Outcomes:**
    - **Attacker correct, Defender wrong:** Attacker wins immediately.
      - Regular territory: transfers ownership to Attacker (+200 capture bonus).
-     - Castle: destroys 1 tower (or 2 if Attacker has an active `attack_bonus` charge). If towers reach 0, Castle falls and all Defender territories transfer to Attacker (+500 conquest bonus).
    - **Attacker wrong, Defender correct:** Defender holds (+100 defense bonus, territory becomes Fortified `+1` shield if not already).
-   - **Both correct:** Triggers **Numerical Tiebreaker Duel** (custom keypad, shorter 12s timer). Closer answer wins; exact tie → faster time wins.
+   - **Both correct (regular territory):** Triggers a **Numerical Tiebreaker Duel**. Closer answer wins; exact tie → faster time wins.
    - **Both wrong:** Stalemate; Defender retains territory (no bonus).
+
+**Castle assaults:** Every correct answer by the attacker destroys exactly one tower, even if the defender also answers correctly. The same attacker continues with a new question while towers remain. An incorrect answer or timeout ends their turn without restoring towers. Damage belongs to the castle and carries over to later attacks, including attacks by a different ruler. The third destroyed tower eliminates the defender and transfers their lands to the attacker.
 
 ---
 
@@ -106,7 +107,7 @@ When a player answers **incorrectly** while one or more opponents answer **corre
 |------------|---------|--------|
 | `opponentBonusEnabled` | `true` | Master toggle |
 | `wrongAnswerOpponentPoints` | `+40` | Bonus points awarded to each correct opponent |
-| `wrongAnswerAttackCharge` | `+1` (max 2) | After 2 charges, next successful attack deals +1 extra castle damage or breaks fortification |
+| `wrongAnswerAttackCharge` | `+1` (max 2) | Does not change castle damage: each correct attack destroys exactly one tower. |
 | `wrongAnswerDefenseShield` | `true` | Defender answering correctly when attacker misses fortifies the territory (+100 bonus value, absorbs 1st tiebreaker loss) |
 | `maxComebackCap` | `2` | Caps stacked charges so one mistake never snowballs into an instant loss |
 

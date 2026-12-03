@@ -3,6 +3,7 @@ import {
   getTerritoriesForMode,
   getTerritoryMapForMode,
 } from '../map/bulgariaMap.js';
+import { CASTLE_TOWER_COUNT } from '../types/index.js';
 import type {
   CombatContext,
   GameMode,
@@ -51,7 +52,7 @@ export interface AbilityHook {
  *      ↓ (when 0 unclaimed territories remain)
  *  WAR               (consistent turn order, 1 attack per turn against adjacent enemy territory/castle)
  *      ├─ normal territory → TERRITORY_COMBAT (10s MC) ──(both right)──> NUMERICAL_TIEBREAKER (10s)
- *      └─ enemy castle     → CASTLE_ASSAULT   (up to 3 consecutive wins, each may enter NUMERICAL_TIEBREAKER)
+ *      └─ enemy castle     → CASTLE_ASSAULT (each correct attack destroys a tower for the rest of the match)
  *      ↓ (when only 1 player retains an active castle — NO match timer!)
  *  MATCH_FINISHED
  */
@@ -154,6 +155,7 @@ export class MatchEngine {
         id: def.id,
         ownerId: null,
         isCastle: false,
+        castleTowers: 0,
         baseValue: 200,
         value: 200,
         conquestBonusApplied: false,
@@ -234,6 +236,7 @@ export class MatchEngine {
     const player = this.players.find((p) => p.id === playerId)!;
     t.ownerId = playerId;
     t.isCastle = true;
+    t.castleTowers = CASTLE_TOWER_COUNT;
     t.value = this.rules.castleBaseValue;
     player.castleTerritoryId = territoryId;
     player.score += t.value;
@@ -346,8 +349,6 @@ export class MatchEngine {
       defenderId: null,
       fromTerritoryId: null,
       targetTerritoryId: unclaimed[0],
-      siegeWins: 0,
-      siegeRequiredWins: 1,
     };
 
     const q = this.drawQuestion('numerical');
@@ -465,8 +466,6 @@ export class MatchEngine {
       defenderId: null,
       fromTerritoryId: null,
       targetTerritoryId: firstTid,
-      siegeWins: 0,
-      siegeRequiredWins: 1,
     };
 
     const q = this.drawQuestion('multiple_choice');
@@ -599,7 +598,7 @@ export class MatchEngine {
   /**
    * Player initiates their ONE attack for this WAR turn.
    * Regular enemy territory → TERRITORY_COMBAT
-   * Enemy castle            → CASTLE_ASSAULT (3 consecutive victories required)
+   * Enemy castle            → CASTLE_ASSAULT (persistent tower damage)
    */
   selectAttackTarget(
     attackerId: string,
@@ -640,8 +639,6 @@ export class MatchEngine {
       defenderId: target.ownerId!,
       fromTerritoryId: match.fromTerritoryId,
       targetTerritoryId,
-      siegeWins: 0,
-      siegeRequiredWins: isCastle ? this.rules.castleAssaultRequiredWins : 1,
     };
 
     this.state = isCastle ? 'CASTLE_ASSAULT' : 'TERRITORY_COMBAT';
@@ -656,9 +653,7 @@ export class MatchEngine {
     this.stepEndsAt = now + this.rules.questionTimerSec * 1000;
   }
 
-  private startNumericalTiebreaker(returnContext: 'territory' | 'castle', now: number): void {
-    if (!this.combat) return;
-    this.combat.returnContext = returnContext;
+  private startNumericalTiebreaker(now: number): void {
     this.state = 'NUMERICAL_TIEBREAKER';
     const q = this.drawQuestion('numerical');
     this.activeQuestion = this.prepareActiveQuestion(q, this.rules.tiebreakerTimerSec, now);
@@ -912,9 +907,8 @@ export class MatchEngine {
         defender.score += defEval.pointsEarned;
       }
 
-      // Both Correct → Immediate Numerical Tie-Breaker!
-      if (attEval.isCorrect && defEval.isCorrect) {
-        const returnCtx: 'territory' | 'castle' = this.state === 'CASTLE_ASSAULT' ? 'castle' : 'territory';
+      // Only regular territories use a tiebreaker. A correct castle attack hits one tower.
+      if (combat.kind === 'territory' && attEval.isCorrect && defEval.isCorrect) {
         const banner: ResolutionBanner = {
           seq: ++this.resolutionSeq,
           questionType: 'multiple_choice',
@@ -930,7 +924,7 @@ export class MatchEngine {
           nextStepBg: 'По-точният числов отговор печели схватката.',
         };
         this.lastResolution = banner;
-        this.startNumericalTiebreaker(returnCtx, now);
+        this.startNumericalTiebreaker(now);
         return banner;
       }
 
@@ -941,13 +935,11 @@ export class MatchEngine {
         defender.score += this.rules.bothWrongDefenderBonus;
       }
 
-      const attackerWon = attEval.isCorrect && !defEval.isCorrect;
       return this.applyCombatDuelOutcome(
-        attackerWon,
+        attEval.isCorrect,
         bothWrong,
         [attEval, defEval],
         q,
-        this.state === 'CASTLE_ASSAULT' ? 'castle' : 'territory',
         now
       );
     }
@@ -973,14 +965,12 @@ export class MatchEngine {
       defender.score += defEval.pointsEarned;
 
       const winnerSide = resolveNumericalTiebreakerWinner(attEval, defEval);
-      const returnCtx = combat.returnContext ?? (combat.kind === 'castle' ? 'castle' : 'territory');
 
       return this.applyCombatDuelOutcome(
         winnerSide === 'attacker',
         false,
         [attEval, defEval],
         q,
-        returnCtx,
         now
       );
     }
@@ -993,7 +983,6 @@ export class MatchEngine {
     bothWrong: boolean,
     evaluations: ReturnType<typeof evaluateMultipleChoiceAnswer>[],
     q: ActiveServerQuestion,
-    contextKind: 'territory' | 'castle',
     now: number
   ): ResolutionBanner {
     const combat = this.combat!;
@@ -1006,7 +995,7 @@ export class MatchEngine {
     let nextStepBg = 'Ред на следващия владетел.';
     let eliminatedPlayerName: string | undefined;
 
-    if (contextKind === 'territory') {
+    if (combat.kind === 'territory') {
       if (attackerWon) {
         // First war capture raises territory value from 200 to 400 (once)
         const wasFirstCapture = !target.conquestBonusApplied;
@@ -1049,10 +1038,9 @@ export class MatchEngine {
       this.stepEndsAt = now + this.revealMsFor(q.record.type);
       this.pendingNextAction = () => this.advanceToNextWarAttacker(Date.now(), false);
     } else {
-      // CASTLE_ASSAULT: requires 3 consecutive victories in the SAME assault
       if (attackerWon) {
-        combat.siegeWins += 1;
-        if (combat.siegeWins >= combat.siegeRequiredWins) {
+        target.castleTowers -= 1;
+        if (target.castleTowers === 0) {
           // Castle captured → Defender eliminated, ALL defender territories transfer to attacker
           let transferredCount = 0;
           for (const t of Object.values(this.territories)) {
@@ -1093,7 +1081,7 @@ export class MatchEngine {
             }
           };
         } else {
-          // Siege continues immediately with next question (consecutive win 1 or 2)
+          // The same attacker gets another question while towers remain.
           this.emitEvent(
             'siege_victory',
             target.id,
@@ -1103,8 +1091,8 @@ export class MatchEngine {
             150
           );
           attacker.score += 150;
-          outcomeSummaryBg = `Обсадна победа ${combat.siegeWins}/${combat.siegeRequiredWins} за ${attacker.displayName} при ${targetDef.nameBg}!`;
-          nextStepBg = `Започва рунд ${combat.siegeWins + 1}/${combat.siegeRequiredWins} от щурма на замъка.`;
+          outcomeSummaryBg = `${attacker.displayName} събори кула в ${targetDef.nameBg}! Оставащи кули: ${target.castleTowers}/${CASTLE_TOWER_COUNT}.`;
+          nextStepBg = 'Щурмът продължава с нов въпрос.';
 
           this.activeQuestion = null;
           this.awaitingResolutionAck = true;
@@ -1115,8 +1103,7 @@ export class MatchEngine {
           };
         }
       } else {
-        // Attacker lost ANY battle in the castle assault → assault ends immediately, NO partial progress carried
-        combat.siegeWins = 0;
+        // End the turn without repairing any tower.
         this.emitEvent(
           'siege_failed',
           target.id,
@@ -1128,7 +1115,7 @@ export class MatchEngine {
         outcomeSummaryBg = bothWrong
           ? `И двамата сгрешиха — щурмът е отбит! ${defender.displayName} запазва замъка в ${targetDef.nameBg} (+${this.rules.bothWrongDefenderBonus} т.).`
           : `Щурмът е отбит! ${defender.displayName} защити замъка си в ${targetDef.nameBg}.`;
-        nextStepBg = 'Обсадният напредък се нулира. Ред на следващия владетел.';
+        nextStepBg = `Оставащи кули: ${target.castleTowers}/${CASTLE_TOWER_COUNT}. Ред на следващия владетел.`;
 
         this.activeQuestion = null;
         this.awaitingResolutionAck = true;
@@ -1188,6 +1175,7 @@ export class MatchEngine {
       territory.ownerId = recipient?.ownerId ?? null;
       if (territory.isCastle) territory.value = 200;
       territory.isCastle = false;
+      territory.castleTowers = 0;
     }
 
     if (this.checkVictory()) return true;

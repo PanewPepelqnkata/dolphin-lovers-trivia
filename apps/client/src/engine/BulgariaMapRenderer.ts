@@ -1,6 +1,7 @@
 import { Application, Assets, Container, Graphics, Polygon, Sprite, Text } from 'pixi.js';
 import {
   BULGARIA_GEO_FEATURES,
+  CASTLE_TOWER_COUNT,
   PLAYER_COLORS,
   getTerritoriesForMode,
   getTerritoryMapForMode,
@@ -41,6 +42,8 @@ interface CastleMarker {
   bannerId: string;
   root: Container;
   flag: Graphics;
+  towers: Graphics;
+  standingTowers: number;
   bounds: AtlasBounds;
   arrival: number | null;
 }
@@ -622,11 +625,30 @@ export class BulgariaMapRenderer {
     }
   }
 
+  private drawCastleTowers(gfx: Graphics, standing: number): void {
+    gfx.clear().roundRect(-23, 0, 46, 15, 4).fill(0x302016);
+    for (let i = 0; i < CASTLE_TOWER_COUNT; i++) {
+      const x = -17 + i * 12;
+      if (i < standing) {
+        gfx.poly([x, 3, x + 2, 3, x + 2, 5, x + 5, 5, x + 5, 3, x + 8, 3, x + 8, 12, x, 12]).fill(0xf5d38b);
+      } else {
+        gfx.poly([x, 12, x, 8, x + 3, 10, x + 6, 7, x + 8, 10, x + 8, 12]).fill(0xbb7965);
+      }
+    }
+  }
+
   private reconcileCastles(state: PublicMatchState): void {
     let changed = false;
     for (const [id, marker] of this.castleMarkers) {
       const owner = state.players.find((p) => p.id === marker.ownerId);
-      if (owner && owner.bannerId === marker.bannerId && playerCastleId(owner, state.territories) === id && this.territoryPaths.has(id)) continue;
+      if (owner && owner.bannerId === marker.bannerId && playerCastleId(owner, state.territories) === id && this.territoryPaths.has(id)) {
+        const standing = state.territories[id].castleTowers;
+        if (standing !== marker.standingTowers) {
+          marker.standingTowers = standing;
+          this.drawCastleTowers(marker.towers, standing);
+        }
+        continue;
+      }
       marker.root.destroy({ children: true });
       this.castleMarkers.delete(id);
       changed = true;
@@ -661,13 +683,19 @@ export class BulgariaMapRenderer {
       this.drawEmblem(flag, player.bannerId);
       root.addChild(flag);
 
+      const standingTowers = state.territories[id].castleTowers;
+      const towers = new Graphics();
+      towers.y = 8;
+      this.drawCastleTowers(towers, standingTowers);
+      root.addChild(towers);
+
       const arrival = !this.reduceMotion && state.lastEvent?.kind === 'castle_placed' &&
         state.lastEvent.targetTerritoryId === id && state.lastEvent.seq > this.lastAnimatedSeq ? this.animTime : null;
       if (arrival !== null) root.scale.set(.82);
       this.castleLayer.addChild(root);
       this.castleMarkers.set(id, {
-        ownerId: player.id, bannerId: player.bannerId, root, flag, arrival,
-        bounds: { left: x - 42, right: x + 46, top: y + roofY - 21, bottom: y + 8 },
+        ownerId: player.id, bannerId: player.bannerId, root, flag, arrival, towers, standingTowers,
+        bounds: { left: x - 42, right: x + 46, top: y + roofY - 21, bottom: y + 23 },
       });
       changed = true;
     }
