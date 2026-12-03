@@ -142,12 +142,14 @@ export const App: React.FC = () => {
   const [matchHistory, setMatchHistory] = useState<HistoryView[]>([]);
 
   // Audio, Graphics & Accessibility settings
-  const [audioCfg, setAudioCfg] = useState(audioEngine.getSettings());
+  const [audioCfg, setAudioCfg] = useState(() => audioEngine.getSettings());
   const [reduceMotion, setReduceMotion] = useState<boolean>(readStoredReduceMotion);
   const [graphicsQuality, setGraphicsQuality] = useState<GraphicsQuality>(readStoredGraphicsQuality);
   const previousScreenRef = useRef<ScreenId>('loading');
+  const isMatchWinner = Boolean(myPlayerId && matchState?.winnerId === myPlayerId);
 
   useEffect(() => {
+    audioEngine.setReduceMotion(reduceMotion);
     document.documentElement.dataset.reduceMotion = reduceMotion ? 'true' : 'false';
     try {
       localStorage.setItem(REDUCE_MOTION_KEY, String(reduceMotion));
@@ -165,12 +167,37 @@ export const App: React.FC = () => {
     }
   }, [graphicsQuality]);
 
+  useEffect(() => audioEngine.listenForActivation(), []);
+
   useEffect(() => {
-    if (previousScreenRef.current !== screen) {
-      if (user && screen !== 'game') audioEngine.playMenuTransition();
-      previousScreenRef.current = screen;
+    if (screen === 'game') {
+      switch (matchState?.state) {
+        case 'CASTLE_ASSAULT': audioEngine.setScene('siege'); break;
+        case 'NUMERICAL_TIEBREAKER':
+          audioEngine.setScene(matchState.combat?.returnContext === 'castle' ? 'siege' : 'warfare');
+          break;
+        case 'WAR':
+        case 'TERRITORY_COMBAT': audioEngine.setScene('warfare'); break;
+        case 'MATCH_FINISHED': break;
+        default: audioEngine.setScene('exploration');
+      }
+    } else if (screen === 'results') {
+      audioEngine.setScene(isMatchWinner ? 'victory' : 'defeat', matchState?.matchId);
+    } else if (screen === 'matchmaking' || screen === 'private-create') {
+      audioEngine.setScene('matchmaking');
+    } else {
+      audioEngine.setScene(screen === 'loading' ? null : 'menu');
     }
-  }, [screen, user]);
+    if (previousScreenRef.current !== screen && user && screen !== 'game' && screen !== 'results') {
+      audioEngine.playMenuTransition();
+    }
+    previousScreenRef.current = screen;
+  }, [screen, user, matchState?.state, matchState?.combat?.returnContext, matchState?.matchId, isMatchWinner]);
+
+  const changeMute = (muted: boolean) => {
+    audioEngine.setMuted(muted);
+    setAudioCfg(audioEngine.getSettings());
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -239,8 +266,6 @@ export const App: React.FC = () => {
         setMatchState(st);
         if (typeof msg.playerId === 'string') setMyPlayerId(msg.playerId);
         setMatchRewards((msg.rewards as typeof matchRewards) ?? null);
-        if (st.winnerId === msg.playerId) audioEngine.playVictory();
-        else audioEngine.playDefeat();
         setScreen('results');
         void refreshProfile();
       }
@@ -270,7 +295,6 @@ export const App: React.FC = () => {
       setStoredToken(res.token);
       setUser(res.user);
       gameSocket.connect(res.token);
-      audioEngine.startMedievalMusic();
       setScreen('menu');
     } catch (err) {
       setErrorMsg((err as Error).message);
@@ -291,7 +315,6 @@ export const App: React.FC = () => {
       setStoredToken(res.token);
       setUser(res.user);
       gameSocket.connect(res.token);
-      audioEngine.startMedievalMusic();
       setScreen('menu');
     } catch (err) {
       setErrorMsg((err as Error).message);
@@ -375,7 +398,6 @@ export const App: React.FC = () => {
       setUser(customized.user);
       const token = getStoredToken();
       if (token) gameSocket.connect(token);
-      audioEngine.startMedievalMusic();
       setScreen('menu');
     } catch (err) {
       setErrorMsg((err as Error).message);
@@ -387,7 +409,6 @@ export const App: React.FC = () => {
   const handleLogout = async (next: ScreenId = 'login') => {
     await apiRequest('/api/auth/logout', { method: 'POST' }).catch(() => {});
     gameSocket.disconnect();
-    audioEngine.stopMusic();
     setStoredToken(null);
     setUser(null);
     setScreen(next);
@@ -513,6 +534,8 @@ export const App: React.FC = () => {
             state={matchState}
             myPlayerId={myPlayerId}
             reduceMotion={reduceMotion}
+            muted={audioCfg.muted}
+            onMute={changeMute}
             graphicsQuality={graphicsQuality}
             onSkipIntro={() => gameSocket.send({ type: 'match:skip_intro' })}
             onSelectCastle={(tid) => gameSocket.send({ type: 'match:select_castle', territoryId: tid })}
@@ -1020,10 +1043,7 @@ export const App: React.FC = () => {
             else audioEngine.setSfx(v);
             setAudioCfg(audioEngine.getSettings());
           }}
-          onMute={(v) => {
-            audioEngine.setMuted(v);
-            setAudioCfg(audioEngine.getSettings());
-          }}
+          onMute={changeMute}
           onMotion={setReduceMotion}
           onQuality={setGraphicsQuality}
           onLogout={() => void handleLogout()}

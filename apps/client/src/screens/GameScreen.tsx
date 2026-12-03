@@ -19,6 +19,8 @@ interface Props {
   state: PublicMatchState;
   myPlayerId: string;
   reduceMotion: boolean;
+  muted: boolean;
+  onMute: (muted: boolean) => void;
   graphicsQuality?: GraphicsQuality;
   onSkipIntro: () => void;
   onSelectCastle: (territoryId: string) => void;
@@ -46,6 +48,8 @@ export const GameScreen: React.FC<Props> = ({
   state,
   myPlayerId,
   reduceMotion,
+  muted,
+  onMute,
   graphicsQuality = 'balanced',
   onSkipIntro,
   onSelectCastle,
@@ -61,7 +65,6 @@ export const GameScreen: React.FC<Props> = ({
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const [muted, setMuted] = useState(audioEngine.getSettings().muted);
   const [menuOpen, setMenuOpen] = useState(false);
   const resignDialog = useRef<HTMLDialogElement>(null);
   const [legendOpen, setLegendOpen] = useState(false);
@@ -180,7 +183,6 @@ export const GameScreen: React.FC<Props> = ({
     };
   }, [myPlayerId, graphicsQuality]);
 
-  useEffect(() => audioEngine.enterAtlas(), []);
 
   useEffect(() => {
     const syncFullscreen = () => {
@@ -250,6 +252,7 @@ export const GameScreen: React.FC<Props> = ({
     const key = `${combat.attackerId}->${combat.targetTerritoryId}:${state.currentQuestion?.id ?? ''}`;
     if (lastMarchKeyRef.current === key) return;
     lastMarchKeyRef.current = key;
+    audioEngine.playMarch();
 
     if (reduceMotion) return;
 
@@ -258,7 +261,6 @@ export const GameScreen: React.FC<Props> = ({
     const targetName = territoryMap.get(combat.targetTerritoryId)?.nameBg ?? 'област';
     if (!attacker || !defender) return;
 
-    audioEngine.playMarch();
     setMarchBanner({
       attackerName: attacker.displayName,
       defenderName: defender.displayName,
@@ -410,11 +412,8 @@ export const GameScreen: React.FC<Props> = ({
                 type="button"
                 className="btn btn-ghost"
                 style={{ justifyContent: 'flex-start', padding: '8px 12px', fontSize: 14, fontFamily: 'var(--font-ui)', fontWeight: 700 }}
-                onClick={() => {
-                  const next = !muted;
-                  setMuted(next);
-                  audioEngine.setMuted(next);
-                }}
+                aria-pressed={muted}
+                onClick={() => onMute(!muted)}
               >
                 <HeraldicIcon kind={muted ? 'mute' : 'sound'} size={17} /> {muted ? 'Звук: Изключен' : 'Звук: Включен'}
               </button>

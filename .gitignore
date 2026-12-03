@@ -11,3 +11,6 @@ artifacts/
 .node_modules-recovery-*/
 .vercel
 .env*
+
+# Owner-supplied licensed recordings and original license documents
+/apps/client/src/audio/licensed/

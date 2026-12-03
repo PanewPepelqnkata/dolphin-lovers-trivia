@@ -58,4 +58,4 @@ The portrait collection also ships 18 costume variants, one per supported ruler 
 
 Typography: [Cormorant Garamond](https://fontsource.org/fonts/cormorant-garamond) and [Inter](https://fontsource.org/fonts/inter), SIL OFL 1.1. Latin and Cyrillic WOFF2 subsets are bundled by Vite from Fontsource packages under `node_modules/@fontsource-variable/`. Both are used in the menu and match interface.
 
-Audio: original Web Audio compositions synthesized in `apps/client/src/audio/audioEngine.ts`; no external recording or sample dependency. Court and atlas loops, input cues, conquest, siege and victory use separate music/effects gain buses.
+Audio: see the [audio asset manifest](AUDIO_ASSET_MANIFEST.md) for original cues, playback states and the owner-supplied recording workflow.

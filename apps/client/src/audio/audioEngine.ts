@@ -1,234 +1,335 @@
-/**
- * Original Web Audio API Medieval Sound & Adaptive Music Engine.
- * Bus layout (per audio-design skill):
- *   MasterGain <- MusicGain (medieval modal drone + harp/lute arpeggio)
- *              <- SfxGain   (chimes, drums, swords, fanfare, keypad clicks)
- * Slider values 0..1 are squared for perceptual loudness.
- */
-const COURT_MELODY = [62, 69, 72, 71, 69, 64, 65, 64, 62, 65, 67, 69, 67, 64, 60, 62];
-const ATLAS_MELODY = [62, 0, 65, 64, 69, 0, 67, 65, 60, 0, 64, 65, 69, 0, 67, 64];
-const DRONE_ROOTS = [50, 48, 46, 48];
+import { renderOriginalCue } from './originalScore.js';
+
+type Cue = Parameters<typeof renderOriginalCue>[0];
+type Scene = Exclude<Cue, 'ambience'>;
+type Effect = 'click' | 'keypad' | 'transition' | 'select' | 'correct' | 'wrong' | 'conquest' | 'siege' | 'march' | 'intro' | 'castle';
+type Note = [frequency: number, duration: number, peak: number, delay?: number, type?: OscillatorType];
+type Deck = { source: AudioBufferSourceNode; gain: GainNode; started: number; fade: number };
+
+const STORAGE_KEY = 'bulgarium.audio.v1';
+const defaults = { master: .75, music: .4, sfx: .8, muted: false };
+type Settings = typeof defaults;
+type Volume = Exclude<keyof Settings, 'muted'>;
+
+const recordings = import.meta.glob<string>('./licensed/{music,sfx}/*.{m4a,mp3,ogg,wav}', {
+  eager: true, import: 'default', query: '?url&no-inline',
+});
+
+function recordingUrl(folder: 'music' | 'sfx', cue: string) {
+  for (const ext of ['m4a', 'ogg', 'mp3', 'wav']) {
+    const url = recordings[`./licensed/${folder}/${cue}.${ext}`];
+    if (url) return url;
+  }
+}
+
+function readSettings(): Settings {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Settings> | null;
+    if (!stored) return { ...defaults };
+    const volume = (key: Volume) => {
+      const v = stored[key];
+      return typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : defaults[key];
+    };
+    return { master: volume('master'), music: volume('music'), sfx: volume('sfx'), muted: stored.muted === true };
+  } catch {
+    return { ...defaults };
+  }
+}
+
+const effects: Record<Effect, { notes: Note[]; noise?: [number, number, number]; cinematic?: boolean }> = {
+  click: { notes: [[392, .055, .15]], noise: [1750, .045, .18] },
+  keypad: { notes: [[587, .047, .13, 0, 'sine']], noise: [2800, .025, .09] },
+  transition: { notes: [[294, .16, .15], [440, .22, .11, .065]], noise: [850, .14, .11] },
+  select: { notes: [[294, .13, .22], [440, .2, .15, .043]], noise: [1200, .075, .14] },
+  correct: { notes: [[294, .28, .26], [440, .31, .23, .075], [587, .42, .20, .15]] },
+  wrong: { notes: [[220, .24, .24], [147, .38, .20, .11, 'sine']] },
+  conquest: { notes: [[147, .28, .20], [220, .34, .27, .075], [440, .43, .23, .18]], noise: [850, .19, .23], cinematic: true },
+  siege: { notes: [[74, .44, .36, 0, 'sine'], [222, .23, .15, .03]], noise: [620, .38, .35], cinematic: true },
+  march: { notes: [[83, .20, .30, 0, 'sine'], [78, .23, .26, .19, 'sine'], [196, .36, .12, .25]], noise: [380, .19, .20], cinematic: true },
+  intro: { notes: [[147, .6, .20], [220, .62, .18, .16], [294, .76, .23, .31]], noise: [410, .28, .15], cinematic: true },
+  castle: { notes: [[98, .5, .28], [196, .52, .23, .09], [294, .48, .24, .22], [587, .65, .21, .34]], noise: [550, .38, .32], cinematic: true },
+};
 
 class BulgariumAudioEngine {
-  private ctx: AudioContext | null = null;
-  private masterGain: GainNode | null = null;
-  private musicGain: GainNode | null = null;
-  private sfxGain: GainNode | null = null;
+  private ctx?: AudioContext;
+  private master!: GainNode;
+  private music!: GainNode;
+  private sfx!: GainNode;
+  private settings = readSettings();
+  private reducedMotion = false;
+  private scene: Scene | null = null;
+  private resultId?: string;
+  private epoch = 0;
+  private playingKey?: string;
+  private score?: Deck;
+  private retiring?: Deck;
+  private ambience?: Deck;
+  private buffers = new Map<string, Promise<AudioBuffer>>();
+  private licensedScore = new Set<Cue>();
+  private samples = new Map<Effect, AudioBuffer | null>();
+  private noise?: AudioBuffer;
 
-  private masterVol = 0.75;
-  private musicVol = 0.4;
-  private sfxVol = 0.8;
-  private muted = false;
-
-  private musicTimer: ReturnType<typeof setInterval> | null = null;
-  private musicStep = 0;
-  private musicScene: 'court' | 'atlas' = 'court';
-
-  private ensureContext(): AudioContext | null {
-    if (typeof window === 'undefined') return null;
-    if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return null;
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.musicGain = this.ctx.createGain();
-      this.sfxGain = this.ctx.createGain();
-
-      this.musicGain.connect(this.masterGain);
-      this.sfxGain.connect(this.masterGain);
-      this.masterGain.connect(this.ctx.destination);
-      this.applyGains();
-    }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume();
-    }
-    return this.ctx;
-  }
-
-  private applyGains(): void {
-    if (!this.ctx || !this.masterGain || !this.musicGain || !this.sfxGain) return;
-    const now = this.ctx.currentTime;
-    const m = this.muted ? 0 : this.masterVol * this.masterVol;
-    this.masterGain.gain.setTargetAtTime(m, now, 0.03);
-    this.musicGain.gain.setTargetAtTime(this.musicVol * this.musicVol * 0.25, now, 0.05);
-    this.sfxGain.gain.setTargetAtTime(this.sfxVol * this.sfxVol * 0.45, now, 0.03);
-  }
-
-  getSettings() {
-    return {
-      master: this.masterVol,
-      music: this.musicVol,
-      sfx: this.sfxVol,
-      muted: this.muted,
+  listenForActivation(): () => void {
+    const activate = (event: Event) => {
+      if (!event.isTrusted) return;
+      if (!this.ctx) {
+        const Audio = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!Audio) return;
+        const ctx = this.ctx = new Audio();
+        this.master = ctx.createGain();
+        this.music = ctx.createGain();
+        this.sfx = ctx.createGain();
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -9;
+        limiter.ratio.value = 6;
+        this.music.connect(this.master);
+        this.sfx.connect(this.master);
+        this.master.connect(limiter).connect(ctx.destination);
+        this.updateMix();
+        this.loadEffect('click');
+        this.loadEffect('transition');
+        void this.syncScene();
+      }
+      if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
+    };
+    const visibility = () => this.updateMix();
+    window.addEventListener('pointerup', activate, true);
+    window.addEventListener('keydown', activate, true);
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      window.removeEventListener('pointerup', activate, true);
+      window.removeEventListener('keydown', activate, true);
+      document.removeEventListener('visibilitychange', visibility);
     };
   }
 
-  setMaster(v: number): void {
-    this.masterVol = Math.max(0, Math.min(1, v));
-    this.applyGains();
+  getSettings(): Settings { return { ...this.settings }; }
+  setMaster(v: number): void { this.setVolume('master', v); }
+  setMusic(v: number): void { this.setVolume('music', v); }
+  setSfx(v: number): void { this.setVolume('sfx', v); }
+  setMuted(muted: boolean): void { this.settings.muted = muted; this.persist(); }
+  setReduceMotion(reduced: boolean): void { this.reducedMotion = reduced; }
+
+  private setVolume(key: Volume, v: number): void {
+    this.settings[key] = Math.max(0, Math.min(1, v));
+    this.persist();
   }
 
-  setMusic(v: number): void {
-    this.musicVol = Math.max(0, Math.min(1, v));
-    this.applyGains();
+  private persist(): void {
+    this.updateMix();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.settings)); } catch { /* Storage is optional. */ }
   }
 
-  setSfx(v: number): void {
-    this.sfxVol = Math.max(0, Math.min(1, v));
-    this.applyGains();
+  private updateMix(): void {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const { master, music, sfx, muted } = this.settings;
+    this.master.gain.setTargetAtTime(muted || document.hidden ? 0 : master ** 2, now, .025);
+    this.music.gain.setTargetAtTime(music ** 2, now, .035);
+    this.sfx.gain.setTargetAtTime(sfx ** 2 * .7, now, .025);
   }
 
-  setMuted(m: boolean): void {
-    this.muted = m;
-    this.applyGains();
+  setScene(scene: Scene | null, resultId?: string): void {
+    if (scene === this.scene && resultId === this.resultId) return;
+    this.scene = scene;
+    this.resultId = resultId;
+    this.epoch++;
+    if (this.ctx) void this.syncScene();
   }
 
-  startMedievalMusic(): void {
-    if (this.musicTimer) return;
-    this.musicTimer = setInterval(() => {
-      const ctx = this.ctx;
-      const bus = this.musicGain;
-      if (!ctx || ctx.state !== 'running' || !bus || this.muted || this.musicVol <= 0 || document.hidden) return;
-      const melody = this.musicScene === 'court' ? COURT_MELODY : ATLAS_MELODY;
-      const beat = this.musicStep++ % melody.length;
-      const start = ctx.currentTime;
-      const note = melody[beat];
-      if (note) {
-        this.musicVoice(ctx, bus, note, start, .7, 'triangle', .24, .024);
-        this.musicVoice(ctx, bus, note + 12, start, .22, 'sine', .073, .011);
+  private getBuffer(key: string, load: () => Promise<AudioBuffer>): Promise<AudioBuffer> {
+    let pending = this.buffers.get(key);
+    if (!pending) {
+      pending = load().catch((error: unknown) => {
+        if (this.buffers.get(key) === pending) this.buffers.delete(key);
+        throw error;
+      });
+      this.buffers.set(key, pending);
+    }
+    return pending;
+  }
+
+  private async decode(url: string): Promise<AudioBuffer> {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Audio fetch failed (${response.status}): ${url}`);
+    return this.ctx!.decodeAudioData(await response.arrayBuffer());
+  }
+
+  private loadCue(cue: Cue): Promise<AudioBuffer> {
+    const url = recordingUrl(cue === 'ambience' ? 'sfx' : 'music', cue);
+    if (url && cue !== 'ambience') {
+      // Active nodes retain their own buffers after eviction.
+      this.licensedScore.delete(cue);
+      this.licensedScore.add(cue);
+      if (this.licensedScore.size > 3) {
+        const oldest = this.licensedScore.values().next().value!;
+        this.licensedScore.delete(oldest);
+        this.buffers.delete(oldest);
       }
-      if (beat % 4 === 0) {
-        const root = DRONE_ROOTS[beat / 4];
-        this.musicVoice(ctx, bus, root, start, 2.95, 'triangle', .15, .4);
-        this.musicVoice(ctx, bus, root + 7, start + .075, 2.75, 'sine', .12, .38);
+    }
+    return this.getBuffer(cue, async () => {
+      if (url) {
+        try { return await this.decode(url); }
+        catch (error) { console.warn(`Using original BULGARIUM cue: ${cue}`, error); }
       }
-      if (this.musicScene === 'atlas' && beat % 4 === 2) {
-        this.musicVoice(ctx, bus, 38, start, .28, 'sine', .23, .015);
+      return renderOriginalCue(cue);
+    });
+  }
+
+  private startDeck(buffer: AudioBuffer, bus: GainNode, loop: boolean, fade: number, level = 1): Deck {
+    const ctx = this.ctx!;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = loop;
+    const gain = ctx.createGain();
+    const started = ctx.currentTime;
+    gain.gain.setValueAtTime(0, started);
+    gain.gain.linearRampToValueAtTime(level, started + fade);
+    source.connect(gain).connect(bus);
+    const deck = { source, gain, started, fade };
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+      if (this.score === deck) this.score = undefined;
+      if (this.retiring === deck) this.retiring = undefined;
+    };
+    source.start(started);
+    return deck;
+  }
+
+  private fadeOut(deck: Deck, duration: number, level = 1): void {
+    const now = this.ctx!.currentTime;
+    const param = deck.gain.gain;
+    param.cancelScheduledValues(now);
+    param.setValueAtTime(level * Math.min(1, (now - deck.started) / deck.fade), now);
+    param.linearRampToValueAtTime(0, now + duration);
+    deck.source.stop(now + duration);
+  }
+
+  private replaceScore(next?: AudioBuffer, loop = true): void {
+    const ctx = this.ctx!;
+    this.retiring?.source.stop(ctx.currentTime);
+    this.retiring = this.score;
+    const duration = loop ? .8 : .3;
+    if (this.retiring) this.fadeOut(this.retiring, duration);
+    this.score = next ? this.startDeck(next, this.music, loop, loop ? duration : .045) : undefined;
+  }
+
+  private async syncScene(): Promise<void> {
+    const { scene, epoch } = this;
+    const ambience = scene === 'exploration' || scene === 'warfare' || scene === 'siege';
+    if (scene === 'exploration') {
+      this.loadEffect('select');
+      this.loadEffect('conquest');
+      this.loadEffect('intro');
+    } else if (scene === 'warfare' || scene === 'siege') {
+      this.loadEffect('march');
+      this.loadEffect('siege');
+      this.loadEffect('castle');
+    }
+    if (!ambience && this.ambience) {
+      this.fadeOut(this.ambience, .5, .30);
+      this.ambience = undefined;
+    } else if (ambience && !this.ambience) {
+      void this.loadCue('ambience').then((buffer) => {
+        if (epoch === this.epoch && !this.ambience) this.ambience = this.startDeck(buffer, this.sfx, true, .65, .30);
+      }).catch((error) => console.warn('BULGARIUM ambience unavailable', error));
+    }
+    if (!scene) {
+      this.playingKey = undefined;
+      this.replaceScore();
+      return;
+    }
+    const key = `${scene}:${this.resultId ?? ''}`;
+    if (this.playingKey === key) return;
+    try {
+      const buffer = await this.loadCue(scene);
+      if (epoch === this.epoch) {
+        this.playingKey = key;
+        this.replaceScore(buffer, scene !== 'victory' && scene !== 'defeat');
       }
-    }, 820);
-  }
-
-  private musicVoice(ctx: AudioContext, bus: GainNode, note: number, start: number, release: number, waveform: OscillatorType, volume: number, attack: number): void {
-    const osc = ctx.createOscillator();
-    const envelope = ctx.createGain();
-    osc.frequency.value = 440 * 2 ** ((note - 69) / 12);
-    osc.type = waveform;
-    envelope.gain.setValueAtTime(.001, start);
-    envelope.gain.linearRampToValueAtTime(volume, start + attack);
-    envelope.gain.exponentialRampToValueAtTime(.001, start + release);
-    osc.connect(envelope).connect(bus);
-    osc.start(start);
-    osc.stop(start + release);
-  }
-
-  enterAtlas(): void {
-    this.musicScene = 'atlas';
-    this.startMedievalMusic();
-  }
-
-  stopMusic(): void {
-    if (this.musicTimer) {
-      clearInterval(this.musicTimer);
-      this.musicTimer = null;
+    } catch (error) {
+      if (epoch === this.epoch) {
+        this.playingKey = undefined;
+        this.replaceScore();
+      }
+      console.warn(`BULGARIUM audio cue unavailable: ${scene}`, error);
     }
   }
 
-  private playTone(
-    freq: number,
-    duration: number,
-    type: OscillatorType = 'triangle',
-    delay = 0,
-    gainPeak = 0.5
-  ): void {
-    if (this.muted || this.sfxVol <= 0) return;
-    const ctx = this.ensureContext();
-    if (!ctx || !this.sfxGain) return;
-    const start = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const env = ctx.createGain();
-    osc.type = type;
-    // Slight pitch jitter (+/- 1.5%) to avoid robotic repetition
-    const jitter = 1 + (Math.random() - 0.5) * 0.03;
-    osc.frequency.setValueAtTime(freq * jitter, start);
-    env.gain.setValueAtTime(0.001, start);
-    env.gain.linearRampToValueAtTime(gainPeak, start + 0.015);
-    env.gain.exponentialRampToValueAtTime(0.001, start + duration);
-    osc.connect(env);
-    env.connect(this.sfxGain);
-    osc.start(start);
-    osc.stop(start + duration + 0.02);
+  private play(effect: Effect): void {
+    const ctx = this.ctx;
+    if (!ctx || this.settings.muted || !this.settings.master || !this.settings.sfx || document.hidden) return;
+    const cue = effects[effect];
+    const intensity = cue.cinematic && this.reducedMotion ? .48 : 1;
+    const buffer = this.samples.get(effect);
+    if (buffer) {
+      const deck = this.startDeck(buffer, this.sfx, false, .007, intensity * .75);
+      deck.source.playbackRate.value = .98 + Math.random() * .04;
+      return;
+    }
+    this.synthesizeEffect(cue, intensity);
+    this.loadEffect(effect);
   }
 
-  playClick(): void {
-    this.playTone(520, 0.07, 'triangle', 0, 0.3);
+  private loadEffect(effect: Effect): void {
+    if (this.samples.has(effect)) return;
+    const url = recordingUrl('sfx', effect);
+    if (url) {
+      this.samples.set(effect, null);
+      void this.decode(url).then((sample) => {
+        this.samples.set(effect, sample);
+      }).catch((error) => console.warn(`Using original BULGARIUM effect: ${effect}`, error));
+    }
   }
 
-  playKeypad(): void {
-    this.playTone(660, 0.055, 'sine', 0, 0.28);
+  private synthesizeEffect(cue: typeof effects[Effect], intensity: number): void {
+    const ctx = this.ctx!;
+    for (const [frequency, duration, peak, delay = 0, type = 'triangle'] of cue.notes) {
+      const osc = ctx.createOscillator();
+      const at = ctx.currentTime + delay;
+      osc.type = type;
+      osc.frequency.value = frequency * (.993 + Math.random() * .014);
+      this.playVoice(osc, osc, at, duration, peak * intensity);
+    }
+    if (!cue.noise) return;
+    const [frequency, duration, peak] = cue.noise;
+    if (!this.noise) {
+      this.noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .5), ctx.sampleRate);
+      const samples = this.noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = this.noise;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = frequency;
+    source.connect(filter);
+    this.playVoice(source, filter, ctx.currentTime, duration, peak * intensity);
   }
 
-  playMenuTransition(): void {
-    this.musicScene = 'court';
-    this.startMedievalMusic();
-    this.playTone(392, 0.14, 'triangle', 0, 0.22);
-    this.playTone(523.25, 0.2, 'triangle', 0.06, 0.18);
+  private playVoice(source: AudioScheduledSourceNode, output: AudioNode, at: number, duration: number, peak: number): void {
+    const envelope = this.ctx!.createGain();
+    envelope.gain.setValueAtTime(.0001, at);
+    envelope.gain.linearRampToValueAtTime(peak, at + .009);
+    envelope.gain.exponentialRampToValueAtTime(.0001, at + duration);
+    output.connect(envelope).connect(this.sfx);
+    source.onended = () => { source.disconnect(); if (source !== output) output.disconnect(); envelope.disconnect(); };
+    source.start(at);
+    source.stop(at + duration);
   }
 
-  playTerritorySelect(): void {
-    this.playTone(330, 0.08, 'triangle', 0, 0.25);
-    this.playTone(440, 0.12, 'sine', 0.03, 0.2);
-  }
-
-  playCorrect(): void {
-    this.playTone(523.25, 0.18, 'triangle', 0, 0.5);
-    this.playTone(659.25, 0.22, 'triangle', 0.09, 0.55);
-    this.playTone(783.99, 0.35, 'triangle', 0.18, 0.6);
-  }
-
-  playWrong(): void {
-    this.playTone(233.08, 0.22, 'sawtooth', 0, 0.32);
-    this.playTone(196.0, 0.32, 'sawtooth', 0.12, 0.35);
-  }
-
-  playConquest(): void {
-    this.playTone(293.66, 0.15, 'sawtooth', 0, 0.35);
-    this.playTone(440.0, 0.2, 'triangle', 0.1, 0.5);
-    this.playTone(587.33, 0.42, 'triangle', 0.2, 0.6);
-  }
-
-  playSiege(): void {
-    this.playTone(110, 0.28, 'sawtooth', 0, 0.65);
-    this.playTone(82.41, 0.35, 'square', 0.08, 0.45);
-  }
-  playMarch(): void {
-    this.playTone(98, 0.14, 'triangle', 0, 0.45);
-    this.playTone(98, 0.14, 'triangle', 0.18, 0.42);
-    this.playTone(196, 0.28, 'sawtooth', 0.12, 0.28);
-    this.playTone(293.66, 0.36, 'sawtooth', 0.24, 0.34);
-  }
-
-
-  playMatchIntro(): void {
-    this.playTone(146.83, 0.7, 'triangle', 0, 0.45);
-    this.playTone(220.0, 0.6, 'triangle', 0.25, 0.48);
-    this.playTone(293.66, 0.85, 'triangle', 0.5, 0.55);
-  }
-
-  playCastleConquered(): void {
-    this.playTone(196.0, 0.25, 'sawtooth', 0, 0.5);
-    this.playTone(293.66, 0.28, 'triangle', 0.14, 0.55);
-    this.playTone(392.0, 0.32, 'triangle', 0.28, 0.6);
-    this.playTone(587.33, 0.6, 'triangle', 0.44, 0.65);
-  }
-  playVictory(): void {
-    const fanfare = [392.0, 493.88, 587.33, 783.99];
-    fanfare.forEach((f, i) => this.playTone(f, 0.4, 'triangle', i * 0.14, 0.55));
-  }
-
-  playDefeat(): void {
-    const notes = [329.63, 293.66, 261.63, 220.0];
-    notes.forEach((f, i) => this.playTone(f, 0.42, 'sine', i * 0.18, 0.45));
-  }
+  playClick(): void { this.play('click'); }
+  playKeypad(): void { this.play('keypad'); }
+  playMenuTransition(): void { this.play('transition'); }
+  playTerritorySelect(): void { this.play('select'); }
+  playCorrect(): void { this.play('correct'); }
+  playWrong(): void { this.play('wrong'); }
+  playConquest(): void { this.play('conquest'); }
+  playSiege(): void { this.play('siege'); }
+  playMarch(): void { this.play('march'); }
+  playMatchIntro(): void { this.play('intro'); }
+  playCastleConquered(): void { this.play('castle'); }
 }
 
 export const audioEngine = new BulgariumAudioEngine();
