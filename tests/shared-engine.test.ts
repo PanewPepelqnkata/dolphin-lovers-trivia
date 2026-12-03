@@ -15,6 +15,7 @@ import {
   decideBotExpansionTerritory,
   evaluateNumericalAnswer,
   getTerritoryMapForMode,
+  roomCodeCandidates,
   resolveNumericalTiebreakerWinner,
   type QuestionRecord,
 } from '../packages/shared/src/index.js';
@@ -555,5 +556,22 @@ describe('4. Castle Assaults (3 Consecutive Wins), Failed Assault Reset, Full El
     expect(next.a).toBeGreaterThan(1200);
     expect(next.b).toBe(1200);
     expect(next.c).toBeLessThan(1200);
+  });
+});
+
+describe('Room codes', () => {
+  it('resolves Latin codes, phonetic and visual Cyrillic layouts', () => {
+    expect(roomCodeCandidates('HEDK85')).toContain('HEDK85');
+    expect(roomCodeCandidates('hedk85')).toContain('HEDK85');
+    expect(roomCodeCandidates(' HED-K85 ')).toContain('HEDK85');
+    // Phonetic layout: Р is the R key, В is the W key.
+    expect(roomCodeCandidates('РL54G2')).toContain('RL54G2');
+    expect(roomCodeCandidates('RL54G2')).toContain('RL54G2');
+    // Visual layout: В looks like B.
+    expect(roomCodeCandidates('8ТF4РВ')).toContain('8TF4PB');
+    // Ambiguous letters keep both readings so the server can match an existing room.
+    const ambiguous = roomCodeCandidates('ВЕ');
+    expect(ambiguous).toContain('WE');
+    expect(ambiguous).toContain('BE');
   });
 });

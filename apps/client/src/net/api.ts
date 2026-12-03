@@ -44,6 +44,12 @@ export class GameSocketClient {
   private closedManually = false;
   /** Messages issued while the socket is still connecting (e.g. right after login). */
   private outbox: Record<string, unknown>[] = [];
+  /** Room we are sitting in, so a reconnect can silently rejoin it. */
+  private activeRoomCode: string | null = null;
+  private heartbeat: ReturnType<typeof setInterval> | null = null;
+  private lastPongAt = 0;
+  /** True while a reconnect is silently re-joining the previous room. */
+  private autoRejoinPending = false;
 
   connect(token: string): void {
     this.token = token;
@@ -64,6 +70,13 @@ export class GameSocketClient {
     this.ws = ws;
 
     ws.onopen = () => {
+      this.lastPongAt = Date.now();
+      this.startHeartbeat();
+      // A dropped lobby socket used to look like "room not found" for everyone.
+      if (this.activeRoomCode) {
+        this.autoRejoinPending = true;
+        ws.send(JSON.stringify({ type: 'room:join', roomCode: this.activeRoomCode }));
+      }
       const queued = this.outbox;
       this.outbox = [];
       for (const message of queued) {
@@ -74,6 +87,19 @@ export class GameSocketClient {
     ws.onmessage = (ev) => {
       try {
         const msg = JSON.parse(String(ev.data)) as Record<string, unknown>;
+        if (msg.type === 'match:pong') this.lastPongAt = Date.now();
+        // A failed silent rejoin means the room expired; drop it without a toast.
+        if (this.autoRejoinPending && msg.type === 'error') {
+          this.autoRejoinPending = false;
+          this.activeRoomCode = null;
+          return;
+        }
+        if (this.autoRejoinPending && msg.type === 'room:state') this.autoRejoinPending = false;
+        if (msg.type === 'room:state' && msg.room) {
+          this.activeRoomCode = String((msg.room as { roomCode?: string }).roomCode ?? '') || null;
+        } else if (msg.type === 'match:state' || msg.type === 'match:ended') {
+          this.activeRoomCode = null;
+        }
         for (const fn of this.listeners) fn(msg);
       } catch {
         // ignore malformed frame
@@ -82,14 +108,37 @@ export class GameSocketClient {
 
     ws.onclose = () => {
       this.ws = null;
+      this.stopHeartbeat();
       if (!this.closedManually && this.token) {
         this.reconnectTimer = setTimeout(() => this.openSocket(), 1500);
       }
     };
   }
 
+  private startHeartbeat(): void {
+    this.stopHeartbeat();
+    this.heartbeat = setInterval(() => {
+      if (this.ws?.readyState !== WebSocket.OPEN) return;
+      // No pong for 25s means a dead proxy path: force a reconnect.
+      if (Date.now() - this.lastPongAt > 25_000) {
+        this.ws.close();
+        return;
+      }
+      this.ws.send(JSON.stringify({ type: 'match:ping', ts: Date.now() }));
+    }, 10_000);
+  }
+
+  private stopHeartbeat(): void {
+    if (this.heartbeat) {
+      clearInterval(this.heartbeat);
+      this.heartbeat = null;
+    }
+  }
+
   disconnect(): void {
     this.closedManually = true;
+    this.activeRoomCode = null;
+    this.stopHeartbeat();
     if (this.reconnectTimer) {
       clearTimeout(this.reconnectTimer);
       this.reconnectTimer = null;
@@ -97,6 +146,16 @@ export class GameSocketClient {
     this.ws?.close();
     this.ws = null;
     this.outbox = [];
+  }
+
+  /** Leaves the private room on purpose, so a reconnect will not rejoin it. */
+  leaveRoom(): void {
+    this.activeRoomCode = null;
+    this.send({ type: 'room:leave' });
+  }
+
+  getRoomCode(): string | null {
+    return this.activeRoomCode;
   }
 
   send(payload: Record<string, unknown>): void {

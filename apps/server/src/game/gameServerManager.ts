@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { WebSocket } from 'ws';
+import { roomCodeCandidates } from '@bulgarium/shared';
 import {
   MatchEngine,
   computeLevelFromXp,
@@ -48,6 +49,8 @@ export interface PrivateRoom {
   botDifficulty: BotDifficulty;
   slots: RoomSlot[];
   createdAt: number;
+  /** Set when the last human socket leaves; the room is pruned after a grace period. */
+  emptySince: number | null;
 }
 
 interface ActiveMatch {
@@ -64,8 +67,22 @@ export class GameServerManager {
   private rooms = new Map<string, PrivateRoom>();
   private matches = new Map<string, ActiveMatch>();
   private matchmakingQueues = new Map<string, ConnectedClient[]>();
+  /** Rooms whose last human disconnected survive this long so a reconnect can rejoin. */
+  private static readonly ROOM_EMPTY_GRACE_MS = 120_000;
+  private roomSweeper: ReturnType<typeof setInterval> | null = null;
 
-  constructor(private db: IDatabaseAdapter) {}
+  constructor(private db: IDatabaseAdapter) {
+    this.roomSweeper = setInterval(() => this.sweepRooms(), 30_000);
+    this.roomSweeper.unref?.();
+  }
+
+  private sweepRooms(now = Date.now()): void {
+    for (const [code, room] of this.rooms) {
+      if (room.emptySince !== null && now - room.emptySince > GameServerManager.ROOM_EMPTY_GRACE_MS) {
+        this.rooms.delete(code);
+      }
+    }
+  }
 
   registerClient(socket: WebSocket, user: StoredUser): ConnectedClient {
     const client: ConnectedClient = {
@@ -103,8 +120,11 @@ export class GameServerManager {
       if (room) {
         room.slots = room.slots.filter((s) => s.userId !== client.user.id);
         if (room.slots.filter((s) => !s.isBot).length === 0) {
-          this.rooms.delete(room.roomCode);
+          // Grace period instead of instant deletion: the host may be reconnecting
+          // after a proxy/NAT drop and still holds the invite code.
+          room.emptySince = Date.now();
         } else {
+          room.emptySince = null;
           if (room.hostUserId === client.user.id) {
             const nextHuman = room.slots.find((s) => !s.isBot);
             if (nextHuman?.userId) room.hostUserId = nextHuman.userId;
@@ -145,7 +165,7 @@ export class GameServerManager {
         return;
 
       case 'room:join':
-        this.handleRoomJoin(client, msg.roomCode.toUpperCase());
+        this.handleRoomJoin(client, msg.roomCode);
         return;
 
       case 'room:add_bot':
@@ -268,6 +288,7 @@ export class GameServerManager {
     client: ConnectedClient,
     msg: Extract<WsClientMessage, { type: 'room:create' }>
   ): void {
+    this.sweepRooms();
     this.handleRoomLeave(client);
     const code = this.generateRoomCode();
     const room: PrivateRoom = {
@@ -290,18 +311,40 @@ export class GameServerManager {
         },
       ],
       createdAt: Date.now(),
+      emptySince: null,
     };
     this.rooms.set(code, room);
     client.roomCode = code;
     this.broadcastRoom(room);
   }
 
-  private handleRoomJoin(client: ConnectedClient, roomCode: string): void {
-    const room = this.rooms.get(roomCode);
+  private handleRoomJoin(client: ConnectedClient, roomCodeInput: string): void {
+    this.sweepRooms();
+    // The code may have been typed on a Cyrillic layout; try every plausible reading.
+    const candidates = roomCodeCandidates(roomCodeInput);
+    let roomCode = candidates[0] ?? '';
+    let room = this.rooms.get(roomCode);
+    for (const candidate of candidates.slice(1)) {
+      const match = this.rooms.get(candidate);
+      if (match) {
+        room = match;
+        roomCode = candidate;
+        break;
+      }
+    }
     if (!room) {
+      console.warn(
+        '[BULGARIUM] room:join miss',
+        JSON.stringify(roomCodeInput),
+        'tried',
+        candidates.join('|'),
+        'active rooms:',
+        [...this.rooms.keys()].join(',')
+      );
       this.send(client, { type: 'error', message: 'Стая с този код не е намерена.' });
       return;
     }
+    room.emptySince = null;
     if (room.slots.some((s) => s.userId === client.user.id)) {
       client.roomCode = roomCode;
       this.broadcastRoom(room);

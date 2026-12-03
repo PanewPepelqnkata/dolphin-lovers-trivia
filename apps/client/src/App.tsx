@@ -208,6 +208,12 @@ export const App: React.FC = () => {
   useEffect(() => {
     return gameSocket.subscribe((msg) => {
       if (msg.type === 'error' && typeof msg.message === 'string') {
+        // A room that vanished (host left, server restarted) must not leave the
+        // player stuck on a stale lobby screen.
+        if (/стая с този код не е намерена/i.test(msg.message)) {
+          setRoomState(null);
+          setScreen('menu');
+        }
         showToast(msg.message);
       } else if (msg.type === 'room:state' && msg.room) {
         setRoomState(msg.room as PrivateRoomView);
@@ -913,7 +919,7 @@ export const App: React.FC = () => {
           onRemoveBot={(id) => gameSocket.send({ type: 'room:remove_bot', slotPlayerId: id })}
           onStart={() => gameSocket.send({ type: 'room:start' })}
           onLeave={() => {
-            gameSocket.send({ type: 'room:leave' });
+            gameSocket.leaveRoom();
             setRoomState(null);
             setScreen('menu');
           }}

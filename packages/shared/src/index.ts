@@ -6,3 +6,4 @@ export * from './rules/matchEngine.js';
 export * from './ai/botEngine.js';
 export * from './rules/hudHelpers.js';
 export * from './validation/schemas.js';
+export * from './rules/roomCode.js';
