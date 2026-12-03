@@ -7,7 +7,19 @@
   background: var(--surface-walnut);
   border-bottom: 1px solid var(--line-walnut);
   box-shadow: none;
+  z-index: 32;
 }
+.resign-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(16px, 4vw, 28px);
+  color: #f6eed9;
+}
+.resign-dialog::backdrop { background: #100a07b8; }
+.resign-dialog h2 { margin: 0; font: 700 28px var(--font-display); }
+.resign-dialog p { margin-block: 10px 20px; line-height: 1.5; }
+.resign-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.resign-dialog-actions .btn { min-height: 44px; }
 .phase-step {
   font-size: 15px;
   min-height: 28px;

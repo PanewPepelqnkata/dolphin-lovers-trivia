@@ -139,9 +139,9 @@ const RomanIcon = ({
 
 export const MainMenuScreen: React.FC<{
   user: UserProfile;
-  onQuick: () => void;
-  onClassic: () => void;
-  onRanked: () => void;
+  mode: GameMode | 'ranked';
+  onSelectMode: (mode: GameMode | 'ranked') => void;
+  onStart: () => void;
   onModes: () => void;
   onCreateRoom: () => void;
   onJoinRoom: () => void;
@@ -159,9 +159,9 @@ export const MainMenuScreen: React.FC<{
   onReturnToRoom?: () => void;
 }> = ({
   user,
-  onQuick,
-  onClassic,
-  onRanked,
+  mode,
+  onSelectMode,
+  onStart,
   onModes,
   onCreateRoom,
   onJoinRoom,
@@ -183,7 +183,6 @@ export const MainMenuScreen: React.FC<{
   const progress = Math.max(0, Math.min(100, ((user.xp - prevXp) / Math.max(1, nextXp - prevXp)) * 100));
   const character = CHARACTERS.find((c) => c.id === user.characterId) ?? CHARACTERS[0];
 
-  const [mode, setMode] = React.useState<'quick' | 'classic' | 'ranked'>('classic');
   const outfit = COSMETICS.find((item) => item.kind === 'outfit' && item.id === user.outfitId);
   const rulerArt = `/assets/art/court-rulers/${character.id}${outfit ? `-${outfit.id}` : ''}.webp`;
   const guest = user.isGuest;
@@ -192,7 +191,6 @@ export const MainMenuScreen: React.FC<{
     { id: 'classic', label: 'Класически', detail: '18 области', Icon: Crown },
     { id: 'ranked', label: 'Рангов', detail: `${user.eloRating} Elo`, Icon: Trophy },
   ] as const;
-  const start = { quick: onQuick, classic: onClassic, ranked: onRanked }[mode];
   const navigation = [
     { label: 'Профил', Icon: UserRound, open: onProfile },
     { label: 'Герои', Icon: Crown, open: onHeroes },
@@ -240,11 +238,11 @@ export const MainMenuScreen: React.FC<{
               <RoyalButton dominant className="kingdom-start" onClick={onCreateRoom} data-testid="guest-create-room"><Users aria-hidden="true" /> СЪЗДАЙ СТАЯ</RoyalButton>
             ) : (
               <>
-                <RoyalButton dominant className="kingdom-start" onClick={start} data-testid="play-main-btn"><Swords aria-hidden="true" /> ЗАПОЧНИ ИГРА</RoyalButton>
+                <RoyalButton dominant className="kingdom-start" onClick={onStart} data-testid="play-main-btn"><Swords aria-hidden="true" /> ЗАПОЧНИ ИГРА</RoyalButton>
                 <fieldset className="kingdom-modes" aria-label="Режим на игра">
                   {modes.map(({ id, label, detail, Icon }) => (
                     <label key={id} className="kingdom-mode">
-                      <input type="radio" name="kingdom-mode" value={id} checked={mode === id} onChange={() => setMode(id)} data-testid={`${id}-match-btn`} />
+                      <input type="radio" name="kingdom-mode" value={id} checked={mode === id} onChange={() => onSelectMode(id)} data-testid={`${id}-match-btn`} />
                       <Icon aria-hidden="true" />
                       <span><strong>{label}</strong><small>{detail}</small></span>
                     </label>
@@ -268,7 +266,7 @@ export const MainMenuScreen: React.FC<{
               <h2 title={character.loreBg}>{character.nameBg}</h2>
               {!guest && (
                 <>
-                  <div className="kingdom-progress-label"><span>Ниво {user.level}</span><span>{user.xp} / {nextXp} XP</span></div>
+                  <div className="kingdom-progress-label"><span>{user.rankTitle} · Ниво {user.level}</span><span>{user.xp} / {nextXp} XP</span></div>
                   <progress max={100} value={progress} aria-label="Прогрес към следващото ниво" aria-valuetext={`${user.xp} от ${nextXp} XP`} />
                 </>
               )}

@@ -226,6 +226,12 @@ export const App: React.FC = () => {
         setMatchState(msg.state as PublicMatchState);
         if (typeof msg.playerId === 'string') setMyPlayerId(msg.playerId);
         setScreen('game');
+      } else if (msg.type === 'match:resigned') {
+        setMatchState(null);
+        setMatchRewards(null);
+        setRoomState(null);
+        setScreen('menu');
+        showToast('Отказа се от мача.');
       } else if (msg.type === 'match:ended' && msg.state) {
         const st = msg.state as PublicMatchState;
         setMatchState(st);
@@ -525,10 +531,7 @@ export const App: React.FC = () => {
                 showToast('Докладът не беше изпратен. Опитай отново.');
               }
             }}
-            onLeave={() => {
-              setMatchState(null);
-              setScreen('menu');
-            }}
+            onResign={() => gameSocket.send({ type: 'match:resign', matchId: matchState.matchId })}
           />
         </Suspense>
         {toast && (
@@ -853,9 +856,12 @@ export const App: React.FC = () => {
       {screen === 'menu' && user && (
         <MainMenuScreen
           user={user}
-          onQuick={() => startQueue('quick', 'casual', true)}
-          onClassic={() => startQueue('classic', 'casual', true)}
-          onRanked={() => startQueue('quick', 'ranked', true)}
+          mode={selectedQueue === 'ranked' ? 'ranked' : selectedMode}
+          onSelectMode={(mode) => {
+            setSelectedMode(mode === 'ranked' ? 'quick' : mode);
+            setSelectedQueue(mode === 'ranked' ? 'ranked' : 'casual');
+          }}
+          onStart={() => startQueue(selectedMode, selectedQueue, true)}
           onModes={() => setScreen('modes')}
           onCreateRoom={() =>
             gameSocket.send({

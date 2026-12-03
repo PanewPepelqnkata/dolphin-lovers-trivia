@@ -168,6 +168,45 @@ describe('1. Authentic Bulgaria GeoJSON Map Integrity (Quick 11 & Classic 18)', 
 });
 
 describe('2. State Machine: Intro, Castle Selection & Expansion Rules', () => {
+  it('skips a resigned ruler before castle placement and ends when one ruler remains', () => {
+    const engine = makeEngine('quick', 3);
+    engine.startMatch(1000);
+    const [first, second, third] = engine.turnOrder;
+    expect(engine.resign(first, 1100)).toBe(true);
+    engine.beginCastleSelection(2000);
+    expect(engine.activePlayerId).toBe(second);
+    expect(engine.selectStartingCastle(second, 'severozapad', 2100).ok).toBe(true);
+    expect(engine.activePlayerId).toBe(third);
+    expect(engine.resign(second, 2200)).toBe(true);
+    expect(engine.toPublicState()).toMatchObject({ state: 'MATCH_FINISHED', winnerId: third, stepEndsAt: null });
+    expect(engine.territories.severozapad).toMatchObject({ ownerId: null, isCastle: false });
+  });
+
+  it('removes a resigned ruler from a shared question without cancelling the others’ picks', () => {
+    const engine = makeEngine('quick', 3);
+    engine.startMatch(1000);
+    engine.beginCastleSelection(2000);
+    const [first, second, third] = engine.turnOrder;
+    engine.selectStartingCastle(first, 'severozapad', 2100);
+    engine.selectStartingCastle(second, 'dobrudzha_varna', 2200);
+    engine.selectStartingCastle(third, 'strandzha_burgas', 2300);
+    const picks = new Map<string, string>();
+    for (const id of engine.turnOrder) {
+      const pick = engine.getLegalExpansionTargets(id)[0];
+      picks.set(id, pick);
+      expect(engine.selectExpansionTerritory(id, pick, 2400).ok).toBe(true);
+    }
+    const optionIndex = engine.activeQuestion!.shuffledCorrectIndex!;
+    engine.submitAnswer(first, { optionIndex }, 2500);
+    expect(engine.resign(first, 2600)).toBe(true);
+    expect(engine.getRequiredAnswerPlayerIds()).toEqual([second, third]);
+    engine.submitAnswer(second, { optionIndex }, 2700);
+    expect(engine.submitAnswer(third, { optionIndex }, 2800).allSubmitted).toBe(true);
+    engine.resolveActiveQuestion(2900);
+    expect(engine.territories[picks.get(first)!].ownerId).toBeNull();
+    expect(engine.territories[picks.get(third)!].ownerId).toBe(third);
+  });
+
   it('starts in MATCH_INTRO with no questions, transitions to CASTLE_SELECTION without questions, rejects duplicate castle', () => {
     const engine = makeEngine('quick', 2, 7);
     engine.startMatch(1000);

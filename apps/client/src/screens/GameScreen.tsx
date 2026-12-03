@@ -27,7 +27,7 @@ interface Props {
   onAnswerMc: (optionIndex: number) => void;
   onAnswerNum: (value: number) => void;
   onReportQuestion: (questionId: string) => void;
-  onLeave: () => void;
+  onResign: () => void;
 }
 
 export const GameScreen: React.FC<Props> = ({
@@ -42,7 +42,7 @@ export const GameScreen: React.FC<Props> = ({
   onAnswerMc,
   onAnswerNum,
   onReportQuestion,
-  onLeave,
+  onResign,
 }) => {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<BulgariaMapRenderer | null>(null);
@@ -51,6 +51,7 @@ export const GameScreen: React.FC<Props> = ({
 
   const [muted, setMuted] = useState(audioEngine.getSettings().muted);
   const [menuOpen, setMenuOpen] = useState(false);
+  const resignDialog = useRef<HTMLDialogElement>(null);
   const [legendOpen, setLegendOpen] = useState(false);
   const [inspectedTerritoryId, setInspectedTerritoryId] = useState<string | null>(null);
   const [feedToast, setFeedToast] = useState<string | null>(null);
@@ -353,7 +354,7 @@ export const GameScreen: React.FC<Props> = ({
   return (
     <div className="game-shell" data-testid="game-screen">
       {/* TOP STATUS BAR: 3-step Phase Progression + Contextual Instruction + Compact Menu */}
-      <header className="game-topbar" inert={Boolean(state.currentQuestion || state.lastResolution || state.state === 'MATCH_INTRO')}>
+      <header className="game-topbar">
         <div className="phase-stepper" data-testid="phase-stepper">
           {phaseSteps.map((st) => (
             <span
@@ -408,17 +409,23 @@ export const GameScreen: React.FC<Props> = ({
                 type="button"
                 className="btn"
                 style={{ justifyContent: 'flex-start', padding: '8px 12px', fontSize: 14, fontFamily: 'var(--font-ui)', fontWeight: 700, borderColor: '#9e262e' }}
-                onClick={() => {
-                  setMenuOpen(false);
-                  onLeave();
-                }}
+                onClick={() => resignDialog.current?.showModal()}
               >
-                Напусни мача
+                Откажи се от мача
               </button>
             </div>
           )}
         </div>
       </header>
+
+      <dialog ref={resignDialog} className="wood-panel resign-dialog" aria-labelledby="resign-title">
+        <h2 id="resign-title">Отказ от мача</h2>
+        <p>Отказът се брои за загуба. Няма да можеш да се върнеш в този мач.</p>
+        <form method="dialog" className="resign-dialog-actions">
+          <button className="btn btn-ghost" autoFocus>Продължи играта</button>
+          <button className="btn" onClick={() => { setMenuOpen(false); onResign(); }}>Потвърди отказа</button>
+        </form>
+      </dialog>
 
       {/* MAIN RESPONSIVE BODY: Left Map Viewport (78-80%) + Right-Side Player Turn Tracker (20-22%) */}
       <div className="game-body" inert={Boolean(state.currentQuestion || state.lastResolution || state.state === 'MATCH_INTRO')}>

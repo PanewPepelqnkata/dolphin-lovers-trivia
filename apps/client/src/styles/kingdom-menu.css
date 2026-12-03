@@ -46,7 +46,7 @@
   padding: calc(clamp(14px, 2.9vh, 32px) + var(--safe-top)) calc(var(--court-gutter) + var(--safe-right)) 0 calc(var(--court-gutter) + var(--safe-left));
 }
 .kingdom-brand { display: flex; align-items: center; gap: clamp(9px, 1.1vw, 22px); }
-.kingdom-brand img { inline-size: clamp(52px, 5.5vw, 112px); filter: drop-shadow(0 4px 8px #221307ad); }
+.kingdom-brand img { inline-size: clamp(48px, 4.5vw, 88px); filter: drop-shadow(0 4px 8px #221307ad); }
 .kingdom-brand p, .kingdom-eyebrow {
   margin: 0;
   color: var(--court-gold);
@@ -89,7 +89,7 @@
   bottom: 0;
   left: 49%;
   transform: translateX(-50%);
-  block-size: min(78dvh, 100% + 5dvh);
+  block-size: min(71dvh, 100% + 5dvh);
   inline-size: auto;
   max-inline-size: none;
   filter: drop-shadow(-10px 14px 15px #21110680) drop-shadow(2px -1px 1px #ffd69375);
@@ -107,7 +107,7 @@
   box-shadow: 0 10px 24px #1b100b69;
 }
 .kingdom-plaque h2 { margin: 3px 0 8px; font: 700 clamp(27px, 2.35vw, 46px)/1 var(--font-display); text-wrap: balance; }
-.kingdom-progress-label { display: flex; justify-content: space-between; gap: 8px; color: #f2d7ae; font-size: clamp(11px, .8vw, 15px); font-variant-numeric: tabular-nums; }
+.kingdom-progress-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 8px; color: #f2d7ae; font-size: clamp(11px, .8vw, 15px); font-variant-numeric: tabular-nums; }
 .kingdom-plaque progress { display: block; appearance: none; width: 100%; height: 5px; margin-top: 6px; background: #5d4233; border: 0; color: #e2b96d; border-radius: 8px; overflow: hidden; }
 .kingdom-plaque progress::-webkit-progress-bar { background: #5d4233; }
 .kingdom-plaque progress::-webkit-progress-value { background: linear-gradient(90deg, #ad7345, #ffda87); }
@@ -118,8 +118,8 @@
   z-index: 1;
   align-self: end;
   justify-self: end;
-  width: min(92%, 760px);
-  margin: 0 calc(var(--court-gutter) + var(--safe-right)) clamp(22px, 6.5vh, 80px) 0;
+  width: min(88%, 650px);
+  margin: 0 max(calc(var(--court-gutter) + var(--safe-right)), 5vw) clamp(22px, 6.5vh, 80px) 0;
   display: grid;
   gap: clamp(8px, 1.5vh, 19px);
   text-align: center;
@@ -282,7 +282,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .kingdom-play .kingdom-start { transition: none; }
   .kingdom-play .kingdom-start:hover, .kingdom-play .kingdom-start:active { transform: none; }
+  .menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-mid { animation: none; }
 }
 :root[data-reduce-motion='true'] .kingdom-play .kingdom-start:is(:hover, :active) { transform: none; }
+:root[data-reduce-motion='true'] .kingdom-play .kingdom-start { transition: none; }
+:root[data-reduce-motion='true'] .menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-mid { animation: none; }
 :root[data-graphics-quality='economy'] .menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-mid { animation: none; }

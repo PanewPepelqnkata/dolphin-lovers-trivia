@@ -59,6 +59,7 @@ interface ActiveMatch {
   startedAt: number;
   stepTimer: ReturnType<typeof setTimeout> | null;
   botTimers: Array<ReturnType<typeof setTimeout>>;
+  finalizing?: boolean;
   participantsByUserId: Map<string, string>;
 }
 
@@ -139,7 +140,7 @@ export class GameServerManager {
 
     for (const [matchId, active] of this.matches.entries()) {
       const playerId = active.participantsByUserId.get(user.id);
-      if (playerId && active.engine.state !== 'MATCH_FINISHED') {
+      if (playerId && !active.engine.hasResigned(playerId) && active.engine.state !== 'MATCH_FINISHED') {
         client.matchId = matchId;
         const p = active.engine.players.find((pl) => pl.id === playerId);
         if (p) p.connected = true;
@@ -238,6 +239,10 @@ export class GameServerManager {
 
       case 'match:reconnect':
         this.handleMatchReconnect(client, msg.matchId);
+        return;
+
+      case 'match:resign':
+        await this.handleResign(client, msg.matchId);
         return;
 
       case 'match:skip_intro':
@@ -623,14 +628,38 @@ export class GameServerManager {
       return;
     }
     const playerId = active.participantsByUserId.get(client.user.id);
-    if (!playerId) {
-      this.send(client, { type: 'error', message: 'Не участвате в този мач.' });
+    if (!playerId || active.engine.hasResigned(playerId) || active.engine.state === 'MATCH_FINISHED') {
+      this.send(client, { type: 'error', message: 'Не можете да се върнете в този мач.' });
       return;
     }
     client.matchId = matchId;
     const p = active.engine.players.find((pl) => pl.id === playerId);
     if (p) p.connected = true;
     this.send(client, { type: 'match:state', playerId, state: active.engine.toPublicState() });
+  }
+
+  private async handleResign(client: ConnectedClient, matchId: string): Promise<void> {
+    if (client.matchId !== matchId) return;
+    const active = this.matches.get(matchId);
+    const playerId = active?.participantsByUserId.get(client.user.id);
+    if (!active || !playerId || !active.engine.resign(playerId)) return;
+
+    for (const connection of this.clients.values()) {
+      if (connection.matchId === matchId && connection.user.id === client.user.id) {
+        connection.matchId = null;
+        this.send(connection, { type: 'match:resigned', matchId });
+      }
+    }
+    this.clearTimers(active);
+    const { engine } = active;
+    if (engine.state === 'MATCH_FINISHED') {
+      await this.persistFinishedMatch(active);
+    } else if (engine.activeQuestion && engine.getRequiredAnswerPlayerIds().every((id) => engine.submissions.has(id))) {
+      await this.resolveAndContinue(active);
+    } else {
+      this.broadcastMatch(active);
+      this.scheduleAutomation(active);
+    }
   }
 
   private handleSkipIntro(client: ConnectedClient): void {
@@ -735,6 +764,7 @@ export class GameServerManager {
       }
     }
 
+    if (active.finalizing) return;
     this.broadcastMatch(active);
 
     if (active.engine.state === 'MATCH_FINISHED') {
@@ -856,6 +886,8 @@ export class GameServerManager {
   }
 
   private async persistFinishedMatch(active: ActiveMatch): Promise<void> {
+    if (active.finalizing) return;
+    active.finalizing = true;
     this.clearTimers(active);
     const engine = active.engine;
     const standings = engine.getStandings();
@@ -896,8 +928,8 @@ export class GameServerManager {
       const p = standings[i];
       const placement = i + 1;
       const territoriesOwned = engine.countOwnedTerritories(p.id);
-      const isWinner = placement === 1;
-      const xpEarned = (isWinner ? 200 : 90) + p.correctAnswers * 15 + territoriesOwned * 10;
+      const isWinner = p.id === engine.winnerId;
+      const xpEarned = engine.hasResigned(p.id) ? 0 : (isWinner ? 200 : 90) + p.correctAnswers * 15 + territoriesOwned * 10;
       const eloBefore = eloMap[p.id]?.before ?? null;
       const eloAfter = eloMap[p.id]?.after ?? null;
 
@@ -974,7 +1006,7 @@ export class GameServerManager {
       }
     }
 
-    const winnerPlayer = standings[0];
+    const winnerPlayer = standings.find((p) => p.id === engine.winnerId);
     await this.db.saveCompletedMatch(
       {
         id: engine.matchId,
@@ -1007,7 +1039,7 @@ export class GameServerManager {
 
     setTimeout(() => {
       this.matches.delete(engine.matchId);
-    }, 30_000);
+    }, 30_000).unref();
   }
 
   private clearTimers(active: ActiveMatch): void {

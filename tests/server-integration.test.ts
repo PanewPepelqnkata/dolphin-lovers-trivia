@@ -211,7 +211,30 @@ describe('Server Auth, RBAC, Admin & Multiplayer WS', () => {
       setTimeout(() => reject(new Error('Reconnect timeout')), 4000);
     });
     expect((restored.state as { matchId: string }).matchId).toBe(state.matchId);
+    const reply = new Promise<Record<string, unknown>>((resolve) => {
+      ws2.once('message', (data) => resolve(JSON.parse(String(data))));
+    });
+    ws2.send(JSON.stringify({ type: 'match:resign', matchId: state.matchId }));
+    expect(await reply).toMatchObject({ type: 'match:resigned', matchId: state.matchId });
     ws2.close();
+
+    const ws3 = new WebSocket(`${wsBaseUrl}?token=${encodeURIComponent(playerToken)}`);
+    try {
+      const nextMessage = new Promise<Record<string, unknown>>((resolve, reject) => {
+        ws3.once('message', (data) => resolve(JSON.parse(String(data))));
+        ws3.once('error', reject);
+      });
+      ws3.once('open', () => ws3.send(JSON.stringify({ type: 'match:reconnect', matchId: state.matchId })));
+      expect(await nextMessage).toMatchObject({ type: 'error' });
+    } finally {
+      ws3.close();
+    }
+
+    await expect.poll(async () => {
+      const response = await fetch(`${baseUrl}/api/auth/me`, { headers: { Authorization: `Bearer ${playerToken}` } });
+      const { user } = await response.json();
+      return { games: user.casualGames, wins: user.casualWins, xp: user.xp };
+    }).toEqual({ games: 1, wins: 0, xp: 0 });
   });
 
   it('suspends a player and immediately rejects their session', async () => {

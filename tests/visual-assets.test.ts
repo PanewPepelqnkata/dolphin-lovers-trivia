@@ -18,8 +18,10 @@ describe('Premium visual asset pipeline', () => {
     const paths = new Set(manifest.map(asset => asset.rel));
     for (const ruler of CHARACTERS) {
       expect(paths.has(`portraits/${ruler.id}.webp`)).toBe(true);
+      expect(paths.has(`court-rulers/${ruler.id}.webp`)).toBe(true);
       for (const outfit of COSMETICS.filter(c => c.kind === 'outfit')) {
         expect(paths.has(`portraits/${ruler.id}-${outfit.id}.webp`)).toBe(true);
+        expect(paths.has(`court-rulers/${ruler.id}-${outfit.id}.webp`)).toBe(true);
       }
     }
     expect(manifest.some((a) => a.rel === 'backgrounds/royal-court.webp')).toBe(true);

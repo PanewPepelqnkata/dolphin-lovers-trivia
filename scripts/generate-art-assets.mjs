@@ -1411,7 +1411,7 @@ if (!ATLAS_ONLY) {
     for (const outfit of [null, ...OUTFIT_OVERRIDES]) {
       const { defs, figure } = buildPortrait(cfg, outfit);
       const name = `${cfg.id}${outfit ? `-${outfit.id}` : ''}`;
-      assets.push(await render(`court-rulers/${name}.webp`, 512, 640, figure, { defs }));
+      assets.push(await render(`court-rulers/${name}.webp`, 512, 640, figure, { defs, quality: 58 }));
     }
   }
 }

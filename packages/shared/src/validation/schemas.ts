@@ -112,6 +112,7 @@ export const wsClientMessageSchema = z.discriminatedUnion('type', [
     type: z.literal('match:reconnect'),
     matchId: z.string().min(1),
   }),
+  z.object({ type: z.literal('match:resign'), matchId: z.string().min(1) }),
   z.object({
     type: z.literal('match:answer_mc'),
     optionIndex: z.number().int().min(0).max(3),

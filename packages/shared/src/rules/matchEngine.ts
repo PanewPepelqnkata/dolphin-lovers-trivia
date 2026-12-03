@@ -92,6 +92,7 @@ export class MatchEngine {
   /** When true, engine is displaying a brief resolution banner before advancing */
   awaitingResolutionAck = false;
   private pendingNextAction: (() => void) | null = null;
+  private readonly resignedPlayers = new Set<string>();
 
   private eventSeq = 0;
   private resolutionSeq = 0;
@@ -188,13 +189,11 @@ export class MatchEngine {
     if (this.state !== 'MATCH_INTRO') return;
     this.state = 'CASTLE_SELECTION';
     this.turnNumber = 1;
-    this.turnCursor = 0;
-    this.activePlayerId = this.turnOrder[0] ?? null;
     this.selectedTerritoryId = null;
     this.activeQuestion = null;
     this.combat = null;
     this.phaseAnnouncementBg = 'Избор на замъци — всеки владетел избира начална крепост';
-    this.stepEndsAt = now + this.rules.turnActionTimerSec * 1000;
+    this.advanceCastleSelection(now);
   }
 
   /**
@@ -235,22 +234,21 @@ export class MatchEngine {
 
     this.emitEvent('castle_placed', territoryId, playerId, player.colorSlot, null, t.value);
 
-    // Move to next player without a castle
-    const nextIdx = this.turnOrder.findIndex((pid) => {
-      const pl = this.players.find((p) => p.id === pid);
-      return pl && !pl.castleTerritoryId;
-    });
-
-    if (nextIdx !== -1) {
-      this.turnCursor = nextIdx;
-      this.activePlayerId = this.turnOrder[nextIdx];
-      this.stepEndsAt = now + this.rules.turnActionTimerSec * 1000;
-      return { ok: true };
-    }
-
-    // All players selected castles → transition automatically to EXPANSION
-    this.beginExpansionPhase(now);
+    this.advanceCastleSelection(now);
     return { ok: true };
+  }
+
+  private advanceCastleSelection(now: number): void {
+    const nextIdx = this.turnOrder.findIndex((id) =>
+      this.players.some((p) => p.id === id && !p.eliminated && !p.castleTerritoryId)
+    );
+    if (nextIdx === -1) {
+      this.beginExpansionPhase(now);
+      return;
+    }
+    this.turnCursor = nextIdx;
+    this.activePlayerId = this.turnOrder[nextIdx];
+    this.stepEndsAt = now + this.rules.turnActionTimerSec * 1000;
   }
 
   /**
@@ -1154,6 +1152,66 @@ export class MatchEngine {
     return banner;
   }
 
+  hasResigned(playerId: string): boolean {
+    return this.resignedPlayers.has(playerId);
+  }
+
+  resign(playerId: string, now = Date.now()): boolean {
+    const player = this.players.find((p) => p.id === playerId);
+    if (this.state === 'MATCH_FINISHED' || !player || this.hasResigned(playerId)) return false;
+    this.resignedPlayers.add(playerId);
+    player.connected = false;
+    if (player.eliminated) return true;
+
+    player.eliminated = true;
+    player.castleTerritoryId = null;
+    this.expansionPicks.delete(playerId);
+    this.expansionSkipped.delete(playerId);
+    this.expansionPickQueue = this.expansionPickQueue.filter((id) => id !== playerId);
+    this.submissions.delete(playerId);
+
+    const opening = this.state === 'MATCH_INTRO' || this.state === 'CASTLE_SELECTION' || this.state === 'EXPANSION';
+    const territories = Object.values(this.territories);
+    const lands = territories.filter((t) => t.ownerId === playerId);
+    // In war, transfer the realm as a unit so neutral land cannot cut off surviving kingdoms.
+    const recipient = opening || lands.length === 0 ? undefined :
+      territories.find((t) => t.ownerId && t.ownerId !== playerId &&
+        lands.some((land) => this.territoryDefMap.get(land.id)?.neighbors.includes(t.id))) ??
+      territories.find((t) => t.ownerId && t.ownerId !== playerId);
+    for (const territory of lands) {
+      territory.ownerId = recipient?.ownerId ?? null;
+      if (territory.isCastle) territory.value = 200;
+      territory.isCastle = false;
+    }
+
+    if (this.checkVictory()) return true;
+    if (!this.players.some((p) => !p.isBot && !p.eliminated)) {
+      this.finishMatch(this.getStandings()[0].id);
+      return true;
+    }
+    if (this.state === 'CASTLE_SELECTION' && this.activePlayerId === playerId) {
+      this.advanceCastleSelection(now);
+    } else if (this.state === 'EXPANSION') {
+      if (!this.activeQuestion && !this.awaitingResolutionAck && this.activePlayerId === playerId) {
+        if (this.expansionScarcityMode) this.advanceExpansionScarcityPicker(now);
+        else this.advanceToNextEligibleExpander(now, false);
+      }
+    } else if (this.state === 'WAR'
+      ? this.activePlayerId === playerId || (this.activePlayerId !== null && this.getLegalAttackTargets(this.activePlayerId).length === 0)
+      : this.combat?.attackerId === playerId || this.combat?.defenderId === playerId) {
+      this.clearResolution();
+      this.submissions.clear();
+      this.advanceToNextWarAttacker(now, false);
+    }
+    return true;
+  }
+
+  private clearResolution(): void {
+    this.awaitingResolutionAck = false;
+    this.pendingNextAction = null;
+    this.lastResolution = null;
+  }
+
   /**
    * Advances out of the brief post-resolution display into the next deterministic state.
    */
@@ -1167,7 +1225,7 @@ export class MatchEngine {
 
   /**
    * Handles step-level timeouts (intro finish, answer 10s expiry, or turn-selection expiry).
-   * NEVER ends a match due to time — only castle elimination ends a match.
+   * A timeout advances play; it never forfeits a player.
    */
   handleStepTimeout(now = Date.now()): void {
     if (this.state === 'MATCH_FINISHED') return;
@@ -1222,25 +1280,25 @@ export class MatchEngine {
     return this.players.filter((p) => !p.eliminated && p.castleTerritoryId !== null).length;
   }
 
-  /**
-   * Definitive Victory Condition:
-   * Match ends ONLY when exactly one player remains with an active castle.
-   */
   private checkVictory(): boolean {
     const survivors = this.players.filter((p) => !p.eliminated);
-    if (survivors.length <= 1) {
-      this.state = 'MATCH_FINISHED';
-      this.winnerId = survivors[0]?.id ?? null;
-      this.activePlayerId = null;
-      this.activeQuestion = null;
-      this.combat = null;
-      this.stepEndsAt = null;
-      this.phaseAnnouncementBg = survivors[0]
-        ? `${survivors[0].displayName} е върховният владетел на BULGARIUM!`
-        : 'Мачът приключи.';
-      return true;
-    }
-    return false;
+    if (survivors.length > 1) return false;
+    this.finishMatch(survivors[0]?.id ?? null);
+    return true;
+  }
+
+  private finishMatch(winnerId: string | null): void {
+    this.state = 'MATCH_FINISHED';
+    this.winnerId = winnerId;
+    this.activePlayerId = null;
+    this.activeQuestion = null;
+    this.combat = null;
+    this.stepEndsAt = null;
+    this.clearResolution();
+    const winner = this.players.find((p) => p.id === winnerId);
+    this.phaseAnnouncementBg = winner
+      ? `${winner.displayName} е върховният владетел на BULGARIUM!`
+      : 'Мачът приключи.';
   }
 
   getStandings(): MatchPlayer[] {
