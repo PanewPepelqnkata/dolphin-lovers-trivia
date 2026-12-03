@@ -68,7 +68,11 @@ export class GameServerManager {
   private matches = new Map<string, ActiveMatch>();
   private matchmakingQueues = new Map<string, ConnectedClient[]>();
   /** Rooms whose last human disconnected survive this long so a reconnect can rejoin. */
-  private static readonly ROOM_EMPTY_GRACE_MS = 120_000;
+  /**
+   * A shared invite code must keep working while the host is on another tab,
+   * device or briefly offline, so empty rooms live for 30 minutes.
+   */
+  private static readonly ROOM_EMPTY_GRACE_MS = 30 * 60_000;
   private static readonly ROOMS_CONFIG_KEY = 'active_rooms_v1';
   private roomSweeper: ReturnType<typeof setInterval> | null = null;
   private persistTimer: ReturnType<typeof setTimeout> | null = null;
@@ -99,7 +103,7 @@ export class GameServerManager {
       for (const entry of stored) {
         const room = entry as PrivateRoom;
         if (!room?.roomCode || !Array.isArray(room.slots)) continue;
-        // Give restored rooms the normal grace period before the sweeper drops them.
+        // Restored rooms get a fresh TTL window from this boot.
         room.emptySince = Date.now();
         this.rooms.set(room.roomCode, room);
       }
@@ -113,13 +117,13 @@ export class GameServerManager {
 
   private persistRooms(): void {
     if (this.persistTimer) clearTimeout(this.persistTimer);
+    const snapshot = [...this.rooms.values()];
     this.persistTimer = setTimeout(() => {
       this.persistTimer = null;
-      const snapshot = [...this.rooms.values()];
       void this.db
         .setGameConfig(GameServerManager.ROOMS_CONFIG_KEY, snapshot)
         .catch((error: Error) => console.warn('[BULGARIUM] room persist failed', error.message));
-    }, 400);
+    }, 50);
     this.persistTimer.unref?.();
   }
 
@@ -396,6 +400,11 @@ export class GameServerManager {
       return;
     }
     room.emptySince = null;
+    // The original host may be gone (closed tab, other device): whoever joins
+    // an empty room takes ownership so it stays playable.
+    if (room.slots.filter((s) => !s.isBot).length === 0) {
+      room.hostUserId = client.user.id;
+    }
     if (room.slots.some((s) => s.userId === client.user.id)) {
       client.roomCode = roomCode;
       this.broadcastRoom(room);
