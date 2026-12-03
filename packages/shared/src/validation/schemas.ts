@@ -2,15 +2,25 @@ import { z } from 'zod';
 import { QUESTION_CATEGORIES } from '../types/index.js';
 
 export const registerSchema = z.object({
-  username: z.string().trim().min(3, 'Потребителското име е поне 3 символа').max(24),
-  email: z.string().trim().email('Невалиден имейл адрес'),
-  password: z.string().min(6, 'Паролата трябва да е поне 6 символа').max(128),
+  username: z.string().trim().min(3, 'Потребителското име е поне 3 символа').max(24).optional(),
+  email: z.string().trim().toLowerCase().email('Невалиден имейл адрес'),
+  password: z.string().min(8, 'Паролата трябва да е поне 8 символа').max(128),
   characterId: z.string().min(1).optional(),
 });
 
 export const loginSchema = z.object({
-  identifier: z.string().trim().min(2),
-  password: z.string().min(1),
+  email: z.string().trim().toLowerCase().email('Невалиден имейл адрес'),
+  password: z.string().min(1, 'Въведете парола'),
+});
+
+export const nicknameSchema = z.object({
+  username: z
+    .string()
+    .trim()
+    .min(3, 'Името трябва да е поне 3 символа')
+    .max(24, 'Името може да е най-много 24 символа')
+    .regex(/^[\p{L}\p{N}_ -]+$/u, 'Името може да съдържа букви, цифри, интервал, тире и долна черта')
+    .refine((name) => !/^гост/i.test(name), 'Имената, започващи с „Гост“, са запазени'),
 });
 
 export const updateCustomizationSchema = z.object({

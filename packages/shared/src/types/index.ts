@@ -13,6 +13,13 @@ export type VerificationStatus =
 export type UserRole = 'player' | 'moderator' | 'admin';
 export type UserStatus = 'active' | 'suspended';
 
+/** Guests are stored as player rows with this email domain; they have no real inbox. */
+export const GUEST_EMAIL_DOMAIN = 'guest.bulgarium.local';
+
+export function isGuestEmail(email: string): boolean {
+  return email.toLowerCase().endsWith(`@${GUEST_EMAIL_DOMAIN}`);
+}
+
 export const QUESTION_CATEGORIES = [
   'Българска история',
   'Българска география',
@@ -411,6 +418,8 @@ export interface UserProfile {
   questionsCorrect: number;
   territoriesConquered: number;
   createdAt: string;
+  /** True for throwaway guest sessions: private rooms only, no ranked play. */
+  isGuest: boolean;
 }
 
 export interface AchievementDefinition {

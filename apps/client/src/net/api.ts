@@ -42,6 +42,8 @@ export class GameSocketClient {
   private token: string | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private closedManually = false;
+  /** Messages issued while the socket is still connecting (e.g. right after login). */
+  private outbox: Record<string, unknown>[] = [];
 
   connect(token: string): void {
     this.token = token;
@@ -60,6 +62,14 @@ export class GameSocketClient {
     const wsUrl = `${wsBase}/ws?token=${encodeURIComponent(this.token)}`;
     const ws = new WebSocket(wsUrl);
     this.ws = ws;
+
+    ws.onopen = () => {
+      const queued = this.outbox;
+      this.outbox = [];
+      for (const message of queued) {
+        if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(message));
+      }
+    };
 
     ws.onmessage = (ev) => {
       try {
@@ -86,11 +96,18 @@ export class GameSocketClient {
     }
     this.ws?.close();
     this.ws = null;
+    this.outbox = [];
   }
 
   send(payload: Record<string, unknown>): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+    if (this.ws?.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify(payload));
+      return;
+    }
+    // Keep the intent alive until the socket opens (initial handshake or a
+    // reconnect); cap it so a stalled connection cannot grow memory without bound.
+    if (this.token && this.outbox.length < 32) {
+      this.outbox.push(payload);
     }
   }
 

@@ -208,6 +208,13 @@ export class GameServerManager {
     client: ConnectedClient,
     msg: Extract<WsClientMessage, { type: 'queue:join' }>
   ): Promise<void> {
+    if (client.user.isGuest) {
+      this.send(client, {
+        type: 'error',
+        message: 'Гостите играят само в стая с код. Ранковите и публичните мачове са заключени.',
+      });
+      return;
+    }
     this.removeFromQueues(client);
     const key = `${msg.mode}:${msg.queueType}:${msg.playerCount}`;
     const q = this.matchmakingQueues.get(key) ?? [];
@@ -805,7 +812,8 @@ export class GameServerManager {
 
       if (p.userId) {
         const user = await this.db.findUserById(p.userId);
-        if (user) {
+        // Guests are throwaway: their private matches must not touch rankings or progression.
+        if (user && !user.isGuest) {
           const newXp = user.xp + xpEarned;
           const newLevel = computeLevelFromXp(newXp);
           const newRank = computeRankTitle(newLevel);

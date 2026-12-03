@@ -2,6 +2,7 @@ import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Pool } from 'pg';
+import { GUEST_EMAIL_DOMAIN, isGuestEmail } from '@bulgarium/shared';
 import type {
   AchievementDefinition,
   MatchRulesConfig,
@@ -64,6 +65,7 @@ function mapUserRow(row: Record<string, unknown>): StoredUser {
     questionsCorrect: Number(row.questions_correct),
     territoriesConquered: Number(row.territories_conquered),
     createdAt: new Date(String(row.created_at)).toISOString(),
+    isGuest: isGuestEmail(String(row.email)),
   };
 }
 
@@ -227,6 +229,7 @@ export class PostgresDatabaseAdapter implements IDatabaseAdapter {
 
   async updateUserProfile(userId: string, patch: Partial<StoredUser>): Promise<StoredUser | null> {
     const colMap: Record<string, string> = {
+      username: 'username',
       characterId: 'character_id',
       outfitId: 'outfit_id',
       bannerId: 'banner_id',
@@ -284,6 +287,16 @@ export class PostgresDatabaseAdapter implements IDatabaseAdapter {
       vals
     );
     return res.rows.map((r) => this.toProfile(mapUserRow(r)));
+  }
+
+  async pruneGuests(olderThanHours: number): Promise<number> {
+    const res = await this.pool.query(
+      `DELETE FROM users
+        WHERE email LIKE $1
+          AND created_at < now() - make_interval(hours => $2::int)`,
+      [`%@${GUEST_EMAIL_DOMAIN}`, olderThanHours]
+    );
+    return res.rowCount ?? 0;
   }
 
   async createSession(userId: string, tokenHash: string, expiresAt: Date): Promise<SessionRecord> {

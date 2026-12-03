@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { isGuestEmail } from '@bulgarium/shared';
 import type {
   AchievementDefinition,
   MatchRulesConfig,
@@ -111,6 +112,7 @@ export class MemoryDatabaseAdapter implements IDatabaseAdapter {
       questionsCorrect: 0,
       territoriesConquered: 0,
       createdAt: new Date().toISOString(),
+      isGuest: isGuestEmail(input.email),
     };
     this.users.set(user.id, user);
     return { ...user };
@@ -122,6 +124,18 @@ export class MemoryDatabaseAdapter implements IDatabaseAdapter {
     const updated = { ...u, ...patch };
     this.users.set(userId, updated);
     return { ...updated };
+  }
+
+  async pruneGuests(olderThanHours: number): Promise<number> {
+    const cutoff = Date.now() - olderThanHours * 3600_000;
+    let removed = 0;
+    for (const [id, user] of this.users) {
+      if (user.isGuest && Date.parse(user.createdAt) < cutoff) {
+        this.users.delete(id);
+        removed++;
+      }
+    }
+    return removed;
   }
 
   async listUsers(filter?: { search?: string; status?: UserStatus; limit?: number }): Promise<UserProfile[]> {

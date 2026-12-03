@@ -149,9 +149,12 @@ export interface IDatabaseAdapter {
         | 'territoriesConquered'
         | 'status'
         | 'role'
+        | 'username'
       >
     >
   ): Promise<StoredUser | null>;
+  /** Deletes guest rows (and sessions) older than the given age. Returns rows removed. */
+  pruneGuests(olderThanHours: number): Promise<number>;
   listUsers(filter?: { search?: string; status?: UserStatus; limit?: number }): Promise<UserProfile[]>;
 
   // Sessions

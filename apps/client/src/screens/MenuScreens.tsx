@@ -152,6 +152,7 @@ export const MainMenuScreen: React.FC<{
   onSettings: () => void;
   onAdmin?: () => void;
   onLogout: () => void;
+  onCreateAccount?: () => void;
 }> = ({
   user,
   onQuick,
@@ -169,11 +170,73 @@ export const MainMenuScreen: React.FC<{
   onSettings,
   onAdmin,
   onLogout,
+  onCreateAccount,
 }) => {
   const nextXp = xpForNextLevel(user.level);
   const prevXp = user.level > 1 ? xpForNextLevel(user.level - 1) : 0;
   const progress = Math.max(0, Math.min(100, ((user.xp - prevXp) / Math.max(1, nextXp - prevXp)) * 100));
   const character = CHARACTERS.find((c) => c.id === user.characterId) ?? CHARACTERS[0];
+
+  if (user.isGuest) {
+    return (
+      <MenuWorld screenKey="guest-hall">
+        <div className="royal-court-menu" data-testid="guest-menu">
+          <header className="court-topbar">
+            <div className="brand-lockup">
+              <img src="/assets/art/ui/royal-crest.webp" alt="Гербът на BULGARIUM" />
+              <div>
+                <span>ЦАРСТВО НА ЗНАНИЕТО</span>
+                <h1>BULGARIUM</h1>
+              </div>
+            </div>
+            <div className="account-cabinet">
+              <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="avatar" />
+              <div className="account-copy">
+                <strong>{user.username}</strong>
+                <span className="guest-badge">Гост профил</span>
+              </div>
+              <button className="nav-icon-btn" onClick={onSettings} aria-label="Настройки">
+                <RomanIcon kind="settings" />
+              </button>
+              <button className="court-text-button" onClick={onLogout}>
+                Изход
+              </button>
+            </div>
+          </header>
+
+          <section className="court-stage">
+            <div className="hero-character-stage">
+              <div className="hero-aura" />
+              <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="hero" />
+              <div className="character-caption">
+                <span>Временен гост</span>
+                <h2>Приятелска зала</h2>
+                <p className="guest-note">
+                  Играеш само с приятели по код. Ранковите и публичните мачове, прогресът и
+                  класацията са заключени, докато не създадеш акаунт.
+                </p>
+              </div>
+            </div>
+
+            <div className="war-table-actions">
+              <span className="menu-kicker">Само приятелски стаи</span>
+              <RoyalButton dominant onClick={onCreateRoom} data-testid="guest-create-room">
+                <RomanIcon kind="room" /> Създай стая
+              </RoyalButton>
+              <div className="room-actions">
+                <button onClick={onJoinRoom}>Влез с код</button>
+              </div>
+              {onCreateAccount && (
+                <button className="auth-link auth-link-wide" onClick={onCreateAccount}>
+                  Искаш ранк и прогрес? Създай акаунт
+                </button>
+              )}
+            </div>
+          </section>
+        </div>
+      </MenuWorld>
+    );
+  }
 
   return (
     <MenuWorld screenKey="main-menu">

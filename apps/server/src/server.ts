@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
@@ -5,7 +6,9 @@ import rateLimit from '@fastify/rate-limit';
 import { WebSocketServer } from 'ws';
 import {
   DEFAULT_RULES_BY_MODE,
+  GUEST_EMAIL_DOMAIN,
   loginSchema,
+  nicknameSchema,
   questionCreateSchema,
   registerSchema,
   updateCustomizationSchema,
@@ -31,7 +34,17 @@ export interface ServerBundle {
 
 function toPublicUser(u: StoredUser): UserProfile {
   const { passwordHash: _, ...rest } = u;
-  return rest;
+  return rest.isGuest ? { ...rest, email: '' } : rest;
+}
+
+async function issueSession(
+  db: IDatabaseAdapter,
+  auth: IAuthAdapter,
+  userId: string
+): Promise<{ rawToken: string; tokenHash: string }> {
+  const { rawToken, tokenHash } = auth.generateSessionToken();
+  await db.createSession(userId, tokenHash, new Date(Date.now() + 7 * 86400_000));
+  return { rawToken, tokenHash };
 }
 
 export async function createServer(deps: {
@@ -102,15 +115,17 @@ export async function createServer(deps: {
       return reply.code(400).send({ error: parsed.error.issues[0]?.message ?? 'Невалидни данни' });
     }
     try {
-      const passwordHash = auth.hashPassword(parsed.data.password);
+      // The form asks only for email + password; the nickname is chosen right after.
+      const username =
+        parsed.data.username ??
+        `Владетел${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
       const user = await db.createUser({
-        username: parsed.data.username,
+        username,
         email: parsed.data.email,
-        passwordHash,
-        characterId: parsed.data.characterId,
+        passwordHash: auth.hashPassword(parsed.data.password),
+        characterId: parsed.data.characterId ?? 'tsar_kaloyan',
       });
-      const { rawToken, tokenHash } = auth.generateSessionToken();
-      await db.createSession(user.id, tokenHash, new Date(Date.now() + 7 * 86400_000));
+      const { rawToken } = await issueSession(db, auth, user.id);
       return reply.code(201).send({ token: rawToken, user: toPublicUser(user) });
     } catch (err) {
       return reply.code(409).send({ error: (err as Error).message });
@@ -120,18 +135,43 @@ export async function createServer(deps: {
   app.post('/api/auth/login', async (req, reply) => {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
-      return reply.code(400).send({ error: 'Въведете потребител и парола.' });
+      return reply
+        .code(400)
+        .send({ error: parsed.error.issues[0]?.message ?? 'Невалиден имейл или парола.' });
     }
-    const user = await db.findUserByEmailOrUsername(parsed.data.identifier);
-    if (!user || !auth.verifyPassword(parsed.data.password, user.passwordHash)) {
-      return reply.code(401).send({ error: 'Грешно потребителско име или парола.' });
+    const user = await db.findUserByEmailOrUsername(parsed.data.email);
+    const validPassword = user
+      ? auth.verifyPassword(parsed.data.password, user.passwordHash)
+      : false;
+    if (!user || user.email.toLowerCase() !== parsed.data.email || !validPassword) {
+      return reply.code(401).send({ error: 'Грешен имейл или парола.' });
     }
     if (user.status === 'suspended') {
       return reply.code(403).send({ error: 'Този профил е временно спрян.' });
     }
-    const { rawToken, tokenHash } = auth.generateSessionToken();
-    await db.createSession(user.id, tokenHash, new Date(Date.now() + 7 * 86400_000));
+    const { rawToken } = await issueSession(db, auth, user.id);
     return { token: rawToken, user: toPublicUser(user) };
+  });
+
+  // Guests are throwaway accounts: private rooms by code only, never ranked.
+  app.post('/api/auth/guest', async (_req, reply) => {
+    await db.pruneGuests(24).catch(() => 0);
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const suffix = crypto.randomBytes(3).toString('hex').toUpperCase();
+        const user = await db.createUser({
+          username: `Гост-${suffix}`,
+          email: `guest-${crypto.randomUUID()}@${GUEST_EMAIL_DOMAIN}`,
+          passwordHash: auth.hashPassword(crypto.randomBytes(24).toString('hex')),
+          characterId: 'voevoda_momchil',
+        });
+        const { rawToken } = await issueSession(db, auth, user.id);
+        return reply.code(201).send({ token: rawToken, user: toPublicUser(user) });
+      } catch {
+        // Nickname collision: retry with a fresh suffix.
+      }
+    }
+    return reply.code(500).send({ error: 'Неуспешно създаване на гост профил.' });
   });
 
   app.post('/api/auth/logout', async (req) => {
@@ -149,6 +189,24 @@ export async function createServer(deps: {
   });
 
   // --- PLAYER PROFILE, PROGRESSION, CUSTOMIZATION, LEADERBOARD ---
+  app.patch('/api/profile/username', async (req, reply) => {
+    const user = await requireAuth(req, reply);
+    if (!user) return;
+    if (user.isGuest) {
+      return reply.code(403).send({ error: 'Гостите не могат да променят името си.' });
+    }
+    const parsed = nicknameSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.code(400).send({ error: parsed.error.issues[0]?.message ?? 'Невалидно име.' });
+    }
+    const existing = await db.findUserByEmailOrUsername(parsed.data.username);
+    if (existing && existing.id !== user.id) {
+      return reply.code(409).send({ error: 'Това име вече е заето.' });
+    }
+    const updated = await db.updateUserProfile(user.id, { username: parsed.data.username });
+    return { user: updated ? toPublicUser(updated) : toPublicUser(user) };
+  });
+
   app.patch('/api/profile/customization', async (req, reply) => {
     const user = await requireAuth(req, reply);
     if (!user) return;

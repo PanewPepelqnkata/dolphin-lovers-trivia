@@ -97,7 +97,7 @@ describe('Server Auth, RBAC, Admin & Multiplayer WS', () => {
     const adm = await fetch(`${baseUrl}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier: 'admin@test.bg', password: 'AdminPass123!' }),
+      body: JSON.stringify({ email: 'admin@test.bg', password: 'AdminPass123!' }),
     });
     expect(adm.status).toBe(200);
     adminToken = ((await adm.json()) as { token: string }).token;
