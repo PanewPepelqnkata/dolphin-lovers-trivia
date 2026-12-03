@@ -18,6 +18,27 @@ interface Props {
  */
 export const PlayerTurnTracker: React.FC<Props> = ({ state, myPlayerId }) => {
   const entries = buildPlayerTrackerEntries(state);
+  const activeEntry =
+    entries.find((entry) => entry.player.id === state.activePlayerId && !entry.player.eliminated) ??
+    null;
+  const activeHint = (() => {
+    if (!activeEntry) return '';
+    if (state.currentQuestion) return 'отговаря на въпрос';
+    switch (state.state) {
+      case 'CASTLE_SELECTION':
+        return 'избира замък';
+      case 'EXPANSION':
+        return state.expansionScarcityContest ? 'спорна земя' : 'избира област';
+      case 'WAR':
+        return 'избира атака';
+      case 'TERRITORY_COMBAT':
+      case 'CASTLE_ASSAULT':
+      case 'NUMERICAL_TIEBREAKER':
+        return 'е в битка';
+      default:
+        return 'на ход';
+    }
+  })();
 
   return (
     <aside className="turn-tracker" aria-label="Ред на играчите" data-testid="player-turn-tracker">
@@ -98,6 +119,24 @@ export const PlayerTurnTracker: React.FC<Props> = ({ state, myPlayerId }) => {
           );
         })}
       </div>
+
+      {activeEntry && (
+        <div className="tracker-active-ruler" data-testid="active-ruler-portrait">
+          <span className="tracker-active-kicker">На ход</span>
+          <IllustratedPortrait
+            characterId={activeEntry.player.characterId}
+            outfitId={activeEntry.player.outfitId}
+            size="hero"
+            ringColor={activeEntry.colorTheme.primary}
+            alt=""
+          />
+          <strong className="tracker-active-name">
+            {activeEntry.player.displayName}
+            {activeEntry.player.id === myPlayerId ? ' (Ти)' : ''}
+          </strong>
+          <span className="tracker-active-hint">{activeHint}</span>
+        </div>
+      )}
     </aside>
   );
 };

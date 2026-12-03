@@ -13,6 +13,7 @@ import type {
   PublicMatchState,
   PublicQuestion,
   QuestionRecord,
+  QuestionType,
   QueueType,
   ResolutionBanner,
   TerritoryAnimationEvent,
@@ -293,7 +294,9 @@ export class MatchEngine {
         }
       }
     }
-    if (eligible.size === 0 && this.expansionScarcityMode) {
+    // A landlocked kingdom (every neighbor already claimed) may still pick any
+    // free territory; without this it would be skipped for the whole expansion.
+    if (eligible.size === 0) {
       return this.getUnclaimedTerritoryIds().filter((id) => !reserved.has(id));
     }
     return [...eligible];
@@ -303,6 +306,15 @@ export class MatchEngine {
     return Object.values(this.territories)
       .filter((t) => t.ownerId === null)
       .map((t) => t.id);
+  }
+
+  /** Answer recap hold: numerical answers need longer to read than multiple choice. */
+  private revealMsFor(type: QuestionType): number {
+    const configured =
+      type === 'numerical' ? this.rules.revealNumericalSec : this.rules.revealMultipleChoiceSec;
+    const seconds =
+      Number.isFinite(configured) && configured > 0 ? configured : this.rules.revealDurationSec;
+    return Math.max(1, seconds) * 1000;
   }
 
   private startExpansionScarcityQuestion(now: number): void {
@@ -789,7 +801,7 @@ export class MatchEngine {
       this.activeQuestion = null;
       this.lastResolution = banner;
       this.awaitingResolutionAck = true;
-      this.stepEndsAt = now + this.rules.revealDurationSec * 1000;
+      this.stepEndsAt = now + this.revealMsFor('numerical');
       this.pendingNextAction = () => {
         this.turnNumber += 1;
         if (directClaimed) {
@@ -861,7 +873,7 @@ export class MatchEngine {
       this.activeQuestion = null;
       this.lastResolution = banner;
       this.awaitingResolutionAck = true;
-      this.stepEndsAt = now + this.rules.revealDurationSec * 1000;
+      this.stepEndsAt = now + this.revealMsFor('multiple_choice');
       this.pendingNextAction = () => {
         this.expansionPicks.clear();
         this.expansionSkipped.clear();
@@ -1030,7 +1042,7 @@ export class MatchEngine {
 
       this.activeQuestion = null;
       this.awaitingResolutionAck = true;
-      this.stepEndsAt = now + this.rules.revealDurationSec * 1000;
+      this.stepEndsAt = now + this.revealMsFor(q.record.type);
       this.pendingNextAction = () => this.advanceToNextWarAttacker(Date.now(), false);
     } else {
       // CASTLE_ASSAULT: requires 3 consecutive victories in the SAME assault
@@ -1070,7 +1082,7 @@ export class MatchEngine {
 
           this.activeQuestion = null;
           this.awaitingResolutionAck = true;
-          this.stepEndsAt = now + (this.rules.revealDurationSec + 1) * 1000;
+          this.stepEndsAt = now + this.revealMsFor(q.record.type) + 1000;
           this.pendingNextAction = () => {
             if (!this.checkVictory()) {
               this.advanceToNextWarAttacker(Date.now(), false);
@@ -1116,7 +1128,7 @@ export class MatchEngine {
 
         this.activeQuestion = null;
         this.awaitingResolutionAck = true;
-        this.stepEndsAt = now + this.rules.revealDurationSec * 1000;
+        this.stepEndsAt = now + this.revealMsFor(q.record.type);
         this.pendingNextAction = () => this.advanceToNextWarAttacker(Date.now(), false);
       }
     }

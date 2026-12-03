@@ -690,6 +690,8 @@ export const AdminDashboard: React.FC<Props> = ({ onBack }) => {
                         ['questionTimerSec', 'Таймер въпрос (сек)'],
                         ['tiebreakerTimerSec', 'Таймер Числов двубой (сек)'],
                         ['turnActionTimerSec', 'Таймер избор на ход (сек)'],
+                        ['revealMultipleChoiceSec', 'Преглед на отговор — затворен (сек)'],
+                        ['revealNumericalSec', 'Преглед на отговор — числов (сек)'],
                         ['castleAssaultRequiredWins', 'Победи за превземане на замък'],
                         ['bothWrongDefenderBonus', 'Защитен бонус при 2 грешни (т.)'],
                         ['castleBaseValue', 'Базова стойност на замък (т.)'],

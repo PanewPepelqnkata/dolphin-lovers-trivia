@@ -362,6 +362,10 @@ export interface MatchRulesConfig {
   tiebreakerTimerSec: number;
   turnActionTimerSec: number;
   revealDurationSec: number;
+  /** Post-answer recap hold for multiple-choice questions, in seconds. */
+  revealMultipleChoiceSec: number;
+  /** Post-answer recap hold for numerical questions, in seconds. */
+  revealNumericalSec: number;
   castleAssaultRequiredWins: number;
   bothWrongDefenderBonus: number;
   castleBaseValue: number;

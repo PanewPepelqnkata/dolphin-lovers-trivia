@@ -11,6 +11,7 @@ import { BulgariaMapRenderer, type GraphicsQuality } from '../engine/BulgariaMap
 import { IllustratedPortrait } from '../components/IllustratedPortrait.js';
 import { HeraldicIcon } from '../components/HeraldicIcon.js';
 import { PlayerTurnTracker } from '../components/PlayerTurnTracker.js';
+import { PhaseAnnouncement } from '../components/PhaseAnnouncement.js';
 import { QuestionOverlay } from '../components/QuestionOverlay.js';
 import { audioEngine } from '../audio/audioEngine.js';
 
@@ -94,7 +95,7 @@ export const GameScreen: React.FC<Props> = ({
           if (state.territories[n]?.ownerId === null && !reserved.has(n)) adj.add(n);
         }
       }
-      if (adj.size === 0 && state.expansionScarcityContest) {
+      if (adj.size === 0) {
         return Object.values(state.territories)
           .filter((t) => t.ownerId === null && !reserved.has(t.id))
           .map((t) => t.id);
@@ -594,6 +595,11 @@ export const GameScreen: React.FC<Props> = ({
             <div className="match-intro-foot">Изборът на замъци започва…</div>
           </div>
         </div>
+      )}
+
+      {/* Cinematic phase opener for each new stage */}
+      {state.state !== 'MATCH_INTRO' && state.state !== 'MATCH_FINISHED' && (
+        <PhaseAnnouncement state={state} />
       )}
 
       {/* Non-blocking attack march banner while troops march across the map */}

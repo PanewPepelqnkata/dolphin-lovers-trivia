@@ -229,11 +229,35 @@ describe('2. State Machine: Intro, Castle Selection & Expansion Rules', () => {
     const wrongIdx = (rightIdx + 1) % 4;
     expect(engine.submitAnswer(p1, { optionIndex: wrongIdx }, 4500).allSubmitted).toBe(false);
     expect(engine.submitAnswer(p2, { optionIndex: rightIdx }, 4600).allSubmitted).toBe(true);
-    engine.resolveActiveQuestion(4700);
+    const resolvedMc = engine.resolveActiveQuestion(4700);
+    expect(resolvedMc?.questionType).toBe('multiple_choice');
+    expect(engine.stepEndsAt).toBe(4700 + 6000);
     expect(engine.territories['sredets'].ownerId).toBeNull();
     expect(engine.territories[p2Pick].ownerId).toBe(p2);
     expect(engine.territories[p2Pick].value).toBe(200);
     engine.advanceAfterResolution();
+  });
+
+  it('lets a landlocked kingdom pick any free territory when no neighbor is available', () => {
+    const engine = makeEngine('quick', 2, 7);
+    engine.startMatch(1000);
+    engine.beginCastleSelection(2000);
+    const [p1, p2] = engine.turnOrder;
+    engine.selectStartingCastle(p1, 'severozapad', 2100);
+    engine.selectStartingCastle(p2, 'strandzha_burgas', 2200);
+
+    const map = getTerritoryMapForMode('quick');
+    // Every border of p1's kingdom is claimed -> no adjacent free territory.
+    for (const neighbor of map.get('severozapad')?.neighbors ?? []) {
+      if (engine.territories[neighbor].ownerId === null) {
+        engine.territories[neighbor].ownerId = 'blocker';
+      }
+    }
+
+    const legal = engine.getLegalExpansionTargets(p1);
+    expect(legal.length).toBeGreaterThan(0);
+    expect(legal.every((id) => engine.territories[id].ownerId === null)).toBe(true);
+    expect(engine.selectExpansionTerritory(p1, legal[0], 3000).ok).toBe(true);
   });
 
   it('triggers a numerical contest for all players when unclaimed territories < active players (e.g. 3 players, 2 territories) and ranks by closeness then speed', () => {
@@ -279,6 +303,8 @@ describe('2. State Machine: Intro, Castle Selection & Expansion Rules', () => {
     engine.submitAnswer(p3, { numericValue: exact }, now + 400);
     engine.submitAnswer(p2, { numericValue: exact }, now + 600);
     const res = engine.resolveActiveQuestion(now + 1000)!;
+    expect(res.questionType).toBe('numerical');
+    expect(engine.stepEndsAt).toBe(now + 1000 + 8000);
     expect(res.winnerPlayerId).toBe(p3);
     engine.advanceAfterResolution();
 
