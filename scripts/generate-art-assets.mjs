@@ -1011,6 +1011,7 @@ function buildPortrait(cfg, outfitOverride = null) {
         <path d="M26 614 V134 Q26 42 134 26 Q256 12 378 26 Q486 42 486 134 V614 Z"/>
       </clipPath>
     `,
+    figure: `${backHair}${shoulders}${faceSection}${headwear}`,
     body: `
       <!-- Outer arch shadow -->
       <path d="M26 614 V134 Q26 42 134 26 Q256 12 378 26 Q486 42 486 134 V614 Z" fill="#120b08" filter="url(#shadow)"/>
@@ -1019,10 +1020,7 @@ function buildPortrait(cfg, outfitOverride = null) {
         <rect x="20" y="10" width="472" height="612" fill="url(#pBg)"/>
         <circle cx="256" cy="248" r="220" fill="url(#pHalo)"/>
         ${haloMotif}
-        ${backHair}
-        ${shoulders}
-        ${faceSection}
-        ${headwear}
+        ${backHair}${shoulders}${faceSection}${headwear}
         <!-- Inner vignette for depth -->
         <rect x="20" y="10" width="472" height="612" fill="none" stroke="#080504" stroke-width="34" opacity="0.46"/>
         <rect x="20" y="10" width="472" height="612" filter="url(#grain)" opacity="0.2"/>
@@ -1404,9 +1402,21 @@ function buildDarkWood() {
 
 // `--atlas` regenerates the painted relief, fields and castle artwork only.
 const ATLAS_ONLY = process.argv.includes('--atlas');
+const COURT_ONLY = process.argv.includes('--court');
 const manifestPath = path.join(ROOT, 'manifest.json');
 const assets = [];
 
+if (!ATLAS_ONLY) {
+  for (const cfg of CHARACTER_CONFIGS) {
+    for (const outfit of [null, ...OUTFIT_OVERRIDES]) {
+      const { defs, figure } = buildPortrait(cfg, outfit);
+      const name = `${cfg.id}${outfit ? `-${outfit.id}` : ''}`;
+      assets.push(await render(`court-rulers/${name}.webp`, 512, 640, figure, { defs }));
+    }
+  }
+}
+
+if (!COURT_ONLY) {
 if (!ATLAS_ONLY) {
   const royalCourt = buildRoyalCourt();
   assets.push(await render('backgrounds/royal-court.webp', 1920, 1080, royalCourt.body, { defs: royalCourt.defs, flatten: '#110b08', quality: 90 }));
@@ -1470,6 +1480,7 @@ if (!ATLAS_ONLY) {
   const wood = buildDarkWood();
   assets.push(await render('textures/dark-wood.webp', 512, 512, wood.body, { flatten: '#271911', quality: 84 }));
 }
+}
 
 let manifest = assets;
 if (ATLAS_ONLY) {
@@ -1478,6 +1489,10 @@ if (ATLAS_ONLY) {
   const index = previous.findIndex(isAtlas);
   manifest = previous.filter((entry) => !isAtlas(entry));
   manifest.splice(index < 0 ? manifest.length : index, 0, ...assets);
+}
+if (COURT_ONLY) {
+  const previous = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  manifest = [...assets, ...previous.filter(({ rel }) => !rel.startsWith('court-rulers/'))];
 }
 
 const totalBytes = manifest.reduce((sum, a) => sum + a.bytes, 0);

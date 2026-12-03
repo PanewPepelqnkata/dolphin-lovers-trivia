@@ -1,4 +1,6 @@
 import React from 'react';
+import { BookOpen, ChartNoAxesColumnIncreasing, Crown, KeyRound, LogOut, Settings, Shield, Swords, Trophy, UserRound, Users, Zap } from 'lucide-react';
+import '../styles/kingdom-menu.css';
 import {
   CHARACTERS,
   COSMETICS,
@@ -181,164 +183,106 @@ export const MainMenuScreen: React.FC<{
   const progress = Math.max(0, Math.min(100, ((user.xp - prevXp) / Math.max(1, nextXp - prevXp)) * 100));
   const character = CHARACTERS.find((c) => c.id === user.characterId) ?? CHARACTERS[0];
 
-  if (user.isGuest) {
-    return (
-      <MenuWorld screenKey="guest-hall">
-        <div className="royal-court-menu" data-testid="guest-menu">
-          <header className="court-topbar">
-            <div className="brand-lockup">
-              <img src="/assets/art/ui/royal-crest.webp" alt="Гербът на BULGARIUM" />
-              <div>
-                <span>ЦАРСТВО НА ЗНАНИЕТО</span>
-                <h1>BULGARIUM</h1>
-              </div>
-            </div>
-            <div className="account-cabinet">
-              <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="avatar" />
-              <div className="account-copy">
-                <strong>{user.username}</strong>
-                <span className="guest-badge">Гост профил</span>
-              </div>
-              <button className="nav-icon-btn" onClick={onSettings} aria-label="Настройки">
-                <RomanIcon kind="settings" />
-              </button>
-              <button className="court-text-button" onClick={onLogout}>
-                Изход
-              </button>
-            </div>
-          </header>
-
-          <section className="court-stage">
-            <div className="hero-character-stage">
-              <div className="hero-aura" />
-              <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="hero" />
-              <div className="character-caption">
-                <span>Временен гост</span>
-                <h2>Приятелска зала</h2>
-                <p className="guest-note">
-                  Играеш само с приятели по код. Ранковите и публичните мачове, прогресът и
-                  класацията са заключени, докато не създадеш акаунт.
-                </p>
-              </div>
-            </div>
-
-            <div className="war-table-actions">
-              <span className="menu-kicker">Само приятелски стаи</span>
-              <RoyalButton dominant onClick={onCreateRoom} data-testid="guest-create-room">
-                <RomanIcon kind="room" /> Създай стая
-              </RoyalButton>
-              <div className="room-actions">
-                <button onClick={onJoinRoom}>Влез с код</button>
-                {activeRoomCode && onReturnToRoom && (
-                  <button onClick={onReturnToRoom}>В стаята · {activeRoomCode}</button>
-                )}
-              </div>
-              {onCreateAccount && (
-                <button className="auth-link auth-link-wide" onClick={onCreateAccount}>
-                  Искаш ранк и прогрес? Създай акаунт
-                </button>
-              )}
-            </div>
-          </section>
-        </div>
-      </MenuWorld>
-    );
-  }
+  const [mode, setMode] = React.useState<'quick' | 'classic' | 'ranked'>('classic');
+  const outfit = COSMETICS.find((item) => item.kind === 'outfit' && item.id === user.outfitId);
+  const rulerArt = `/assets/art/court-rulers/${character.id}${outfit ? `-${outfit.id}` : ''}.webp`;
+  const guest = user.isGuest;
+  const modes = [
+    { id: 'quick', label: 'Бърз', detail: '11 области', Icon: Zap },
+    { id: 'classic', label: 'Класически', detail: '18 области', Icon: Crown },
+    { id: 'ranked', label: 'Рангов', detail: `${user.eloRating} Elo`, Icon: Trophy },
+  ] as const;
+  const start = { quick: onQuick, classic: onClassic, ranked: onRanked }[mode];
+  const navigation = [
+    { label: 'Профил', Icon: UserRound, open: onProfile },
+    { label: 'Герои', Icon: Crown, open: onHeroes },
+    { label: 'Хералдика', Icon: Shield, open: onCustomize },
+    { label: 'Класация', Icon: ChartNoAxesColumnIncreasing, open: onLeaderboard },
+    { label: 'Постижения', Icon: Trophy, open: onAchievements },
+    { label: 'Хроники', Icon: BookOpen, open: onHistory },
+    ...(onAdmin ? [{ label: 'Управление', Icon: Settings, open: onAdmin }] : []),
+  ];
+  const account = (
+    <>
+      <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="avatar" alt="" />
+      <span className="kingdom-account-copy">
+        <strong>{user.username}</strong>
+        <span>{guest ? 'Гост профил' : `${user.rankTitle} · Ниво ${user.level}`}</span>
+      </span>
+    </>
+  );
 
   return (
-    <MenuWorld screenKey="main-menu">
-      <div className="royal-court-menu" data-testid="main-menu">
-        <header className="court-topbar">
-          <div className="brand-lockup">
-            <img src="/assets/art/ui/royal-crest.webp" alt="Гербът на BULGARIUM" />
-            <div>
-              <span>ЦАРСТВО НА ЗНАНИЕТО</span>
-              <h1>BULGARIUM</h1>
-            </div>
+    <MenuWorld screenKey={guest ? 'guest-hall' : 'main-menu'}>
+      <div className={`kingdom-menu${guest ? ' kingdom-menu--guest' : ''}`} lang="bg" data-testid={guest ? 'guest-menu' : 'main-menu'}>
+        <header className="kingdom-header">
+          <div className="kingdom-brand">
+            <img src="/assets/art/ui/royal-crest.webp" alt="" />
+            <div><p>Царство на знанието</p><h1>BULGARIUM</h1></div>
           </div>
-          <div className="account-cabinet">
-            <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="avatar" />
-            <div className="account-copy">
-              <strong>{user.username}</strong>
-              <span>
-                {user.rankTitle} · Ниво {user.level}
-              </span>
-              <div className="xp-track">
-                <i style={{ width: `${progress}%` }} />
-              </div>
-            </div>
-            <button className="nav-icon-btn" onClick={onSettings} aria-label="Настройки">
-              <RomanIcon kind="settings" />
-            </button>
-            <button className="court-text-button" onClick={onLogout}>
-              Изход
-            </button>
+          <div className="kingdom-account">
+            {guest ? <div className="kingdom-account-profile">{account}</div> : (
+              <button type="button" className="kingdom-account-profile" onClick={onProfile} aria-label={`Профил: ${user.username}`}>{account}</button>
+            )}
+            <button type="button" className="kingdom-icon" onClick={onSettings} aria-label="Настройки" title="Настройки"><Settings aria-hidden="true" /></button>
+            <button type="button" className="kingdom-icon" onClick={onLogout} aria-label="Изход" title="Изход"><LogOut aria-hidden="true" /></button>
           </div>
         </header>
 
-        <section className="court-stage">
-          <div className="hero-character-stage">
-            <div className="hero-aura" />
-            <IllustratedPortrait characterId={user.characterId} outfitId={user.outfitId} size="hero" />
-            <div className="character-caption">
-              <span>{character.titleBg}</span>
-              <h2>{character.nameBg}</h2>
-              <p>{character.loreBg}</p>
+        <div className="kingdom-stage">
+          <section className="kingdom-play" aria-labelledby="kingdom-title">
+            <div className="kingdom-intro">
+              <p className="kingdom-eyebrow">{guest ? 'Само приятелски стаи' : 'Кралски двор'}</p>
+              <h2 id="kingdom-title">{guest ? 'Приятелска зала' : 'Твоето царство те очаква'}</h2>
+              <p>{guest ? 'Играй с приятели по код. Публичните мачове и прогресът изискват акаунт.' : 'Избери своя път към короната.'}</p>
             </div>
-          </div>
+            {guest ? (
+              <RoyalButton dominant className="kingdom-start" onClick={onCreateRoom} data-testid="guest-create-room"><Users aria-hidden="true" /> СЪЗДАЙ СТАЯ</RoyalButton>
+            ) : (
+              <>
+                <RoyalButton dominant className="kingdom-start" onClick={start} data-testid="play-main-btn"><Swords aria-hidden="true" /> ЗАПОЧНИ ИГРА</RoyalButton>
+                <fieldset className="kingdom-modes" aria-label="Режим на игра">
+                  {modes.map(({ id, label, detail, Icon }) => (
+                    <label key={id} className="kingdom-mode">
+                      <input type="radio" name="kingdom-mode" value={id} checked={mode === id} onChange={() => setMode(id)} data-testid={`${id}-match-btn`} />
+                      <Icon aria-hidden="true" />
+                      <span><strong>{label}</strong><small>{detail}</small></span>
+                    </label>
+                  ))}
+                </fieldset>
+              </>
+            )}
+            <div className="kingdom-room-actions">
+              {!guest && <button type="button" onClick={onCreateRoom}><Users aria-hidden="true" /> Създай стая</button>}
+              <button type="button" onClick={onJoinRoom}><KeyRound aria-hidden="true" /> Влез с код</button>
+              {activeRoomCode && onReturnToRoom && <button type="button" onClick={onReturnToRoom}>В стаята · {activeRoomCode}</button>}
+            </div>
+            {!guest && <button type="button" className="kingdom-setup" onClick={onModes}>Настройки на мача</button>}
+            {guest && onCreateAccount && <button type="button" className="kingdom-setup" onClick={onCreateAccount}>Създай акаунт</button>}
+          </section>
 
-          <div className="war-table-actions">
-            <span className="menu-kicker">Избери пътя към короната</span>
-            <RoyalButton dominant onClick={onModes} data-testid="play-main-btn">
-              <RomanIcon kind="play" /> Играй
-            </RoyalButton>
-            <div className="match-seals">
-              <button onClick={onQuick} data-testid="quick-match-btn">
-                <b>Бърз мач</b>
-                <span>11 области · ранна война</span>
-              </button>
-              <button onClick={onClassic} data-testid="classic-match-btn">
-                <b>Класически</b>
-                <span>18 области · дълбока стратегия</span>
-              </button>
-              <button onClick={onRanked}>
-                <b>Ранков</b>
-                <span>{user.eloRating} Elo · състезателен</span>
-              </button>
-            </div>
-            <div className="room-actions">
-              <button onClick={onCreateRoom}>
-                <RomanIcon kind="room" /> Създай стая
-              </button>
-              <button onClick={onJoinRoom}>Влез с код</button>
-              {activeRoomCode && onReturnToRoom && (
-                <button onClick={onReturnToRoom}>В стаята · {activeRoomCode}</button>
+          <figure className="kingdom-ruler">
+            <img className="kingdom-ruler-art" src={rulerArt} alt="" width="512" height="640" draggable={false} />
+            <figcaption className="kingdom-plaque">
+              <p className="kingdom-eyebrow">{character.titleBg}</p>
+              <h2 title={character.loreBg}>{character.nameBg}</h2>
+              {!guest && (
+                <>
+                  <div className="kingdom-progress-label"><span>Ниво {user.level}</span><span>{user.xp} / {nextXp} XP</span></div>
+                  <progress max={100} value={progress} aria-label="Прогрес към следващото ниво" aria-valuetext={`${user.xp} от ${nextXp} XP`} />
+                </>
               )}
-            </div>
-          </div>
-        </section>
+            </figcaption>
+          </figure>
+        </div>
 
-        <nav className="court-navigation" aria-label="Вторична навигация">
-          {[
-            ['profile', 'Профил', onProfile],
-            ['heroes', 'Герои', onHeroes],
-            ['custom', 'Хералдика', onCustomize],
-            ['leader', 'Класация', onLeaderboard],
-            ['achievement', 'Постижения', onAchievements],
-            ['history', 'Хроники', onHistory],
-          ].map(([kind, label, handler]) => (
-            <button key={String(label)} onClick={handler as () => void}>
-              <RomanIcon kind={kind as Parameters<typeof RomanIcon>[0]['kind']} />
-              <span>{label as string}</span>
-            </button>
-          ))}
-          {onAdmin && (
-            <button onClick={onAdmin}>
-              <RomanIcon kind="settings" />
-              <span>Управление</span>
-            </button>
-          )}
-        </nav>
+        {!guest && (
+          <nav className="kingdom-nav" aria-label="Дворцова навигация">
+            {navigation.map(({ label, Icon, open }) => (
+              <button type="button" key={label} onClick={open}><Icon aria-hidden="true" /><span>{label}</span></button>
+            ))}
+          </nav>
+        )}
       </div>
     </MenuWorld>
   );

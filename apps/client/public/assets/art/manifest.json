@@ -1,5 +1,149 @@
 [
   {
+    "rel": "court-rulers/tsar_kaloyan.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25080
+  },
+  {
+    "rel": "court-rulers/tsar_kaloyan-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25156
+  },
+  {
+    "rel": "court-rulers/tsar_kaloyan-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 24692
+  },
+  {
+    "rel": "court-rulers/tsar_kaloyan-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25266
+  },
+  {
+    "rel": "court-rulers/tsaritsa_teodora.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 28860
+  },
+  {
+    "rel": "court-rulers/tsaritsa_teodora-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 28288
+  },
+  {
+    "rel": "court-rulers/tsaritsa_teodora-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 28056
+  },
+  {
+    "rel": "court-rulers/tsaritsa_teodora-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 28486
+  },
+  {
+    "rel": "court-rulers/voevoda_momchil.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 26522
+  },
+  {
+    "rel": "court-rulers/voevoda_momchil-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 26640
+  },
+  {
+    "rel": "court-rulers/voevoda_momchil-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 26218
+  },
+  {
+    "rel": "court-rulers/voevoda_momchil-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 26634
+  },
+  {
+    "rel": "court-rulers/ritsar_boril.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 21594
+  },
+  {
+    "rel": "court-rulers/ritsar_boril-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 21390
+  },
+  {
+    "rel": "court-rulers/ritsar_boril-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 20590
+  },
+  {
+    "rel": "court-rulers/ritsar_boril-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 21340
+  },
+  {
+    "rel": "court-rulers/knyaginya_desislava.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25856
+  },
+  {
+    "rel": "court-rulers/knyaginya_desislava-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25396
+  },
+  {
+    "rel": "court-rulers/knyaginya_desislava-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25066
+  },
+  {
+    "rel": "court-rulers/knyaginya_desislava-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 25416
+  },
+  {
+    "rel": "court-rulers/bolyarin_dobrotitsa.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 23358
+  },
+  {
+    "rel": "court-rulers/bolyarin_dobrotitsa-royal_crimson.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 23486
+  },
+  {
+    "rel": "court-rulers/bolyarin_dobrotitsa-midnight_velvet.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 23090
+  },
+  {
+    "rel": "court-rulers/bolyarin_dobrotitsa-emerald_brocade.webp",
+    "width": 512,
+    "height": 640,
+    "bytes": 23416
+  },
+  {
     "rel": "backgrounds/royal-court.webp",
     "width": 1920,
     "height": 1080,

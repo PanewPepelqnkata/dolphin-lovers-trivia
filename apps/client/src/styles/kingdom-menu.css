@@ -1,0 +1,288 @@
+.menu-world:is([data-screen='main-menu'], [data-screen='guest-hall'])::before {
+  inset: -1.4%;
+  background: url('/assets/art/backgrounds/painted-court.webp') 50% 44% / cover no-repeat;
+  filter: brightness(1.16) saturate(1.08);
+  transform: translate(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -5px));
+}
+.menu-world:is([data-screen='main-menu'], [data-screen='guest-hall'])::after {
+  background: linear-gradient(180deg, #20150d60, transparent 19%, transparent 64%, #1b1109a8),
+    radial-gradient(ellipse 43% 43% at 71% 71%, #1b1009a8, #1b100900);
+}
+.menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-far { display: none; }
+.menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-mid {
+  background: radial-gradient(ellipse at 34% 76%, #f5bb6343, transparent 68%);
+  inset: 24% -12% 0;
+  animation: kingdom-haze 19s ease-in-out infinite alternate;
+}
+.menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-sky-glow {
+  left: 23%;
+  right: auto;
+  top: -21%;
+  opacity: .7;
+  pointer-events: none;
+}
+@keyframes kingdom-haze { to { opacity: .35; transform: translateX(5%); } }
+
+.kingdom-menu {
+  --court-gold: #e1ba77;
+  --court-parchment: #fff0d4;
+  --court-gutter: clamp(20px, 3.4vw, 68px);
+  --court-metal: #e2b87c6b;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  block-size: 100%;
+  min-block-size: 0;
+  color: var(--court-parchment);
+}
+.kingdom-menu button { cursor: pointer; touch-action: manipulation; }
+.kingdom-menu :is(button, .kingdom-mode):focus-visible,
+.kingdom-mode:has(:focus-visible) { outline: 2px solid #fff2b4; outline-offset: 3px; }
+.kingdom-header {
+  z-index: 2;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(clamp(14px, 2.9vh, 32px) + var(--safe-top)) calc(var(--court-gutter) + var(--safe-right)) 0 calc(var(--court-gutter) + var(--safe-left));
+}
+.kingdom-brand { display: flex; align-items: center; gap: clamp(9px, 1.1vw, 22px); }
+.kingdom-brand img { inline-size: clamp(52px, 5.5vw, 112px); filter: drop-shadow(0 4px 8px #221307ad); }
+.kingdom-brand p, .kingdom-eyebrow {
+  margin: 0;
+  color: var(--court-gold);
+  font: 700 clamp(10px, .74vw, 14px)/1.2 var(--font-ui);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.kingdom-brand h1 {
+  margin: 0;
+  color: var(--court-parchment);
+  font: 700 clamp(34px, 3.65vw, 76px)/.94 var(--font-display);
+  letter-spacing: .035em;
+}
+.kingdom-brand :is(h1, p) { text-shadow: 0 2px 7px #1d120d, 0 3px 18px #1d120d; }
+.kingdom-account {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--court-metal);
+  background: linear-gradient(110deg, #291a11df, #21150cda);
+  box-shadow: 0 8px 24px #180e0940;
+  border-radius: 6px;
+}
+.kingdom-account-profile { display: flex; align-items: center; gap: 8px; max-inline-size: 40vw; padding: 0 7px 0 0; color: inherit; background: none; border: 0; text-align: start; }
+.kingdom-account .portrait-avatar { inline-size: clamp(36px, 3.5vw, 62px); block-size: clamp(36px, 3.5vw, 62px); }
+.kingdom-account-copy { display: grid; gap: 2px; min-width: 0; }
+.kingdom-account-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kingdom-account-copy strong { font-size: clamp(13px, 1vw, 19px); }
+.kingdom-account-copy > span { color: #e9cba1; font-size: clamp(11px, .78vw, 14px); }
+.kingdom-icon { display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; color: var(--court-gold); background: #291b12; border: 1px solid var(--court-metal); border-radius: 4px; }
+.kingdom-icon svg { width: 19px; height: 19px; }
+.kingdom-icon:hover, button.kingdom-account-profile:hover { color: white; }
+
+.kingdom-stage { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); grid-template-areas: 'ruler play'; min-height: 0; position: relative; }
+.kingdom-ruler { grid-area: ruler; margin: 0; position: relative; min-height: 0; pointer-events: none; }
+.kingdom-ruler-art {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 49%;
+  transform: translateX(-50%);
+  block-size: min(78dvh, 100% + 5dvh);
+  inline-size: auto;
+  max-inline-size: none;
+  filter: drop-shadow(-10px 14px 15px #21110680) drop-shadow(2px -1px 1px #ffd69375);
+  mask-image: linear-gradient(#000 78%, #000c 89%, transparent 100%);
+}
+.kingdom-plaque {
+  position: absolute;
+  left: calc(var(--court-gutter) + var(--safe-left));
+  bottom: clamp(14px, 3vh, 38px);
+  inline-size: min(clamp(255px, 21vw, 380px), 89%);
+  padding: clamp(12px, 1.4vw, 25px);
+  border-top: 1px solid var(--court-gold);
+  border-bottom: 1px solid var(--court-metal);
+  background: linear-gradient(100deg, #24150ff5, #3b2316e8 70%, #2b1a12e0), url('/assets/art/textures/dark-wood.webp') center / 300px;
+  box-shadow: 0 10px 24px #1b100b69;
+}
+.kingdom-plaque h2 { margin: 3px 0 8px; font: 700 clamp(27px, 2.35vw, 46px)/1 var(--font-display); text-wrap: balance; }
+.kingdom-progress-label { display: flex; justify-content: space-between; gap: 8px; color: #f2d7ae; font-size: clamp(11px, .8vw, 15px); font-variant-numeric: tabular-nums; }
+.kingdom-plaque progress { display: block; appearance: none; width: 100%; height: 5px; margin-top: 6px; background: #5d4233; border: 0; color: #e2b96d; border-radius: 8px; overflow: hidden; }
+.kingdom-plaque progress::-webkit-progress-bar { background: #5d4233; }
+.kingdom-plaque progress::-webkit-progress-value { background: linear-gradient(90deg, #ad7345, #ffda87); }
+.kingdom-plaque progress::-moz-progress-bar { background: #e2b96d; }
+
+.kingdom-play {
+  grid-area: play;
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  width: min(92%, 760px);
+  margin: 0 calc(var(--court-gutter) + var(--safe-right)) clamp(22px, 6.5vh, 80px) 0;
+  display: grid;
+  gap: clamp(8px, 1.5vh, 19px);
+  text-align: center;
+}
+.kingdom-intro { isolation: isolate; position: relative; text-shadow: 0 2px 4px #1f1008, 0 3px 16px #21130a; }
+.kingdom-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -24px 0;
+  background: radial-gradient(ellipse at center, #26170cd9, transparent 71%);
+  pointer-events: none;
+}
+.kingdom-intro h2 { color: #fff2da; margin: .11em 0; font: 700 clamp(38px, 4vw, 82px)/.97 var(--font-display); text-wrap: balance; }
+.kingdom-intro > p:last-child { margin: 8px auto 3px; max-width: 48ch; color: #fff0d4; font-size: clamp(13px, 1.1vw, 21px); }
+.kingdom-play .kingdom-start {
+  min-height: clamp(60px, 8vh, 94px);
+  width: 100%;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+  background: linear-gradient(168deg, #ffe2a1, #926139 44%, #ffd58d 66%, #9b6335);
+  color: #fff1ca;
+  font: 700 clamp(24px, 2.5vw, 46px)/1 var(--font-display);
+  letter-spacing: .045em;
+  isolation: isolate;
+  transition: filter 160ms ease-out, transform 120ms ease-out;
+}
+.kingdom-play .kingdom-start::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 2px;
+  clip-path: inherit;
+  opacity: 1;
+  border: 1px solid #d29362;
+  background: radial-gradient(ellipse at 50% 0, #a13931, transparent 78%), linear-gradient(#79241f, #450f0e);
+}
+.kingdom-play .kingdom-start::after { content: none; }
+.kingdom-play .kingdom-start:hover { filter: brightness(1.14); transform: translateY(-1px); }
+.kingdom-play .kingdom-start:active { transform: scale(.985); }
+.kingdom-play .kingdom-start:focus-visible { filter: brightness(1.22); box-shadow: inset 0 0 0 4px #fff4c4; }
+.kingdom-start svg { width: .9em; height: .9em; color: #ffd594; }
+.kingdom-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(5px, .8vw, 15px); min-inline-size: 0; margin: 0; border: 0; padding: 0; }
+.kingdom-mode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, .75vw, 14px);
+  min-height: clamp(60px, 8.25vh, 94px);
+  padding: 7px 6px;
+  border: 1px solid var(--court-metal);
+  border-radius: 5px;
+  background: linear-gradient(140deg, #312117f7, #21150efa);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.kingdom-mode input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.kingdom-mode svg { flex: none; width: clamp(16px, 1.55vw, 28px); height: auto; color: var(--court-gold); }
+.kingdom-mode > span { display: grid; text-align: start; }
+.kingdom-mode strong { font: 700 clamp(17px, 1.66vw, 31px)/1.08 var(--font-display); }
+.kingdom-mode small { color: #e2c7a0; font-size: clamp(10px, .7vw, 14px); }
+.kingdom-mode:hover { border-color: #e9bd83; }
+.kingdom-mode:has(:checked) { border-color: #ffd592; background: linear-gradient(140deg, #634120, #372315); box-shadow: inset 0 -3px #d9a459, 0 4px 12px #17100658; }
+.kingdom-mode:has(:checked)::after { content: ''; position: absolute; width: 7px; height: 7px; top: -4px; left: calc(50% - 3px); transform: rotate(45deg); background: #ffdb94; pointer-events: none; }
+.kingdom-room-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; }
+.kingdom-room-actions button, .kingdom-setup {
+  min-height: 44px;
+  padding: 5px 12px;
+  background: #24170ee8;
+  color: #f5dfbd;
+  border: 1px solid var(--court-metal);
+  border-radius: 4px;
+  font: 600 clamp(12px, .88vw, 16px)/1.15 var(--font-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.kingdom-room-actions svg { width: 16px; height: 16px; color: var(--court-gold); }
+.kingdom-room-actions button:hover, .kingdom-setup:hover { background: #4d321f; color: #fff4dd; }
+.kingdom-setup { justify-self: center; min-height: 36px; background: transparent; border-color: transparent; border-radius: 0; text-shadow: 0 1px 6px #170d07; text-decoration: underline; text-underline-offset: 3px; }
+
+.kingdom-nav {
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 6px calc(var(--court-gutter) + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(var(--court-gutter) + var(--safe-left));
+  background: linear-gradient(180deg, #332218eb, #1a100bf5), url('/assets/art/textures/dark-wood.webp') center / 420px;
+  border-top: 1px solid #bb8b51;
+  box-shadow: 0 -9px 26px #21150c40;
+}
+.kingdom-nav button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  max-width: 250px;
+  min-height: clamp(48px, 6.4vh, 73px);
+  gap: clamp(5px, .65vw, 12px);
+  border: 0;
+  border-inline-end: 1px solid #f4ce971f;
+  color: #f1dab6;
+  background: transparent;
+  font: 600 clamp(12px, 1vw, 19px)/1.08 var(--font-ui);
+  transition: color 140ms ease, background 140ms ease;
+}
+.kingdom-nav button:last-child { border-inline-end: 0; }
+.kingdom-nav svg { flex: none; width: clamp(16px, 1.35vw, 25px); height: auto; color: var(--court-gold); }
+.kingdom-nav button:hover, .kingdom-nav button:focus-visible { background: #cc965a20; color: #fff6dc; }
+.kingdom-menu button:not(.kingdom-start):active { filter: brightness(1.22); }
+.kingdom-menu--guest .kingdom-stage { margin-bottom: var(--safe-bottom); }
+
+@media (orientation: landscape) and (max-height: 580px) {
+  .kingdom-menu { --court-gutter: clamp(12px, 2.3vw, 24px); overflow: auto; grid-template-rows: auto minmax(226px, 1fr) auto; }
+  .kingdom-header { padding-top: calc(6px + var(--safe-top)); align-items: center; }
+  .kingdom-brand img { width: 39px; }
+  .kingdom-brand h1 { font-size: 30px; }
+  .kingdom-brand p { font-size: 9px; }
+  .kingdom-account { padding-block: 0; }
+  .kingdom-account .portrait-avatar { width: 33px; height: 33px; }
+  .kingdom-stage { grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); }
+  .kingdom-ruler-art { block-size: min(80dvh, 100% + 3dvh); }
+  .kingdom-plaque { bottom: 8px; inline-size: min(235px, 85%); padding: 7px 10px; }
+  .kingdom-plaque h2 { font-size: clamp(20px, 3.5vw, 29px); margin-bottom: 4px; }
+  .kingdom-play { align-self: center; width: calc(100% - var(--court-gutter) - var(--safe-right)); margin-bottom: 0; gap: 5px; padding-block: 5px; }
+  .kingdom-intro .kingdom-eyebrow { display: none; }
+  .kingdom-intro h2 { font-size: clamp(24px, 4.15vw, 39px); }
+  .kingdom-intro > p:last-child { margin: 2px auto; font-size: 12px; }
+  .kingdom-play .kingdom-start { min-height: 44px; font-size: 24px; }
+  .kingdom-mode { min-height: 44px; padding-block: 3px; }
+  .kingdom-mode strong { font-size: clamp(14px, 2.35vw, 20px); }
+  .kingdom-setup { min-height: 44px; margin-top: -4px; }
+  .kingdom-nav { padding-top: 2px; padding-bottom: calc(2px + var(--safe-bottom)); }
+  .kingdom-nav button { min-height: 44px; flex-direction: column; gap: 3px; font-size: clamp(9px, 1.55vw, 13px); }
+  .kingdom-nav svg { width: 16px; }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  .kingdom-menu { --court-gutter: 13px; grid-template-rows: auto auto auto; overflow: auto; }
+  .kingdom-header { align-items: center; }
+  .kingdom-brand h1 { font-size: clamp(21px, 6vw, 34px); }
+  .kingdom-brand img { width: 36px; }
+  .kingdom-brand p { font-size: 8px; }
+  .kingdom-account-profile { padding: 0; }
+  .kingdom-account-copy { max-width: 80px; }
+  .kingdom-account .portrait-avatar { display: none; }
+  .kingdom-account { gap: 3px; padding: 2px; }
+  .kingdom-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'ruler' 'play'; grid-template-rows: clamp(190px, 32dvh, 310px) auto; }
+  .kingdom-ruler-art { block-size: 100%; left: 61%; }
+  .kingdom-plaque { bottom: 5px; inline-size: min(58%, 240px); }
+  .kingdom-play { justify-self: center; margin: 8px auto 19px; }
+  .kingdom-intro h2 { font-size: clamp(32px, 9vw, 55px); }
+  .kingdom-mode { flex-direction: column; gap: 3px; }
+  .kingdom-mode > span { text-align: center; }
+  .kingdom-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kingdom-nav button { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kingdom-play .kingdom-start:hover, .kingdom-play .kingdom-start:active { transform: none; }
+}
+:root[data-reduce-motion='true'] .kingdom-play .kingdom-start:is(:hover, :active) { transform: none; }
+:root[data-graphics-quality='economy'] .menu-world:is([data-screen='main-menu'], [data-screen='guest-hall']) .world-mid { animation: none; }

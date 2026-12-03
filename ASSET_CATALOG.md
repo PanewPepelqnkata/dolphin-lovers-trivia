@@ -11,12 +11,13 @@
 - Delivery: WebP, sRGB, transparent where required; all text remains code-native.
 - Browser budget: under 2 MiB of generated WebP files. The atlas loads its own subset; the browser loads portraits as used.
 - Regeneration: `node scripts/generate-art-assets.mjs --atlas` rebuilds the relief, fields and castles. Relief generation fetches elevation tiles; the running game uses only the local WebP. A full regeneration without `--atlas` also needs the Cole paintings under `data/art/`.
+- Court-only regeneration: `node scripts/generate-art-assets.mjs --court` exports the six rulers and their 18 outfit variants as 512×640 transparent WebP cutouts. It uses the same project-original figure layers as the framed portraits, without the painted backdrop or gold arch. The main menu loads only the equipped ruler and outfit.
 
 | Asset | Purpose | File | Resolution | Format | Used by |
 |---|---|---|---:|---|---|
 | Royal court frame | Original illustrated loggia and valley, layered behind the painted court | `apps/client/public/assets/art/backgrounds/royal-court.webp` | 1920×1080 | WebP | Royal court shared shell |
 | Castle at night | Original illuminated fortress | `apps/client/public/assets/art/backgrounds/auth-castle.webp` | 1600×1000 | WebP | Mode selection |
-| Painted court | Dusk crop of *The Past* (1838), Thomas Cole, Mead Art Museum; [public-domain reproduction](https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Past_-_1838.jpg), local source `data/art/cole-the-past.jpg` | `apps/client/public/assets/art/backgrounds/painted-court.webp` | 1920×1080 | WebP | Royal court and victory |
+| Painted court | Dusk crop of *The Past* (1838), Thomas Cole, Mead Art Museum; [public-domain reproduction](https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Past_-_1838.jpg), local source `data/art/cole-the-past.jpg` | `apps/client/public/assets/art/backgrounds/painted-court.webp` | 1920×1080 | WebP | Full-bleed main menu, shared royal court and victory |
 | Painted gates | Dusk crop of *The Present* (1838), Thomas Cole, Mead Art Museum; [public-domain reproduction](https://commons.wikimedia.org/wiki/File:Cole_Thomas_The_Present_1838.jpg), local source `data/art/cole-the-present.jpg` | `apps/client/public/assets/art/backgrounds/painted-gates.webp` | 1600×1000 | WebP | Login and registration |
 | Bulgarian terrain relief | Shaded elevation, woodland tint and Black Sea on one sheet | `apps/client/public/assets/art/environment/terrain-relief.webp` | 1600×1040 | WebP | Shared Quick/Classic atlas |
 | Royal-blue castle | Tsarevets-inspired blue heraldic royal keep, no baked rooftop banner | `apps/client/public/assets/art/buildings/castle-royal-blue.webp` | 420×360 | WebP alpha | Map castle, Player 1; owner flag/emblem drawn at runtime |
